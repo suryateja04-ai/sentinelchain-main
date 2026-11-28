@@ -2,9 +2,10 @@
 
 Agent 1  Data Gathering and Preprocessing   gathers the latest 16-hour window, checks it,
                                             cleans it, imputes and scales it, measures trends
-Agent 2  Sepsis Prediction                  scores the window with every model, calibrates,
-                                            combines with the hospital's weights, decides the alert
-                                            and reports the hospital's precision at that threshold
+Agent 2  Sepsis Prediction                  scores the window with every federated architecture
+                                            and shared model, combines them with the hospital's
+                                            stacking meta-learner, decides the alert and the risk
+                                            category, and reports the hospital's precision there
 Agent 3  Explainability and Clinical        explains which signals drove the risk, flags values
          Guidance                           outside reference ranges, writes safe guidance and
                                             the clinician report
@@ -104,16 +105,26 @@ class PredictionAgent:
     def run(self, data: dict) -> dict:
         s = self.p.score_batch(data["window"][None])
         prob = float(s["probability"][0])
+        meta = self.p.pers.meta_coefficients()
+        z = {m: float(np.log(max(min(float(s["raw"][m][0]), 1 - 1e-6), 1e-6) /
+                             (1 - max(min(float(s["raw"][m][0]), 1 - 1e-6), 1e-6)))) for m in s["raw"]}
         models = []
         for m in s["raw"]:
-            w = float(self.p.weights.get(m, 0.0))
-            c = float(s["calibrated"][m][0])
-            models.append({"model": m, "raw": round(float(s["raw"][m][0]), 4), "calibrated": round(c, 4),
-                           "weight": round(w, 4), "contribution_points": round(100 * w * c, 2)})
-        models.sort(key=lambda r: -r["weight"])
+            row = {"model": m, "raw": round(float(s["raw"][m][0]), 4),
+                   "calibrated": round(float(s["calibrated"][m][0]), 4),
+                   "weight": round(float(self.p.weights.get(m, 0.0)), 4)}
+            if self.p.combiner == "stacking" and m in meta:
+                row["meta_coefficient"] = meta[m]
+                row["log_odds_contribution"] = round(meta[m] * z[m], 3)
+            else:
+                row["contribution_points"] = round(100 * row["weight"] * row["calibrated"], 2)
+            models.append(row)
+        key = "log_odds_contribution" if self.p.combiner == "stacking" else "contribution_points"
+        models.sort(key=lambda r: -abs(r.get(key, 0)))
         op = self.p.card.get("operating_point_on_validation", {})
-        return {"probability": prob, "risk_percent": round(100 * prob, 2), "threshold": self.p.threshold,
-                "alert": prob >= self.p.threshold, "models": models,
+        return {"probability": prob, "risk_percent": round(100 * prob, 2), "risk_category": s["category"][0],
+                "threshold": self.p.threshold, "threshold_high": self.p.threshold_high,
+                "alert": prob >= self.p.threshold, "combiner": self.p.combiner, "models": models,
                 "operating_point": op, "model_version": self.p.card["model_version"],
                 "trained_on": self.p.card["trained_on"]}
 
@@ -161,8 +172,10 @@ class ExplainabilityAgent:
         return out
 
     @staticmethod
-    def guidance(alert: bool, flags: list) -> list:
-        if alert:
+    def guidance(category: str, flags: list) -> list:
+        if category == "High":
+            g = ["High sepsis risk detected.", "Prompt clinical review recommended."]
+        elif category == "Moderate":
             g = ["Elevated sepsis risk detected.", "Clinical review recommended."]
         else:
             g = ["Sepsis risk is below this hospital's alert threshold.", "Continue routine monitoring."]
@@ -181,10 +194,11 @@ class ExplainabilityAgent:
     def run(self, data: dict, pred: dict) -> dict:
         factors = self.explain(data["window"], pred["probability"])
         flags = self.flags(data["window"])
-        guidance = self.check_wording(self.guidance(pred["alert"], flags))
+        guidance = self.check_wording(self.guidance(pred["risk_category"], flags))
         report = {
             "risk": f"{pred['risk_percent']:.2f}% risk of being within 6 hours of sepsis onset",
             "alert": "Alert raised" if pred["alert"] else "No alert",
+            "risk_category": pred["risk_category"],
             "threshold": pred["threshold"],
             "main_factors": [f"{r['name']} {r['contribution_points']:+.2f} points" for r in factors[:3]],
             "observations": [f"{x['observation']} ({x['when']}, reference {x['reference']})" for x in flags],
@@ -232,7 +246,9 @@ class Orchestrator:
                           "patient_id": patient_id, "input_sha256": data["sha256"] if data else None,
                           "model_version": self.predictor.card["model_version"],
                           "trained_on": self.predictor.card["trained_on"],
-                          "ensemble_weights": self.predictor.weights, "threshold": self.predictor.threshold,
+                          "combiner": self.predictor.combiner, "threshold": self.predictor.threshold,
+                          "threshold_high": self.predictor.threshold_high,
+                          "risk_category": pred["risk_category"] if pred else None,
                           "probability": pred["probability"] if pred else None,
                           "alert": pred["alert"] if pred else None,
                           "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}

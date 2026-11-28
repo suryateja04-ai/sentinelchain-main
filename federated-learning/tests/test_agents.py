@@ -9,6 +9,8 @@ from fedsepsis.agents import BLOCKED, ExplainabilityAgent, Orchestrator  # noqa:
 from fedsepsis.config import FEATURES  # noqa: E402
 from fedsepsis.experiment import run  # noqa: E402
 from fedsepsis.inference import window_sha256  # noqa: E402
+from fedsepsis.models import DEFAULT_NEURAL  # noqa: E402
+from fedsepsis.shared import DEFAULT_SHARED  # noqa: E402
 from fedsepsis.unit import HospitalUnit  # noqa: E402
 from make_synthetic import write_hospital  # noqa: E402
 
@@ -19,7 +21,7 @@ def unit_folder(tmp_path_factory):
     write_hospital(str(root / "A"), 120, 0.0, 3, "p0")
     write_hospital(str(root / "B"), 120, 0.08, 4, "p1")
     units = [HospitalUnit.from_folder(h, h, str(root / h)) for h in ("A", "B")]
-    run(units, ["fedavg"], ["logistic_regression", "gru"], ["lightgbm"], rounds=1,
+    run(units, ["fedavg"], DEFAULT_NEURAL, DEFAULT_SHARED, rounds=1,
         artifacts=str(root / "art"), synthetic=True, log=lambda *a: None)
     sep = next(p for p in units[0].test_p if p.y.max() > 0 and len(p.y) >= 16)
     return str(root / "art" / "fedavg" / "hospital_A"), sep
@@ -36,6 +38,10 @@ def test_three_agents_complete(unit_folder):
     assert 0 <= pred["probability"] <= 1 and pred["alert"] == (pred["probability"] >= pred["threshold"])
     assert set(pred["operating_point"]) >= {"precision", "sensitivity", "specificity", "alerts_per_100"}
     assert abs(sum(m["weight"] for m in pred["models"]) - 1) < 1e-3
+    assert pred["combiner"] == "stacking" and pred["risk_category"] in ("Low", "Moderate", "High")
+    assert {m["model"] for m in pred["models"]} == set(DEFAULT_NEURAL) | set(DEFAULT_SHARED)
+    assert all("meta_coefficient" in m for m in pred["models"])
+    assert t["audit"]["risk_category"] == pred["risk_category"]
     assert t["audit"]["hospital_id"] == "A"
     assert t["audit"]["input_sha256"] == window_sha256(pat.x[-16:])
 

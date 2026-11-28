@@ -54,6 +54,7 @@ code { font-family:"DejaVu Sans Mono",monospace; font-size:8.7pt; background:var
 .ag3 .n { font-size:7.5pt; font-weight:bold; letter-spacing:.08em; color:var(--acc); }
 .ag3 b { display:block; font-size:9.6pt; margin:1pt 0 3pt; }
 .ag3 ul { margin:0; padding-left:11pt; } .ag3 li { margin-bottom:1.5pt; }
+.ag3 li b { display:inline; font-size:8.6pt; margin:0; }
 </style></head><body>
 
 <div class="cover">
@@ -106,7 +107,7 @@ The data stays in each hospital; only signed and validated model updates travel 
   </div>
   <div class="arrow">➜</div>
   <div class="col">
-    <div class="out"><b>Personalisation</b>each hospital calibrates, weights and sets its own threshold on its own validation patients</div>
+    <div class="out"><b>Personalisation</b>each hospital fits its stacking meta-learner and thresholds on its own validation patients</div>
     <div class="out"><b>Three agents</b>1 data gathering and preprocessing &middot; 2 sepsis prediction &middot; 3 explainability and clinical guidance</div>
     <div class="out"><b>Clinician</b>sees risk, reasons, flags and alerts</div>
   </div>
@@ -127,7 +128,7 @@ The data stays in each hospital; only signed and validated model updates travel 
 <h2><span class="no">4</span>One federated round</h2>
 <div class="steps">
   <div class="step"><div><b>Universal update</b><span>The server sends the current global model to every hospital unit. Every hospital starts round 1 from the same initial weights.</span></div></div>
-  <div class="step"><div><b>Local training</b><span>Each unit trains on its own training windows for one local epoch (Adam, learning rate 0.001, batch 256, positive-class weight from the federation's counts). With FedProx a proximal term keeps the local model close to the global one.</span></div></div>
+  <div class="step"><div><b>Local training</b><span>For each architecture separately, each unit trains on its own training windows for one local epoch (Adam, learning rate 0.001, batch 256, positive-class weight from the federation's counts). With FedProx a proximal term keeps the local model close to the global one.</span></div></div>
   <div class="step"><div><b>Signing</b><span>The unit signs its update and sample count with HMAC-SHA256 using the secret key it received at registration.</span></div></div>
   <div class="step"><div><b>Security Layer</b><span>The server recomputes the signature. An update from an unknown client, or one changed in transit, is dropped.</span></div></div>
   <div class="step"><div><b>Orchestrator Agent</b><span>Validates every verified update (Section 6) and filters out faulty or malicious ones. Each decision is logged with its reason.</span></div></div>
@@ -153,13 +154,33 @@ The data stays in each hospital; only signed and validated model updates travel 
 <li>Each hospital sends, per variable, a 4,096-bin histogram over that range, the number of observed values, and their sum and sum of squares. Each hour is counted once for every training window it appears in, as in Phase-I.</li></ol>
 <p>The server reads the global median from the merged histogram (accurate to one bin width). Because missing values are replaced by that median, the global mean and standard deviation can then be computed exactly from the sums.</p>
 
-<h3>Models in the federation</h3>
+<h3>Model architectures</h3>
+<p>Each neural architecture is federated <b>on its own</b>: hospitals average weights only with other copies of the same architecture, because different architectures cannot share weights. Models that cannot be averaged at all (boosted trees) are trained at every hospital and shared as trained models. A per-hospital <b>stacking meta-learner</b> then combines everything into the final probability and risk category.</p>
+<div class="flow3" style="grid-template-columns:1.25fr 1fr 1fr">
+  <div class="ag3"><div class="n">FEDERATED PER ARCHITECTURE (FedAvg / FedProx)</div>
+  <ul><li><b>MB-TCN</b>: three causal TCN branches (kernel 2, 3, 5; dilations 1, 2, 4)</li>
+  <li><b>CNN-RNN</b>: two causal 1-D convolutions, then a GRU</li>
+  <li><b>Event aggregation + LSTM</b>: vitals as an LSTM sequence; each lab as an event (last value, hours since measured, number of measurements)</li>
+  <li><b>LSTM</b>: recurrent model, also the feature extractor below</li>
+  <li><b>Transformer</b>: 2-layer self-attention encoder over the 16 hours</li></ul></div>
+  <div class="ag3"><div class="n">SHARED AS TRAINED MODELS</div>
+  <ul><li><b>Five-model XGBoost ensemble</b>: five boosted models with different seeds and 80% row and column subsampling, averaged</li>
+  <li><b>LSTM deep features + boosted ensemble</b>: hidden state of the federated LSTM plus the latest hour's values, fed to LightGBM</li></ul></div>
+  <div class="ag3"><div class="n">COMBINED PER HOSPITAL</div>
+  <ul><li><b>Stacking meta-learner</b>: logistic regression on the models' log-odds, trained on out-of-fold predictions of that hospital's validation patients</li>
+  <li><b>Final output</b>: sepsis probability and risk category (Low, Moderate, High)</li></ul></div>
+</div>
 <table>
-<tr><th>Model</th><th>How it is federated</th></tr>
-<tr><td>GRU, LSTM, Temporal CNN, Logistic Regression</td><td>Federated averaging of weights over rounds (FedAvg or FedProx)</td></tr>
-<tr><td>LightGBM, XGBoost</td><td>Trees cannot be averaged weight by weight. Each hospital trains its own and shares the trained model; the federation's score for a tree type is the window-weighted average of the hospitals' models</td></tr>
-<tr><td>Random Forest, Linear SVM</td><td>Left out: both had ensemble weight 0 in Phase-I, and Random Forest took about 122 ms per window with a 682 MB file</td></tr>
+<tr><th>Architecture</th><th>Reference given with the proposal</th></tr>
+<tr><td>MB-TCN (multi-branch temporal convolutional network)</td><td>IEEE JBHI, 2022</td></tr>
+<tr><td>CNN-RNN</td><td>IEEE Computing in Cardiology (CinC), 2019</td></tr>
+<tr><td>Heterogeneous event aggregation + LSTM</td><td>IEEE CinC, 2019</td></tr>
+<tr><td>LSTM deep feature extraction + ensemble</td><td>CinC, 2019</td></tr>
+<tr><td>Five-model XGBoost ensemble</td><td>IEEE CinC, 2019</td></tr>
 </table>
+<div class="box note"><b class="lbl">Before citing</b>
+The architectures above are this project's implementations of each idea, with this module's layer sizes. The exact papers (authors, titles, years) must be checked and read before they are cited in the report, so that any examiner question about them can be answered.</div>
+<p>The Phase-I models (Logistic Regression, GRU, Temporal CNN, LightGBM, XGBoost) remain available as options. Random Forest and Linear SVM are left out: both had ensemble weight 0 in Phase-I, and Random Forest took about 122 ms per window with a 682 MB file.</p>
 
 <h2><span class="no">6</span>Security Layer and Orchestrator Agent</h2>
 <h3>Security Layer</h3>
@@ -186,11 +207,15 @@ FedProx:   local objective at hospital k
 <p><b>FedAvg</b> averages the hospitals' models in proportion to their training windows. When hospitals are very different (non-IID), their local models can drift apart and the average gets worse. <b>FedProx</b> adds a proximal term that keeps each local model close to the current global model, which usually makes training more stable on non-IID data. Both are run and compared.</p>
 
 <h2><span class="no">8</span>Each hospital runs on its own data</h2>
-<p>After federated training, every hospital personalises the shared models on <b>its own validation patients</b>, exactly as Phase-I did on the pooled validation set:</p>
-<ul><li><b>Isotonic calibration</b> per model, so probabilities match that hospital's own sepsis rate.</li>
-<li><b>Ensemble weights</b> found with SLSQP on that hospital's validation log-loss.</li>
-<li><b>Alert threshold</b> by the same rule: best F1 with recall &ge; 0.50, on that hospital's validation patients.</li></ul>
-<p>So Hospital A and Hospital B share what they learn but each gets an ensemble and threshold that fit its own patients. The unit's artifacts (preprocessor, models, calibrators, weights, threshold, model card) are stored in the hospital's own folder, and that hospital's Sepsis Prediction Agent loads them.</p>
+<p>After federated training, every hospital fits the final combination on <b>its own validation patients</b>:</p>
+<ul><li><b>Stacking meta-learner</b> (default): a logistic regression on the log-odds of every model. No base model trained on the validation patients, so their predictions there are out-of-fold. The meta-learner's thresholds are chosen on its own out-of-fold predictions (patient-grouped 5-fold cross-validation over the validation patients); it is then refitted on all of them.</li>
+<li><b>Weighted combination</b> (the Phase-I method, kept for comparison): isotonic calibration per model and SLSQP weights on validation log-loss.</li>
+<li><b>Alert threshold</b>: best F1 with recall &ge; 0.50. <b>High-risk threshold</b>: best F1 with recall &ge; 0.25.</li></ul>
+<table><tr><th>Risk category</th><th>Rule</th><th>Guidance shown</th></tr>
+<tr><td>Low</td><td>below the alert threshold</td><td>Risk below this hospital's alert threshold; continue routine monitoring</td></tr>
+<tr><td>Moderate</td><td>alert threshold to high-risk threshold</td><td>Elevated sepsis risk detected; clinical review recommended (alert)</td></tr>
+<tr><td>High</td><td>at or above the high-risk threshold</td><td>High sepsis risk detected; prompt clinical review recommended (alert)</td></tr></table>
+<p>So Hospital A and Hospital B share what they learn but each gets a meta-learner and thresholds that fit its own patients. The unit's artifacts (preprocessor, models, meta-learner, calibrators, thresholds, model card) are stored in the hospital's own folder, and that hospital's Sepsis Prediction Agent loads them.</p>
 <p>The audit record written by the orchestrator includes the <b>hospital ID</b>, the <b>federated model version</b> and the list of hospitals the model was trained on, next to the SHA-256 of the input window.</p>
 
 <h2><span class="no">9</span>Three-agent pipeline in each hospital unit</h2>
@@ -199,7 +224,7 @@ FedProx:   local objective at hospital k
   <div class="ag3"><div class="n">AGENT 1</div><b>Data Gathering and Preprocessing</b>
   <ul><li>Gathers the latest 16-hour window (16 &times; 39) from the hospital's record</li><li>Fingerprints the input as received (SHA-256)</li><li>Validates shape and history length; sets impossible values to missing</li><li>Reports vitals and labs observed</li><li>Applies the federated imputer and scaler</li><li>Measures slope and 4-hour change of key vitals</li></ul></div>
   <div class="ag3"><div class="n">AGENT 2</div><b>Sepsis Prediction</b>
-  <ul><li>Scores the window with the GRU, LSTM, Temporal CNN, Logistic Regression, LightGBM and XGBoost models</li><li>Calibrates each score with the hospital's isotonic calibrators</li><li>Combines them with the hospital's ensemble weights</li><li>Decides the alert with the hospital's own threshold</li><li>Reports the hospital's precision, sensitivity, specificity and alerts per 100 windows at that threshold</li></ul></div>
+  <ul><li>Scores the window with the five federated architectures and the two shared models</li><li>Combines them with the hospital's stacking meta-learner</li><li>Decides the alert and the risk category (Low, Moderate, High) with the hospital's own thresholds</li><li>Reports the hospital's precision, sensitivity, specificity and alerts per 100 windows at that threshold</li></ul></div>
   <div class="ag3"><div class="n">AGENT 3</div><b>Explainability and Clinical Guidance</b>
   <ul><li>Occlusion: contribution of every observed signal, in percentage points</li><li>Flags latest values outside adult reference ranges</li><li>Writes fixed decision-support guidance</li><li>Blocks diagnosis, treatment and medication wording</li><li>Builds the clinician report</li></ul></div>
 </div>
@@ -232,6 +257,8 @@ An agent should own one complete responsibility and make its own decisions. Gett
 <ul><li>Global validation F1 against communication rounds, FedAvg vs FedProx.</li>
 <li>FedAvg vs FedProx: accuracy, F1 and AUROC.</li>
 <li>Per-client F1 and AUROC: local vs FedAvg vs FedProx vs centralised.</li>
+<li>Each architecture's AUROC, and stacking vs weighted combination.</li>
+<li>Patients and sepsis rate in each risk category.</li>
 <li>Records (patients and windows) per hospital client.</li>
 <li>Round log of the Orchestrator Agent, including the attack simulation.</li></ul>
 <div class="box note"><b class="lbl">Results</b>
@@ -261,7 +288,7 @@ No federated results are reported here yet. They will come only from running the
 <table>
 <tr><th>Reference</th><th>This project</th><th>Reason</th></tr>
 <tr><td>UCI heart disease, 5 simulated clients</td><td>PhysioNet sepsis, 2 real hospital systems (more by ICU type)</td><td>Real hospital boundaries</td></tr>
-<tr><td>One MLP</td><td>Four neural models plus shared tree models, then a calibrated ensemble</td><td>Keeps the Phase-I ensemble</td></tr>
+<tr><td>One MLP</td><td>Five architectures federated one by one, two shared models, stacking meta-learner</td><td>Diverse models make different errors</td></tr>
 <tr><td>Diagnosis Agent using an LLM</td><td>Explainability and Clinical Guidance Agent (rule-based wording)</td><td>The project never states a diagnosis; fixed safe wording only</td></tr>
 <tr><td>SHAP (proposed)</td><td>Occlusion now, SHAP comparison planned</td><td>Works on the whole ensemble</td></tr>
 <tr><td>One global model</td><td>Global model plus per-hospital calibration, weights and threshold</td><td>Each hospital runs on its own data</td></tr>
@@ -279,7 +306,11 @@ No federated results are reported here yet. They will come only from running the
 <tr><td>Run on the real PhysioNet files</td><td class="todo">To do (on the team laptop, where the data is)</td></tr>
 <tr><td>Hospital Unit and Central Server portal pages</td><td class="todo">To do after this report is approved</td></tr>
 <tr><td>Three-agent pipeline with orchestrator and audit record</td><td class="tick">Built and tested (completion, early stop, cleaning, flags, wording, audit hash)</td></tr>
-<tr><td>Replacing the ten agents in the deployed portal and Python service</td><td class="todo">Needs the portal and service source code</td></tr>
+<tr><td>MB-TCN, CNN-RNN, event aggregation + LSTM, LSTM, Transformer (federated per architecture)</td><td class="tick">Built and tested (each trains; identical start weights; event features checked)</td></tr>
+<tr><td>Five-model XGBoost ensemble and LSTM deep features + LightGBM (shared models)</td><td class="tick">Built and tested (fit, predict, save and reload)</td></tr>
+<tr><td>Stacking meta-learner on out-of-fold predictions, risk categories</td><td class="tick">Built and tested</td></tr>
+<tr><td>Three agents shown in the deployed portal</td><td class="tick">Done (built site updated)</td></tr>
+<tr><td>Three agents and new models in the Python prediction service</td><td class="todo">Needs the service source code</td></tr>
 </table>
 
 <h3>How to run</h3>

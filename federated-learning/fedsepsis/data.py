@@ -88,12 +88,18 @@ class WindowSet:
         """Impute and scale every hour once, so batches are simple slices."""
         self._rows = np.concatenate([prep.transform(p.x) for p in self.patients]) if self.patients \
             else np.zeros((0, len(FEATURES)), np.float32)
+        self._observed = np.concatenate([(~np.isnan(p.x)).astype(np.float32) for p in self.patients]) \
+            if self.patients else np.zeros((0, len(FEATURES)), np.float32)
         offsets = np.cumsum([0] + [len(p.y) for p in self.patients])[:-1]
         self._start = offsets[self.index[:, 0]] + self.index[:, 1] - WINDOW + 1
 
-    def batch(self, ids: np.ndarray) -> np.ndarray:
-        """Preprocessed windows, shape (len(ids), 16, 39); call prepare() first."""
-        return self._rows[self._start[ids][:, None] + np.arange(WINDOW)]
+    def batch(self, ids: np.ndarray, with_mask: bool = False) -> np.ndarray:
+        """Preprocessed windows, shape (len(ids), 16, 39); call prepare() first.
+        with_mask adds 39 observed flags (1 = measured that hour): shape (len(ids), 16, 78)."""
+        rows = self._start[ids][:, None] + np.arange(WINDOW)
+        if with_mask:
+            return np.concatenate([self._rows[rows], self._observed[rows]], 2)
+        return self._rows[rows]
 
     def flat(self, ids: np.ndarray | None = None) -> np.ndarray:
         ids = np.arange(len(self)) if ids is None else ids

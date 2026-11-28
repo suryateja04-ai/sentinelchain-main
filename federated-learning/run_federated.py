@@ -12,8 +12,9 @@ import time
 
 from fedsepsis.data import load_hospital, split_by_icu
 from fedsepsis.experiment import run, to_json
-from fedsepsis.models import NEURAL
-from fedsepsis.unit import TREES, HospitalUnit
+from fedsepsis.models import DEFAULT_NEURAL, NEURAL
+from fedsepsis.shared import ALL_SHARED, DEFAULT_SHARED
+from fedsepsis.unit import HospitalUnit
 
 
 def main():
@@ -22,8 +23,12 @@ def main():
                     help="one hospital unit: short id, display name, folder of .psv files")
     ap.add_argument("--schemes", nargs="+", default=["local", "fedavg", "fedprox", "centralized"],
                     choices=["local", "fedavg", "fedprox", "centralized"])
-    ap.add_argument("--neural", nargs="*", default=list(NEURAL), choices=list(NEURAL))
-    ap.add_argument("--trees", nargs="*", default=list(TREES), choices=list(TREES))
+    ap.add_argument("--neural", nargs="*", default=DEFAULT_NEURAL, choices=list(NEURAL),
+                    help="architectures federated with FedAvg/FedProx, one at a time")
+    ap.add_argument("--shared", "--trees", nargs="*", default=DEFAULT_SHARED, choices=ALL_SHARED,
+                    help="models each hospital trains and shares as trained models")
+    ap.add_argument("--combiner", default="stacking", choices=["stacking", "weighted"],
+                    help="per-hospital combination of the models")
     ap.add_argument("--rounds", type=int, default=5, help="federated rounds (local: epochs)")
     ap.add_argument("--local-epochs", type=int, default=1, help="epochs per hospital per round")
     ap.add_argument("--fedprox-mu", type=float, default=0.01, help="proximal term for the fedprox scheme")
@@ -31,7 +36,8 @@ def main():
                     help="turn each hospital into one client per ICU type (MICU, SICU, Unknown)")
     ap.add_argument("--attack", nargs=2, action="append", metavar=("CLIENT", "KIND"), default=[],
                     help="simulate a faulty client: KIND is scale, signflip, noise, nan or tamper")
-    ap.add_argument("--tree-sample", type=int, default=None, help="max training windows for tree models")
+    ap.add_argument("--shared-sample", "--tree-sample", type=int, default=None,
+                    help="max training windows for the shared models")
     ap.add_argument("--limit", type=int, default=None, help="use only the first N patients per hospital")
     ap.add_argument("--artifacts", default=None, help="folder for each hospital's deployed models")
     ap.add_argument("--out", default="results/federated_results.json")
@@ -50,8 +56,8 @@ def main():
             s = units[-1].summary()
             print(f"  client {cid}: train {s['train']['windows']:,} windows, "
                   f"val {s['validation']['windows']:,}, test {s['test']['windows']:,}")
-    res = run(units, a.schemes, a.neural, a.trees, a.rounds, a.local_epochs, a.fedprox_mu,
-              a.tree_sample, a.artifacts, a.synthetic, dict(a.attack))
+    res = run(units, a.schemes, a.neural, a.shared, a.rounds, a.local_epochs, a.fedprox_mu,
+              a.shared_sample, a.artifacts, a.synthetic, dict(a.attack), combiner=a.combiner)
     res["runtime_seconds"] = round(time.time() - t0, 1)
     to_json(res, a.out)
     print(f"done in {res['runtime_seconds']} s -> {a.out}")

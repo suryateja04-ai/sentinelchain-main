@@ -13,6 +13,7 @@ import torch
 from . import models as M
 from .config import N_FEATURES, WINDOW
 from .fedstats import Preprocessor
+from .shared import predict_shared
 
 
 def window_sha256(window: np.ndarray) -> str:
@@ -30,40 +31,40 @@ class HospitalPredictor:
             m = M.build(name)
             m.load_state_dict(torch.load(os.path.join(folder, f"{name}.pt"), map_location="cpu"))
             self.neural[name] = m.eval()
-        trees = os.path.join(folder, "trees.joblib")
-        self.tree_sets = joblib.load(trees) if os.path.exists(trees) else []
-        self.cal = joblib.load(os.path.join(folder, "calibrators.joblib"))
-        self.weights = self.card["ensemble_weights"]
-        self.threshold = self.card["threshold"]
+        shared = os.path.join(folder, "shared_models.joblib")
+        self.shared_sets = joblib.load(shared) if os.path.exists(shared) else []
+        self.pers = joblib.load(os.path.join(folder, "personalisation.joblib"))
+        self.weights = self.pers.weights
+        self.threshold = self.pers.threshold
+        self.threshold_high = self.pers.threshold_high
+        self.combiner = self.pers.combiner
 
     @torch.no_grad()
     def score_batch(self, windows: np.ndarray) -> dict:
-        """windows: raw (n, 16, 39) with NaN for missing. Returns the ensemble probability
-        and every model's raw and calibrated score, each of length n."""
+        """windows: raw (n, 16, 39) with NaN for missing. Returns the final probability, the
+        risk category and every model's raw and calibrated score, each of length n."""
         windows = np.asarray(windows, np.float32)
         if windows.ndim != 3 or windows.shape[1:] != (WINDOW, N_FEATURES):
             raise ValueError(f"expected (n, {WINDOW}, {N_FEATURES}), got {windows.shape}")
         x = self.prep.transform(windows)
-        raw = {n: torch.sigmoid(m(torch.from_numpy(x))).numpy() for n, m in self.neural.items()}
-        if self.tree_sets:
-            flat = x.reshape(len(x), -1)
-            total = sum(n for _, n in self.tree_sets)
-            for name in self.tree_sets[0][0]:
-                raw[name] = sum(t[name].predict_proba(flat)[:, 1] * n for t, n in self.tree_sets) / total
-        calibrated = {m: self.cal[m].predict(r) for m, r in raw.items()}
-        p = sum(calibrated[m] * w for m, w in self.weights.items())
-        return {"probability": np.asarray(p, float), "raw": raw, "calibrated": calibrated}
+        xm = np.concatenate([x, (~np.isnan(windows)).astype(np.float32)], 2)
+        raw = {n: torch.sigmoid(m(torch.from_numpy(xm if M.uses_mask(m) else x))).numpy()
+               for n, m in self.neural.items()}
+        raw.update(predict_shared(self.shared_sets, x))
+        p = np.asarray(self.pers.predict(raw), float)
+        return {"probability": p, "category": [self.pers.category(v) for v in p],
+                "raw": raw, "calibrated": self.pers.calibrated(raw)}
 
     def predict(self, window: np.ndarray) -> dict:
         """One raw (16, 39) window, with the audit fields."""
         s = self.score_batch(np.asarray(window, np.float32)[None])
         p = float(s["probability"][0])
-        return {"probability": p, "alert": p >= self.threshold,
+        return {"probability": p, "alert": p >= self.threshold, "risk_category": s["category"][0],
                 "raw": {m: float(v[0]) for m, v in s["raw"].items()},
                 "calibrated": {m: float(v[0]) for m, v in s["calibrated"].items()},
                 "audit": {"hospital_id": self.card["hospital_id"],
                           "model_version": self.card["model_version"],
                           "trained_on": self.card["trained_on"],
-                          "input_sha256": window_sha256(window),
-                          "ensemble_weights": self.weights, "threshold": self.threshold,
+                          "input_sha256": window_sha256(window), "combiner": self.combiner,
+                          "threshold": self.threshold, "threshold_high": self.threshold_high,
                           "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}}
