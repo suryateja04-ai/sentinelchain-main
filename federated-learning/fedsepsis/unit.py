@@ -15,6 +15,7 @@ from .shared import ALL_SHARED, DEFAULT_SHARED, build_shared, predict_shared
 
 BATCH = 256
 LR = 1e-3
+NEG_KEEP = 1.0     # share of non-sepsis windows used in each local epoch (all sepsis windows are used)
 TREES = tuple(ALL_SHARED)          # kept for the command line
 
 
@@ -66,18 +67,23 @@ class HospitalUnit:
         dev = device()
         model = M.build(name).to(dev)
         model.load_state_dict(state)
-        mask = M.uses_mask(model)
         anchor = [p.detach().clone() for p in model.parameters()] if mu > 0 else None
         opt = torch.optim.Adam(model.parameters(), lr=LR)
-        loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(pos_weight, device=dev))
+        # with fewer negatives per epoch the class weight shrinks in proportion
+        loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(pos_weight * NEG_KEEP, device=dev))
         rng = np.random.default_rng(seed)
         y_all = self.train.labels
+        pos_ids, neg_ids = np.where(y_all == 1)[0], np.where(y_all == 0)[0]
         model.train()
         for _ in range(epochs):
-            order = rng.permutation(len(self.train))
+            if NEG_KEEP < 1.0:
+                keep = rng.choice(neg_ids, int(len(neg_ids) * NEG_KEEP), replace=False)
+                order = rng.permutation(np.concatenate([pos_ids, keep]))
+            else:
+                order = rng.permutation(len(self.train))
             for s in range(0, len(order), BATCH):
                 ids = order[s:s + BATCH]
-                x = torch.from_numpy(self.train.batch(ids, mask)).to(dev)
+                x = torch.from_numpy(self.train.batch(ids)).to(dev)
                 y = torch.from_numpy(y_all[ids]).to(dev)
                 loss = loss_fn(model(x), y)
                 if anchor is not None:
@@ -94,11 +100,10 @@ class HospitalUnit:
         model = M.build(name).to(dev)
         model.load_state_dict(state)
         model.eval()
-        mask = M.uses_mask(model)
         out = []
         for s in range(0, len(windows), 4096):
             ids = np.arange(s, min(s + 4096, len(windows)))
-            out.append(torch.sigmoid(model(torch.from_numpy(windows.batch(ids, mask)).to(dev))).cpu().numpy())
+            out.append(torch.sigmoid(model(torch.from_numpy(windows.batch(ids)).to(dev))).cpu().numpy())
         return np.concatenate(out) if out else np.zeros(0, np.float32)
 
     # ---------------------------------------------------------------- shared models
@@ -108,12 +113,20 @@ class HospitalUnit:
         ids = np.arange(len(self.train))
         if sample and sample < len(ids):
             ids = np.sort(np.random.default_rng(seed).choice(ids, sample, replace=False))
-        x, y = self.train.batch(ids), self.train.labels[ids]
-        return {name: build_shared(name, states or {}, seed).fit(x, y) for name in which}, len(ids)
+        xwin, feats, y = self.train.batch(ids), self.train.features(ids), self.train.labels[ids]
+        return {name: build_shared(name, states or {}, seed).fit(xwin, feats, y) for name in which}, len(ids)
 
     @staticmethod
     def predict_shared(sets, windows):
-        return predict_shared(sets, windows.batch(np.arange(len(windows)))) if sets else {}
+        if not sets:
+            return {}
+        out = {}
+        for s in range(0, len(windows), 50000):
+            ids = np.arange(s, min(s + 50000, len(windows)))
+            part = predict_shared(sets, windows.batch(ids), windows.features(ids))
+            for k, v in part.items():
+                out.setdefault(k, []).append(v)
+        return {k: np.concatenate(v) for k, v in out.items()}
 
     # ---------------------------------------------------------------- personalisation
     def personalise(self, val_raw: dict, combiner="stacking") -> Personalisation:

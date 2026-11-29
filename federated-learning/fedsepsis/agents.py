@@ -52,26 +52,28 @@ class DataAgent:
     name = "Data Gathering and Preprocessing Agent"
 
     def __init__(self, predictor: HospitalPredictor):
-        self.prep = predictor.prep
+        self.p = predictor
 
-    def run(self, record: np.ndarray, end_hour: int | None = None) -> dict:
-        """record: the patient's hourly (T, 39) values; the window ends at end_hour (default: last)."""
+    def run(self, record: np.ndarray, end_hour: int | None = None, iculos: np.ndarray | None = None) -> dict:
+        """record: the patient's hourly (T, 39) values since ICU admission; the assessment is for
+        the window ending at row end_hour (default: the last row). Only rows up to it are used."""
         record = np.asarray(record, np.float32)
         if record.ndim != 2 or record.shape[1] != N_FEATURES:
             raise DataError(f"record must have {N_FEATURES} columns, got shape {record.shape}")
         end = len(record) - 1 if end_hour is None else int(end_hour)
         if end < WINDOW - 1 or end >= len(record):
             raise DataError(f"need {WINDOW} hours ending at hour {end + 1}; record has {len(record)} hours")
-        window = record[end - WINDOW + 1:end + 1].copy()
-        received_sha = window_sha256(window)          # fingerprint of the input as received
+        past = record[:end + 1].copy()
+        received_sha = window_sha256(past[-WINDOW:])   # fingerprint of the window as received
 
         cleaned = []
         for f, (lo, hi) in PLAUSIBLE.items():
             j = FEATURES.index(f)
-            bad = ~np.isnan(window[:, j]) & ((window[:, j] < lo) | (window[:, j] > hi))
+            bad = ~np.isnan(past[:, j]) & ((past[:, j] < lo) | (past[:, j] > hi))
             if bad.any():
                 cleaned.append({"signal": f, "hours": int(bad.sum()), "action": "set to missing"})
-                window[bad, j] = np.nan
+                past[bad, j] = np.nan
+        window = past[-WINDOW:]
         vit = 1 - np.isnan(window[:, :8]).mean()
         lab = 1 - np.isnan(window[:, 8:34]).mean()
         if np.isnan(window[:, :8]).all():
@@ -88,7 +90,9 @@ class DataAgent:
                 change = float(recent[-1] - recent[0]) if len(recent) >= 2 else None
                 trends[f] = {"slope_per_hour": round(slope, 3),
                              "change_4h": None if change is None else round(change, 2)}
-        return {"window": window, "tensor": self.prep.transform(window[None])[0],
+        icu = None if iculos is None else np.asarray(iculos, np.float32)[:end + 1]
+        inp = self.p.inputs(past, None, icu)
+        return {"window": window, "past": past, "iculos": icu, "xin": inp["xin"], "feats": inp["feats"],
                 "sha256": received_sha, "start_hour": end - WINDOW + 2, "end_hour": end + 1,
                 "quality": {"vitals_observed": round(float(vit), 3), "labs_observed": round(float(lab), 3),
                             "cleaned": cleaned},
@@ -103,7 +107,7 @@ class PredictionAgent:
         self.p = predictor
 
     def run(self, data: dict) -> dict:
-        s = self.p.score_batch(data["window"][None])
+        s = self.p.score(data["xin"][None], data["feats"][None])
         prob = float(s["probability"][0])
         meta = self.p.pers.meta_coefficients()
         z = {m: float(np.log(max(min(float(s["raw"][m][0]), 1 - 1e-6), 1e-6) /
@@ -136,16 +140,20 @@ class ExplainabilityAgent:
     def __init__(self, predictor: HospitalPredictor):
         self.p = predictor
 
-    def explain(self, window: np.ndarray, prob: float, top: int = 8) -> list:
-        """Occlusion: hide one signal across all 16 hours (it is then imputed), score again;
+    def explain(self, past: np.ndarray, iculos, prob: float, top: int = 8) -> list:
+        """Occlusion: treat one signal as never measured in this stay, score again;
         contribution = risk with the signal - risk without it, in percentage points."""
-        observed = [j for j in range(N_FEATURES) if not np.isnan(window[:, j]).all()]
+        observed = [j for j in range(N_FEATURES) if not np.isnan(past[:, j]).all()]
         if not observed:
             return []
-        batch = np.repeat(window[None], len(observed), 0)
-        for k, j in enumerate(observed):
-            batch[k, :, j] = np.nan
-        hidden = self.p.score_batch(batch)["probability"]
+        xins, feats = [], []
+        for j in observed:
+            hidden_rec = past.copy()
+            hidden_rec[:, j] = np.nan
+            inp = self.p.inputs(hidden_rec, None, iculos)
+            xins.append(inp["xin"])
+            feats.append(inp["feats"])
+        hidden = self.p.score(np.stack(xins), np.stack(feats))["probability"]
         rows = [{"signal": FEATURES[j], "name": NAMES.get(FEATURES[j], FEATURES[j]),
                  "contribution_points": round(100 * (prob - float(h)), 2)} for j, h in zip(observed, hidden)]
         rows = [r for r in rows if r["contribution_points"] != 0]
@@ -192,7 +200,7 @@ class ExplainabilityAgent:
         return lines
 
     def run(self, data: dict, pred: dict) -> dict:
-        factors = self.explain(data["window"], pred["probability"])
+        factors = self.explain(data["past"], data["iculos"], pred["probability"])
         flags = self.flags(data["window"])
         guidance = self.check_wording(self.guidance(pred["risk_category"], flags))
         report = {
@@ -215,7 +223,8 @@ class Orchestrator:
         self.agents = [DataAgent(self.predictor), PredictionAgent(self.predictor),
                        ExplainabilityAgent(self.predictor)]
 
-    def assess(self, record: np.ndarray, patient_id: str = "", end_hour: int | None = None) -> dict:
+    def assess(self, record: np.ndarray, patient_id: str = "", end_hour: int | None = None,
+               iculos: np.ndarray | None = None) -> dict:
         trace = {"trace_id": "SC-" + uuid.uuid4().hex[:6].upper(),
                  "hospital_id": self.predictor.card["hospital_id"], "patient_id": patient_id, "stages": []}
         t_all = time.perf_counter()
@@ -225,7 +234,7 @@ class Orchestrator:
             stage = {"agent": agent.name, "status": "completed", "errors": []}
             try:
                 if isinstance(agent, DataAgent):
-                    data = agent.run(record, end_hour)
+                    data = agent.run(record, end_hour, iculos)
                     stage["output"] = {k: data[k] for k in ("start_hour", "end_hour", "quality", "trends")}
                 elif isinstance(agent, PredictionAgent):
                     pred = agent.run(data)

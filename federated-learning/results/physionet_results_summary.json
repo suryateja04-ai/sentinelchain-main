@@ -1,0 +1,190 @@
+{
+ "fedprox": {
+  "per_hospital": {
+   "A": {
+    "auroc": 0.84,
+    "auprc": 0.133,
+    "accuracy": 0.9082,
+    "sensitivity": 0.4384,
+    "specificity": 0.9202,
+    "precision": 0.1231,
+    "flagged_early": 0.4746,
+    "median_lead_h": 29.0,
+    "false_alert_patients": 0.0756
+   },
+   "B": {
+    "auroc": 0.875,
+    "auprc": 0.136,
+    "accuracy": 0.9296,
+    "sensitivity": 0.4744,
+    "specificity": 0.9365,
+    "precision": 0.1005,
+    "flagged_early": 0.5762,
+    "median_lead_h": 34.0,
+    "false_alert_patients": 0.0633
+   }
+  },
+  "combined": {
+   "windows": 188743,
+   "auroc_weighted": 0.857,
+   "accuracy": 0.9187,
+   "sensitivity": 0.4515,
+   "specificity": 0.9282,
+   "precision": 0.1134,
+   "npv": 0.9881,
+   "sepsis_patients_flagged_early": "218/427",
+   "flagged_early_rate": 0.5105,
+   "false_alert_patients": "494/7113",
+   "false_alert_rate": 0.0695
+  },
+  "models_test": {
+   "A": {
+    "mb_tcn": 0.772,
+    "cnn_rnn": 0.785,
+    "event_lstm": 0.792,
+    "lstm": 0.763,
+    "transformer": 0.792,
+    "xgb_ensemble5": 0.837,
+    "lstm_deep_gbm": 0.812,
+    "lightgbm": 0.833
+   },
+   "B": {
+    "mb_tcn": 0.827,
+    "cnn_rnn": 0.813,
+    "event_lstm": 0.842,
+    "lstm": 0.801,
+    "transformer": 0.821,
+    "xgb_ensemble5": 0.866,
+    "lstm_deep_gbm": 0.842,
+    "lightgbm": 0.869
+   }
+  },
+  "combiners_test": {
+   "A": {
+    "stacking": 0.8397,
+    "weighted": 0.8408
+   },
+   "B": {
+    "stacking": 0.8753,
+    "weighted": 0.8794
+   }
+  },
+  "best_val_auroc_per_architecture": {
+   "mb_tcn": 0.806351,
+   "cnn_rnn": 0.808012,
+   "event_lstm": 0.823074,
+   "lstm": 0.799058,
+   "transformer": 0.830549
+  }
+ },
+ "centralized": {
+  "per_hospital": {
+   "A": {
+    "auroc": 0.844,
+    "auprc": 0.133,
+    "accuracy": 0.9066,
+    "sensitivity": 0.4384,
+    "specificity": 0.9186,
+    "precision": 0.1209,
+    "flagged_early": 0.5,
+    "median_lead_h": 31.5,
+    "false_alert_patients": 0.0644
+   },
+   "B": {
+    "auroc": 0.885,
+    "auprc": 0.154,
+    "accuracy": 0.9444,
+    "sensitivity": 0.4363,
+    "specificity": 0.952,
+    "precision": 0.1197,
+    "flagged_early": 0.5232,
+    "median_lead_h": 28.0,
+    "false_alert_patients": 0.0458
+   }
+  },
+  "combined": {
+   "windows": 188743,
+   "auroc_weighted": 0.864,
+   "accuracy": 0.9251,
+   "sensitivity": 0.4376,
+   "specificity": 0.935,
+   "precision": 0.1205,
+   "npv": 0.9879,
+   "sepsis_patients_flagged_early": "217/427",
+   "flagged_early_rate": 0.5082,
+   "false_alert_patients": "392/7113",
+   "false_alert_rate": 0.0551
+  },
+  "models_test": {
+   "A": {
+    "mb_tcn": 0.784,
+    "cnn_rnn": 0.786,
+    "event_lstm": 0.78,
+    "lstm": 0.784,
+    "transformer": 0.766,
+    "xgb_ensemble5": 0.84,
+    "lstm_deep_gbm": 0.821,
+    "lightgbm": 0.843
+   },
+   "B": {
+    "mb_tcn": 0.819,
+    "cnn_rnn": 0.821,
+    "event_lstm": 0.839,
+    "lstm": 0.817,
+    "transformer": 0.818,
+    "xgb_ensemble5": 0.877,
+    "lstm_deep_gbm": 0.846,
+    "lightgbm": 0.882
+   }
+  },
+  "combiners_test": {
+   "A": {
+    "stacking": 0.8436,
+    "weighted": 0.847
+   },
+   "B": {
+    "stacking": 0.8853,
+    "weighted": 0.8863
+   }
+  },
+  "best_val_auroc_per_architecture": {
+   "mb_tcn": 0.8068,
+   "cnn_rnn": 0.811874,
+   "event_lstm": 0.816882,
+   "lstm": 0.813677,
+   "transformer": 0.82694
+  }
+ },
+ "phase1_reference": {
+  "note": "Phase-I ensemble, pooled split from the Phase-I report (different split; rough comparison)",
+  "auroc": 0.798,
+  "accuracy": 0.872,
+  "sensitivity": 0.482,
+  "specificity": 0.88,
+  "precision": 0.072,
+  "flagged_early_rate": 0.801,
+  "false_alert_rate": 0.243
+ },
+ "setup": {
+  "data": "PhysioNet/CinC 2019, 40,336 patients; Hospital A = training set A (20,336), Hospital B = training set B (20,000)",
+  "split": "per hospital, by patient: 80/20 test, then 80/20 validation, seed 42; centralised uses the same patients pooled",
+  "neural": [
+   "mb_tcn",
+   "cnn_rnn",
+   "event_lstm",
+   "lstm",
+   "transformer"
+  ],
+  "shared": [
+   "xgb_ensemble5",
+   "lstm_deep_gbm",
+   "lightgbm"
+  ],
+  "combiner": "stacking",
+  "rounds": 5,
+  "fedprox_mu": 0.01,
+  "neg_keep_per_epoch": 0.25,
+  "device": "cpu",
+  "evaluation": "windows ending at ICU hour >= 16; thresholds chosen on validation only; test patients never used for training or tuning"
+ }
+}

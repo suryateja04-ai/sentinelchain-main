@@ -6,7 +6,9 @@ Checks, in order, for each update that passed the security layer:
   3. the size of the change from the global model is not far larger than the other
      hospitals' changes (norm > NORM_FACTOR x median of the others),
   4. the change does not point against the other hospitals' changes
-     (cosine similarity with their mean change < MIN_COSINE).
+     (cosine similarity with their mean change < MIN_COSINE). This rule needs at least
+     MIN_PEERS other hospitals: with only two, both point "against" each other whenever the
+     hospitals differ, and the rule cannot tell which one is faulty, so it is only recorded.
 Rejected updates are left out of this round and logged with the reason.
 """
 from __future__ import annotations
@@ -16,6 +18,7 @@ import torch
 
 NORM_FACTOR = 3.0
 MIN_COSINE = -0.1
+MIN_PEERS = 2          # other hospitals needed before the direction rule is enforced
 
 
 def flat_delta(state, base):
@@ -54,7 +57,7 @@ class OrchestratorAgent:
             denom = float(deltas[c].norm() * mean_other.norm())
             cos = float(deltas[c] @ mean_other) / denom if denom > 0 else 1.0
             r["cosine_to_others"] = round(cos, 4)
-            if cos < MIN_COSINE:
+            if cos < MIN_COSINE and len(others) >= MIN_PEERS:
                 r["reasons"].append("update points against the other hospitals")
 
         accepted = []

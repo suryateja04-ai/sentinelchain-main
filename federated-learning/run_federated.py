@@ -42,8 +42,16 @@ def main():
     ap.add_argument("--artifacts", default=None, help="folder for each hospital's deployed models")
     ap.add_argument("--out", default="results/federated_results.json")
     ap.add_argument("--synthetic", action="store_true", help="mark results as synthetic test data")
+    ap.add_argument("--neg-keep", type=float, default=1.0,
+                    help="share of non-sepsis windows per neural epoch (all sepsis windows are kept)")
+    ap.add_argument("--threads", type=int, default=None, help="CPU threads for PyTorch")
     a = ap.parse_args()
 
+    import torch
+    from fedsepsis import unit as unit_module
+    unit_module.NEG_KEEP = a.neg_keep
+    if a.threads:
+        torch.set_num_threads(a.threads)
     t0 = time.time()
     units = []
     for hid, name, folder in a.hospital:

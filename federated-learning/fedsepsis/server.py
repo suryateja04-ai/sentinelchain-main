@@ -111,9 +111,9 @@ def federated_training(units, name, rounds, local_epochs=1, pos_weight=1.0, mu=0
                         "global_digest": digest(state)[:16], "validation": val,
                         "weighted_val_auroc": score, "bytes_up": size * len(units),
                         "bytes_down": size * len(units)})
-        rejected = [x["client"] for x in report if x["status"] == "rejected"]
+        rejected = [f"{x['client']}: {'; '.join(x['reasons'])}" for x in report if x["status"] == "rejected"]
         log(f"  {name:20s} round {r}/{rounds}  accepted {len(accepted)}/{len(units)}"
-            + (f" (rejected {', '.join(rejected)})" if rejected else "")
+            + (f" (rejected {' | '.join(rejected)})" if rejected else "")
             + f"  weighted val AUROC {score:.3f}")
         if score > best_score:
             best, best_score = state, score

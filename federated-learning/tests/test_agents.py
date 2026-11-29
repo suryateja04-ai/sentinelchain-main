@@ -75,5 +75,5 @@ def test_cleaning_flags_and_explanation(unit_folder):
     assert any(f["signal"] == "HR" and f["direction"] == "high" and f["when"] == "1 h before the latest hour"
                for f in flags)
     factors = t["stages"][2]["output"]["factors"]
-    observed = {FEATURES[j] for j in range(39) if not np.isnan(rec[-16:, j]).all()}
+    observed = {FEATURES[j] for j in range(39) if not np.isnan(rec[:, j]).all()}
     assert all(f["signal"] in observed for f in factors)

@@ -12,6 +12,7 @@ import torch
 
 from . import models as M
 from .config import N_FEATURES, WINDOW
+from .features import forward_fill, history_features, iculos_channel
 from .fedstats import Preprocessor
 from .shared import predict_shared
 
@@ -39,25 +40,39 @@ class HospitalPredictor:
         self.threshold_high = self.pers.threshold_high
         self.combiner = self.pers.combiner
 
+    def inputs(self, record: np.ndarray, end: int | None = None, iculos: np.ndarray | None = None) -> dict:
+        """record: the patient's raw hourly (T, 39) values with NaN for missing. Builds the inputs
+        for the window ending at row `end` (default: the last row), using only rows up to `end`."""
+        record = np.asarray(record, np.float32)
+        if record.ndim != 2 or record.shape[1] != N_FEATURES:
+            raise ValueError(f"expected (T, {N_FEATURES}), got {record.shape}")
+        end = len(record) - 1 if end is None else int(end)
+        if end < WINDOW - 1 or end >= len(record):
+            raise ValueError(f"need {WINDOW} hours ending at row {end}; record has {len(record)} rows")
+        past = record[:end + 1]
+        icu = np.arange(1, end + 2, dtype=np.float32) if iculos is None else np.asarray(iculos, np.float32)[:end + 1]
+        vals = self.prep.transform(forward_fill(past))[-WINDOW:]
+        observed = (~np.isnan(past[-WINDOW:])).astype(np.float32)
+        xin = np.concatenate([vals, observed, iculos_channel(icu)[-WINDOW:, None]], 1)
+        feats = history_features(past, icu)[0][-1]
+        return {"window": past[-WINDOW:], "xin": xin, "feats": feats}
+
     @torch.no_grad()
-    def score_batch(self, windows: np.ndarray) -> dict:
-        """windows: raw (n, 16, 39) with NaN for missing. Returns the final probability, the
-        risk category and every model's raw and calibrated score, each of length n."""
-        windows = np.asarray(windows, np.float32)
-        if windows.ndim != 3 or windows.shape[1:] != (WINDOW, N_FEATURES):
-            raise ValueError(f"expected (n, {WINDOW}, {N_FEATURES}), got {windows.shape}")
-        x = self.prep.transform(windows)
-        xm = np.concatenate([x, (~np.isnan(windows)).astype(np.float32)], 2)
-        raw = {n: torch.sigmoid(m(torch.from_numpy(xm if M.uses_mask(m) else x))).numpy()
-               for n, m in self.neural.items()}
-        raw.update(predict_shared(self.shared_sets, x))
+    def score(self, xin: np.ndarray, feats: np.ndarray) -> dict:
+        """xin: (n, 16, 79), feats: (n, n_features). Returns the final probability, the risk
+        category and every model's raw and calibrated score, each of length n."""
+        xin = np.asarray(xin, np.float32)
+        feats = np.asarray(feats, np.float32)
+        raw = {n: torch.sigmoid(m(torch.from_numpy(xin))).numpy() for n, m in self.neural.items()}
+        raw.update(predict_shared(self.shared_sets, xin, feats))
         p = np.asarray(self.pers.predict(raw), float)
         return {"probability": p, "category": [self.pers.category(v) for v in p],
                 "raw": raw, "calibrated": self.pers.calibrated(raw)}
 
-    def predict(self, window: np.ndarray) -> dict:
-        """One raw (16, 39) window, with the audit fields."""
-        s = self.score_batch(np.asarray(window, np.float32)[None])
+    def predict(self, record: np.ndarray, end: int | None = None, iculos: np.ndarray | None = None) -> dict:
+        """One assessment for the window ending at `end`, with the audit fields."""
+        inp = self.inputs(record, end, iculos)
+        s = self.score(inp["xin"][None], inp["feats"][None])
         p = float(s["probability"][0])
         return {"probability": p, "alert": p >= self.threshold, "risk_category": s["category"][0],
                 "raw": {m: float(v[0]) for m, v in s["raw"].items()},
@@ -65,6 +80,6 @@ class HospitalPredictor:
                 "audit": {"hospital_id": self.card["hospital_id"],
                           "model_version": self.card["model_version"],
                           "trained_on": self.card["trained_on"],
-                          "input_sha256": window_sha256(window), "combiner": self.combiner,
+                          "input_sha256": window_sha256(inp["window"]), "combiner": self.combiner,
                           "threshold": self.threshold, "threshold_high": self.threshold_high,
                           "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}}

@@ -8,6 +8,7 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from fedsepsis.config import FEATURES, WINDOW  # noqa: E402
 from fedsepsis.data import WindowSet, load_hospital, split_patients  # noqa: E402
+from fedsepsis.features import forward_fill, history_features  # noqa: E402
 from fedsepsis.experiment import run  # noqa: E402
 from fedsepsis.fedstats import federated_preprocessor  # noqa: E402
 from fedsepsis.inference import HospitalPredictor  # noqa: E402
@@ -52,7 +53,14 @@ def test_windows_and_labels(data):
     assert w.labels[7] == pats[p].y[end]
     prep, _ = federated_preprocessor([w])
     w.prepare(prep)
-    np.testing.assert_allclose(w.batch(np.array([7]))[0], prep.transform(w.raw(7)[None])[0], rtol=1e-6)
+    p, end = w.index[7]
+    rec = pats[p].x[:end + 1]
+    expect = prep.transform(forward_fill(rec))[-WINDOW:]
+    got = w.batch(np.array([7]))[0]
+    np.testing.assert_allclose(got[:, :39], expect, rtol=1e-6)                  # carried-forward values
+    np.testing.assert_array_equal(got[:, 39:78], ~np.isnan(rec[-WINDOW:]))     # measured flags
+    feats = w.features(np.array([7]))[0]
+    np.testing.assert_allclose(feats, history_features(rec)[0][-1], rtol=1e-6)  # history at window end
 
 
 def test_federated_statistics_match_pooled(data):
@@ -132,7 +140,9 @@ def test_end_to_end_all_schemes(data, tmp_path):
         hist = res["federation"][scheme]["history"]["gru"]["rounds"]
         assert len(hist) == 2 and hist[0]["accepted"] == 2
     pred = HospitalPredictor(str(tmp_path / "art" / "fedprox" / "hospital_B"))
-    out = pred.predict(units[1].test.raw(0))
+    p0, end0 = units[1].test.index[0]
+    pat = units[1].test.patients[p0]
+    out = pred.predict(pat.x, end0, pat.iculos)
     assert 0 <= out["probability"] <= 1
     assert out["audit"]["hospital_id"] == "B" and len(out["audit"]["input_sha256"]) == 64
 
@@ -145,3 +155,15 @@ def test_attacked_client_is_left_out(data):
     for r in res["federation"]["fedavg"]["history"]["logistic_regression"]["rounds"]:
         status = {c["client"]: c["status"] for c in r["clients"]}
         assert status == {"A": "accepted", "B": "accepted", "C": "rejected"}
+
+
+def test_two_hospitals_that_disagree_are_both_kept():
+    g = {"w": torch.zeros(4)}
+    ups = [{"client": "A", "state": {"w": torch.tensor([1.0, 0.0, 0.0, 0.0])}, "n": 10},
+           {"client": "B", "state": {"w": torch.tensor([-0.5, 0.5, 0.0, 0.0])}, "n": 10}]
+    acc, rep = OrchestratorAgent({"A": 10, "B": 10}).validate(ups, g)
+    assert len(acc) == 2 and all(r["cosine_to_others"] < -0.1 for r in rep)
+    big = [ups[0], {"client": "B", "state": {"w": torch.tensor([30.0, 0.0, 0.0, 0.0])}, "n": 10}]
+    acc, rep = OrchestratorAgent({"A": 10, "B": 10}).validate(big, g)
+    assert [a["client"] for a in acc] == ["A"]          # an oversized update is still caught
+

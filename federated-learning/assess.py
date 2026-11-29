@@ -17,7 +17,7 @@ def main():
     a = ap.parse_args()
     pat = read_patient(a.patient)
     end = None if a.end_hour is None else a.end_hour - 1
-    trace = Orchestrator(a.unit).assess(pat.x, pat.pid, end)
+    trace = Orchestrator(a.unit).assess(pat.x, pat.pid, end, pat.iculos)
     print(json.dumps(trace, indent=1, ensure_ascii=False, default=str))
 
 

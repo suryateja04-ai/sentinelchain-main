@@ -1,0 +1,1130 @@
+{
+ "generated_at": "2026-11-29T19:28:33",
+ "synthetic": false,
+ "model_version": "fed-20261129-r5",
+ "config": {
+  "rounds": 5,
+  "local_epochs": 1,
+  "fedprox_mu": 0.01,
+  "neural_models": [
+   "mb_tcn",
+   "cnn_rnn",
+   "event_lstm",
+   "lstm",
+   "transformer"
+  ],
+  "shared_models": [
+   "xgb_ensemble5",
+   "lstm_deep_gbm",
+   "lightgbm"
+  ],
+  "combiner": "stacking",
+  "shared_sample": null,
+  "attack_plan": {},
+  "device": "cpu"
+ },
+ "hospitals": {
+  "A": {
+   "id": "A",
+   "name": "Hospital A (PhysioNet set A)",
+   "train": {
+    "patients": 13015,
+    "patients_with_window": 12287,
+    "windows": 314493,
+    "positive_windows": 7843,
+    "positive_rate": 0.02494
+   },
+   "validation": {
+    "patients": 3254,
+    "patients_with_window": 3071,
+    "windows": 77914,
+    "positive_windows": 1771,
+    "positive_rate": 0.02273
+   },
+   "test": {
+    "patients": 4067,
+    "patients_with_window": 3832,
+    "windows": 96146,
+    "positive_windows": 2395,
+    "positive_rate": 0.02491
+   },
+   "missing_in_training": {
+    "HR": 0.0768,
+    "O2Sat": 0.1201,
+    "Temp": 0.6601,
+    "SBP": 0.1506,
+    "MAP": 0.1015,
+    "DBP": 0.477,
+    "Resp": 0.0971,
+    "EtCO2": 1.0,
+    "BaseExcess": 0.8946,
+    "HCO3": 0.9195,
+    "FiO2": 0.8553,
+    "pH": 0.8841,
+    "PaCO2": 0.9113,
+    "SaO2": 0.9501,
+    "AST": 0.985,
+    "BUN": 0.9184,
+    "Alkalinephos": 0.9854,
+    "Calcium": 0.95,
+    "Chloride": 0.9168,
+    "Creatinine": 0.9335,
+    "Bilirubin_direct": 0.9985,
+    "Glucose": 0.8772,
+    "Lactate": 0.9655,
+    "Magnesium": 0.9221,
+    "Phosphate": 0.9494,
+    "Potassium": 0.8912,
+    "Bilirubin_total": 0.9876,
+    "TroponinI": 0.9988,
+    "Hct": 0.8827,
+    "Hgb": 0.9114,
+    "PTT": 0.9516,
+    "WBC": 0.9251,
+    "Fibrinogen": 0.9923,
+    "Platelets": 0.9347,
+    "Age": 0.0,
+    "Gender": 0.0,
+    "Unit1": 0.4894,
+    "Unit2": 0.4894,
+    "HospAdmTime": 0.0
+   }
+  },
+  "B": {
+   "id": "B",
+   "name": "Hospital B (PhysioNet set B)",
+   "train": {
+    "patients": 12800,
+    "patients_with_window": 11860,
+    "windows": 299243,
+    "positive_windows": 4684,
+    "positive_rate": 0.01565
+   },
+   "validation": {
+    "patients": 3200,
+    "patients_with_window": 2976,
+    "windows": 74497,
+    "positive_windows": 1246,
+    "positive_rate": 0.01673
+   },
+   "test": {
+    "patients": 4000,
+    "patients_with_window": 3708,
+    "windows": 92597,
+    "positive_windows": 1366,
+    "positive_rate": 0.01475
+   },
+   "missing_in_training": {
+    "HR": 0.1199,
+    "O2Sat": 0.1402,
+    "Temp": 0.6608,
+    "SBP": 0.1377,
+    "MAP": 0.1459,
+    "DBP": 0.138,
+    "Resp": 0.2107,
+    "EtCO2": 0.9241,
+    "BaseExcess": 0.9977,
+    "HCO3": 0.9981,
+    "FiO2": 0.9774,
+    "pH": 0.9776,
+    "PaCO2": 0.9776,
+    "SaO2": 0.9808,
+    "AST": 0.9824,
+    "BUN": 0.9444,
+    "Alkalinephos": 0.9823,
+    "Calcium": 0.9314,
+    "Chloride": 0.994,
+    "Creatinine": 0.9444,
+    "Bilirubin_direct": 0.9975,
+    "Glucose": 0.7783,
+    "Lactate": 0.9812,
+    "Magnesium": 0.9518,
+    "Phosphate": 0.9704,
+    "Potassium": 0.9226,
+    "Bilirubin_total": 0.9822,
+    "TroponinI": 0.9815,
+    "Hct": 0.9417,
+    "Hgb": 0.9411,
+    "PTT": 0.9903,
+    "WBC": 0.9473,
+    "Fibrinogen": 0.9946,
+    "Platelets": 0.9465,
+    "Age": 0.0,
+    "Gender": 0.0,
+    "Unit1": 0.301,
+    "Unit2": 0.301,
+    "HospAdmTime": 0.0
+   }
+  }
+ },
+ "schemes": {
+  "centralized": {
+   "ALL": {
+    "trained_on": [
+     "ALL"
+    ],
+    "personalised_at": "ALL",
+    "combiner": "stacking",
+    "threshold": 0.064616,
+    "threshold_high": 0.112603,
+    "risk_categories": {
+     "Low": "< 0.0646",
+     "Moderate": "0.0646 to < 0.1126 (alert)",
+     "High": ">= 0.1126 (alert)"
+    },
+    "ensemble_weights": {
+     "mb_tcn": 0.0,
+     "cnn_rnn": 0.0,
+     "event_lstm": 0.0184,
+     "lstm": 0.0,
+     "transformer": 0.1051,
+     "xgb_ensemble5": 0.396,
+     "lstm_deep_gbm": 0.0797,
+     "lightgbm": 0.4009
+    },
+    "meta_coefficients": {
+     "mb_tcn": -0.1164,
+     "cnn_rnn": 0.0484,
+     "event_lstm": 0.0624,
+     "lstm": 0.05,
+     "transformer": 0.1495,
+     "xgb_ensemble5": 0.2599,
+     "lstm_deep_gbm": 0.01,
+     "lightgbm": 0.3868,
+     "intercept": -1.1336
+    },
+    "validation": {
+     "stacking_oof": {
+      "auroc": 0.873203,
+      "auprc": 0.153747,
+      "log_loss": 0.075947
+     },
+     "weighted": {
+      "auroc": 0.877701,
+      "auprc": 0.164702,
+      "log_loss": 0.074753
+     }
+    },
+    "operating_point": {
+     "sensitivity": 0.500829,
+     "specificity": 0.934027,
+     "precision": 0.132929,
+     "npv": 0.989322,
+     "f1": 0.210095,
+     "alerts_per_100": 7.458123
+    },
+    "test": {
+     "A": {
+      "n_windows": 96146,
+      "auroc": 0.84357,
+      "auprc": 0.132797,
+      "brier": 0.022978,
+      "log_loss": 0.096809,
+      "ece": 0.006383,
+      "threshold": 0.064616,
+      "tp": 1050,
+      "fp": 7632,
+      "tn": 86119,
+      "fn": 1345,
+      "sensitivity": 0.438413,
+      "specificity": 0.918593,
+      "precision": 0.12094,
+      "npv": 0.984622,
+      "f1": 0.189582,
+      "alerts_per_100": 9.030017,
+      "patient_level": {
+       "sepsis_patients": 276,
+       "flagged_before_onset": 138,
+       "flagged_rate": 0.5,
+       "non_sepsis_patients": 3556,
+       "non_sepsis_with_alert": 229,
+       "false_alert_rate": 0.064398,
+       "median_lead_h": 31.5,
+       "mean_lead_h": 57.362319,
+       "q1_lead_h": 14.0,
+       "q3_lead_h": 89.75,
+       "early_1h": 0.5,
+       "early_2h": 0.481884,
+       "early_4h": 0.445652,
+       "early_6h": 0.423913
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 87464,
+        "sepsis_rate": 0.015378
+       },
+       "Moderate": {
+        "windows": 3933,
+        "sepsis_rate": 0.099924
+       },
+       "High": {
+        "windows": 4749,
+        "sepsis_rate": 0.138345
+       }
+      }
+     },
+     "B": {
+      "n_windows": 92597,
+      "auroc": 0.885271,
+      "auprc": 0.153869,
+      "brier": 0.013491,
+      "log_loss": 0.059688,
+      "ece": 0.001765,
+      "threshold": 0.064616,
+      "tp": 596,
+      "fp": 4383,
+      "tn": 86848,
+      "fn": 770,
+      "sensitivity": 0.43631,
+      "specificity": 0.951957,
+      "precision": 0.119703,
+      "npv": 0.991212,
+      "f1": 0.187864,
+      "alerts_per_100": 5.377064,
+      "patient_level": {
+       "sepsis_patients": 151,
+       "flagged_before_onset": 79,
+       "flagged_rate": 0.523179,
+       "non_sepsis_patients": 3557,
+       "non_sepsis_with_alert": 163,
+       "false_alert_rate": 0.045825,
+       "median_lead_h": 28.0,
+       "mean_lead_h": 51.683544,
+       "q1_lead_h": 7.5,
+       "q3_lead_h": 81.0,
+       "early_1h": 0.523179,
+       "early_2h": 0.476821,
+       "early_4h": 0.417219,
+       "early_6h": 0.410596
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 87618,
+        "sepsis_rate": 0.008788
+       },
+       "Moderate": {
+        "windows": 2403,
+        "sepsis_rate": 0.077403
+       },
+       "High": {
+        "windows": 2576,
+        "sepsis_rate": 0.159161
+       }
+      }
+     }
+    },
+    "combiners_test": {
+     "A": {
+      "stacking": {
+       "auroc": 0.84357,
+       "auprc": 0.132797
+      },
+      "weighted": {
+       "auroc": 0.846986,
+       "auprc": 0.137673
+      }
+     },
+     "B": {
+      "stacking": {
+       "auroc": 0.885271,
+       "auprc": 0.153869
+      },
+      "weighted": {
+       "auroc": 0.886276,
+       "auprc": 0.149742
+      }
+     }
+    },
+    "models_test": {
+     "A": {
+      "mb_tcn": {
+       "auroc": 0.783983,
+       "auprc": 0.088101
+      },
+      "cnn_rnn": {
+       "auroc": 0.785529,
+       "auprc": 0.094021
+      },
+      "event_lstm": {
+       "auroc": 0.780144,
+       "auprc": 0.085645
+      },
+      "lstm": {
+       "auroc": 0.78395,
+       "auprc": 0.087309
+      },
+      "transformer": {
+       "auroc": 0.766044,
+       "auprc": 0.069247
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.840207,
+       "auprc": 0.127759
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.820708,
+       "auprc": 0.118848
+      },
+      "lightgbm": {
+       "auroc": 0.843377,
+       "auprc": 0.127667
+      }
+     },
+     "B": {
+      "mb_tcn": {
+       "auroc": 0.818997,
+       "auprc": 0.083093
+      },
+      "cnn_rnn": {
+       "auroc": 0.820854,
+       "auprc": 0.090383
+      },
+      "event_lstm": {
+       "auroc": 0.838549,
+       "auprc": 0.100725
+      },
+      "lstm": {
+       "auroc": 0.817256,
+       "auprc": 0.097099
+      },
+      "transformer": {
+       "auroc": 0.817965,
+       "auprc": 0.078628
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.877142,
+       "auprc": 0.132425
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.846049,
+       "auprc": 0.114723
+      },
+      "lightgbm": {
+       "auroc": 0.881596,
+       "auprc": 0.128617
+      }
+     }
+    },
+    "history": {
+     "mb_tcn": {
+      "rounds": [
+       {
+        "round": 1,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 7.566543,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "76e6af867f6cfc11",
+        "validation": {
+         "ALL": {
+          "auroc": 0.8068,
+          "auprc": 0.090453,
+          "f1": 0.142125,
+          "accuracy": 0.880317
+         }
+        },
+        "weighted_val_auroc": 0.8068,
+        "bytes_up": 240004,
+        "bytes_down": 240004
+       },
+       {
+        "round": 2,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 5.575851,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "362e633148c62041",
+        "validation": {
+         "ALL": {
+          "auroc": 0.802856,
+          "auprc": 0.092193,
+          "f1": 0.146401,
+          "accuracy": 0.884392
+         }
+        },
+        "weighted_val_auroc": 0.802856,
+        "bytes_up": 240004,
+        "bytes_down": 240004
+       },
+       {
+        "round": 3,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.640374,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "4fe84e5a371ab5ae",
+        "validation": {
+         "ALL": {
+          "auroc": 0.765368,
+          "auprc": 0.087753,
+          "f1": 0.139698,
+          "accuracy": 0.877975
+         }
+        },
+        "weighted_val_auroc": 0.765368,
+        "bytes_up": 240004,
+        "bytes_down": 240004
+       },
+       {
+        "round": 4,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.263908,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "2cb7b8c3c7bb7030",
+        "validation": {
+         "ALL": {
+          "auroc": 0.755561,
+          "auprc": 0.078799,
+          "f1": 0.122628,
+          "accuracy": 0.858324
+         }
+        },
+        "weighted_val_auroc": 0.755561,
+        "bytes_up": 240004,
+        "bytes_down": 240004
+       },
+       {
+        "round": 5,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.072724,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "5ce1662ec13c0b83",
+        "validation": {
+         "ALL": {
+          "auroc": 0.763866,
+          "auprc": 0.081811,
+          "f1": 0.129439,
+          "accuracy": 0.866821
+         }
+        },
+        "weighted_val_auroc": 0.763866,
+        "bytes_up": 240004,
+        "bytes_down": 240004
+       }
+      ],
+      "best_round": 1,
+      "parameters_bytes": 240004,
+      "aggregation": "FedAvg",
+      "mu": 0.0
+     },
+     "cnn_rnn": {
+      "rounds": [
+       {
+        "round": 1,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 8.53232,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "251649e25782dbd3",
+        "validation": {
+         "ALL": {
+          "auroc": 0.811874,
+          "auprc": 0.097749,
+          "f1": 0.139986,
+          "accuracy": 0.877863
+         }
+        },
+        "weighted_val_auroc": 0.811874,
+        "bytes_up": 230916,
+        "bytes_down": 230916
+       },
+       {
+        "round": 2,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 5.729703,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "86c1fc2b43936467",
+        "validation": {
+         "ALL": {
+          "auroc": 0.799325,
+          "auprc": 0.103057,
+          "f1": 0.145057,
+          "accuracy": 0.88306
+         }
+        },
+        "weighted_val_auroc": 0.799325,
+        "bytes_up": 230916,
+        "bytes_down": 230916
+       },
+       {
+        "round": 3,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.908297,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "8b58a21bef13648a",
+        "validation": {
+         "ALL": {
+          "auroc": 0.784236,
+          "auprc": 0.089318,
+          "f1": 0.135124,
+          "accuracy": 0.873257
+         }
+        },
+        "weighted_val_auroc": 0.784236,
+        "bytes_up": 230916,
+        "bytes_down": 230916
+       },
+       {
+        "round": 4,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.593542,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "9086767543353cc6",
+        "validation": {
+         "ALL": {
+          "auroc": 0.769022,
+          "auprc": 0.081714,
+          "f1": 0.132317,
+          "accuracy": 0.870062
+         }
+        },
+        "weighted_val_auroc": 0.769022,
+        "bytes_up": 230916,
+        "bytes_down": 230916
+       },
+       {
+        "round": 5,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.276429,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "95461230235d730f",
+        "validation": {
+         "ALL": {
+          "auroc": 0.753269,
+          "auprc": 0.081955,
+          "f1": 0.123831,
+          "accuracy": 0.859892
+         }
+        },
+        "weighted_val_auroc": 0.753269,
+        "bytes_up": 230916,
+        "bytes_down": 230916
+       }
+      ],
+      "best_round": 1,
+      "parameters_bytes": 230916,
+      "aggregation": "FedAvg",
+      "mu": 0.0
+     },
+     "event_lstm": {
+      "rounds": [
+       {
+        "round": 1,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 7.236294,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "0877d318f596e6ac",
+        "validation": {
+         "ALL": {
+          "auroc": 0.808314,
+          "auprc": 0.094621,
+          "f1": 0.147006,
+          "accuracy": 0.884188
+         }
+        },
+        "weighted_val_auroc": 0.808314,
+        "bytes_up": 122372,
+        "bytes_down": 122372
+       },
+       {
+        "round": 2,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 5.421054,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "7f4aa142418c5138",
+        "validation": {
+         "ALL": {
+          "auroc": 0.815669,
+          "auprc": 0.109339,
+          "f1": 0.16103,
+          "accuracy": 0.89649
+         }
+        },
+        "weighted_val_auroc": 0.815669,
+        "bytes_up": 122372,
+        "bytes_down": 122372
+       },
+       {
+        "round": 3,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.527394,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "5ef7359959fb2371",
+        "validation": {
+         "ALL": {
+          "auroc": 0.816882,
+          "auprc": 0.112238,
+          "f1": 0.152538,
+          "accuracy": 0.889476
+         }
+        },
+        "weighted_val_auroc": 0.816882,
+        "bytes_up": 122372,
+        "bytes_down": 122372
+       },
+       {
+        "round": 4,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.003996,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "69fddddc6710150e",
+        "validation": {
+         "ALL": {
+          "auroc": 0.809143,
+          "auprc": 0.10408,
+          "f1": 0.149223,
+          "accuracy": 0.886878
+         }
+        },
+        "weighted_val_auroc": 0.809143,
+        "bytes_up": 122372,
+        "bytes_down": 122372
+       },
+       {
+        "round": 5,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 3.625668,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "7356ecc28fbb0e45",
+        "validation": {
+         "ALL": {
+          "auroc": 0.7933,
+          "auprc": 0.0969,
+          "f1": 0.140581,
+          "accuracy": 0.878946
+         }
+        },
+        "weighted_val_auroc": 0.7933,
+        "bytes_up": 122372,
+        "bytes_down": 122372
+       }
+      ],
+      "best_round": 3,
+      "parameters_bytes": 122372,
+      "aggregation": "FedAvg",
+      "mu": 0.0
+     },
+     "lstm": {
+      "rounds": [
+       {
+        "round": 1,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 9.59929,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "3a54720b6f697778",
+        "validation": {
+         "ALL": {
+          "auroc": 0.813677,
+          "auprc": 0.092182,
+          "f1": 0.136683,
+          "accuracy": 0.874845
+         }
+        },
+        "weighted_val_auroc": 0.813677,
+        "bytes_up": 148740,
+        "bytes_down": 148740
+       },
+       {
+        "round": 2,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 5.748443,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "8bfaadd9df54f53a",
+        "validation": {
+         "ALL": {
+          "auroc": 0.80786,
+          "auprc": 0.09514,
+          "f1": 0.135094,
+          "accuracy": 0.873224
+         }
+        },
+        "weighted_val_auroc": 0.80786,
+        "bytes_up": 148740,
+        "bytes_down": 148740
+       },
+       {
+        "round": 3,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.482333,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "a1a5de805a4e1b8f",
+        "validation": {
+         "ALL": {
+          "auroc": 0.789226,
+          "auprc": 0.083417,
+          "f1": 0.127606,
+          "accuracy": 0.864623
+         }
+        },
+        "weighted_val_auroc": 0.789226,
+        "bytes_up": 148740,
+        "bytes_down": 148740
+       },
+       {
+        "round": 4,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 3.963866,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "13341bf204201da7",
+        "validation": {
+         "ALL": {
+          "auroc": 0.783221,
+          "auprc": 0.078196,
+          "f1": 0.121807,
+          "accuracy": 0.857235
+         }
+        },
+        "weighted_val_auroc": 0.783221,
+        "bytes_up": 148740,
+        "bytes_down": 148740
+       },
+       {
+        "round": 5,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 3.638477,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "0e278eacf56c12b8",
+        "validation": {
+         "ALL": {
+          "auroc": 0.763729,
+          "auprc": 0.073649,
+          "f1": 0.111943,
+          "accuracy": 0.842807
+         }
+        },
+        "weighted_val_auroc": 0.763729,
+        "bytes_up": 148740,
+        "bytes_down": 148740
+       }
+      ],
+      "best_round": 1,
+      "parameters_bytes": 148740,
+      "aggregation": "FedAvg",
+      "mu": 0.0
+     },
+     "transformer": {
+      "rounds": [
+       {
+        "round": 1,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 9.703281,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "8720a9c70e8de4af",
+        "validation": {
+         "ALL": {
+          "auroc": 0.805093,
+          "auprc": 0.092822,
+          "f1": 0.138579,
+          "accuracy": 0.876748
+         }
+        },
+        "weighted_val_auroc": 0.805093,
+        "bytes_up": 292612,
+        "bytes_down": 292612
+       },
+       {
+        "round": 2,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 6.483006,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "c031c09f624422e9",
+        "validation": {
+         "ALL": {
+          "auroc": 0.824773,
+          "auprc": 0.102904,
+          "f1": 0.164164,
+          "accuracy": 0.899181
+         }
+        },
+        "weighted_val_auroc": 0.824773,
+        "bytes_up": 292612,
+        "bytes_down": 292612
+       },
+       {
+        "round": 3,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 5.514429,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "8a20b0f490d9e4e1",
+        "validation": {
+         "ALL": {
+          "auroc": 0.810981,
+          "auprc": 0.104007,
+          "f1": 0.15492,
+          "accuracy": 0.891983
+         }
+        },
+        "weighted_val_auroc": 0.810981,
+        "bytes_up": 292612,
+        "bytes_down": 292612
+       },
+       {
+        "round": 4,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.99445,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "6ccda3d30e69254e",
+        "validation": {
+         "ALL": {
+          "auroc": 0.82694,
+          "auprc": 0.100213,
+          "f1": 0.167527,
+          "accuracy": 0.901602
+         }
+        },
+        "weighted_val_auroc": 0.82694,
+        "bytes_up": 292612,
+        "bytes_down": 292612
+       },
+       {
+        "round": 5,
+        "clients": [
+         {
+          "client": "ALL",
+          "n": 613736,
+          "status": "accepted",
+          "reasons": [],
+          "update_norm": 4.550592,
+          "stage": "orchestrator agent"
+         }
+        ],
+        "accepted": 1,
+        "total": 1,
+        "global_digest": "d36ad5197e20e4bd",
+        "validation": {
+         "ALL": {
+          "auroc": 0.815516,
+          "auprc": 0.106832,
+          "f1": 0.162792,
+          "accuracy": 0.898164
+         }
+        },
+        "weighted_val_auroc": 0.815516,
+        "bytes_up": 292612,
+        "bytes_down": 292612
+       }
+      ],
+      "best_round": 4,
+      "parameters_bytes": 292612,
+      "aggregation": "FedAvg",
+      "mu": 0.0
+     }
+    }
+   }
+  }
+ },
+ "federation": {},
+ "runtime_seconds": 1294.4
+}

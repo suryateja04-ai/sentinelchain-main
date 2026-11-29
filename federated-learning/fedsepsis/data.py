@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from .config import FEATURES, FIO2_MAX, LABEL, SEED, SPLIT, WINDOW
+from .features import forward_fill, history_features, iculos_channel
 
 
 @dataclass
@@ -19,6 +20,11 @@ class Patient:
     pid: str
     x: np.ndarray            # (T, 39) float32, NaN where not measured
     y: np.ndarray            # (T,) int8 SepsisLabel per hour
+    iculos: np.ndarray | None = None   # (T,) hours since ICU admission
+
+    def __post_init__(self):
+        if self.iculos is None:
+            self.iculos = np.arange(1, len(self.y) + 1, dtype=np.float32)
 
 
 def read_patient(path: str) -> Patient:
@@ -30,7 +36,8 @@ def read_patient(path: str) -> Patient:
     fio2 = FEATURES.index("FiO2")
     x[x[:, fio2] > FIO2_MAX, fio2] = np.nan                    # cleaning step
     y = df[LABEL].fillna(0).to_numpy(dtype=np.int8)
-    return Patient(os.path.splitext(os.path.basename(path))[0], x, y)
+    iculos = df["ICULOS"].to_numpy(dtype=np.float32) if "ICULOS" in df.columns else None
+    return Patient(os.path.splitext(os.path.basename(path))[0], x, y, iculos)
 
 
 def load_hospital(folder: str, limit: int | None = None) -> list[Patient]:
@@ -85,37 +92,49 @@ class WindowSet:
         return self.patients[p].x[end - WINDOW + 1:end + 1]
 
     def prepare(self, prep) -> None:
-        """Impute and scale every hour once, so batches are simple slices."""
-        self._rows = np.concatenate([prep.transform(p.x) for p in self.patients]) if self.patients \
-            else np.zeros((0, len(FEATURES)), np.float32)
-        self._observed = np.concatenate([(~np.isnan(p.x)).astype(np.float32) for p in self.patients]) \
-            if self.patients else np.zeros((0, len(FEATURES)), np.float32)
+        """Carry values forward, impute what was never measured, scale, once for all hours.
+
+        Each hour becomes 79 inputs: 39 values (last measured value carried forward, then the
+        hospital's median for values never measured), 39 measured-this-hour flags, and time in ICU.
+        """
+        if self.patients:
+            self._rows = np.concatenate([prep.transform(forward_fill(p.x)) for p in self.patients])
+            self._observed = np.concatenate([(~np.isnan(p.x)).astype(np.float32) for p in self.patients])
+            self._icu = np.concatenate([iculos_channel(p.iculos) for p in self.patients])[:, None]
+        else:
+            self._rows = self._observed = np.zeros((0, len(FEATURES)), np.float32)
+            self._icu = np.zeros((0, 1), np.float32)
         offsets = np.cumsum([0] + [len(p.y) for p in self.patients])[:-1]
         self._start = offsets[self.index[:, 0]] + self.index[:, 1] - WINDOW + 1
 
-    def batch(self, ids: np.ndarray, with_mask: bool = False) -> np.ndarray:
-        """Preprocessed windows, shape (len(ids), 16, 39); call prepare() first.
-        with_mask adds 39 observed flags (1 = measured that hour): shape (len(ids), 16, 78)."""
+    def batch(self, ids: np.ndarray) -> np.ndarray:
+        """Model input for these windows, shape (len(ids), 16, 79); call prepare() first."""
         rows = self._start[ids][:, None] + np.arange(WINDOW)
-        if with_mask:
-            return np.concatenate([self._rows[rows], self._observed[rows]], 2)
-        return self._rows[rows]
+        return np.concatenate([self._rows[rows], self._observed[rows], self._icu[rows]], 2)
 
-    def flat(self, ids: np.ndarray | None = None) -> np.ndarray:
-        ids = np.arange(len(self)) if ids is None else ids
-        return self.batch(ids).reshape(len(ids), -1)
+    def features(self, ids: np.ndarray | None = None) -> np.ndarray:
+        """History features at each window's last hour (for the shared boosted models)."""
+        if getattr(self, "_feat", None) is None:
+            parts = []
+            for p, pat in enumerate(self.patients):
+                ends = self.index[self.index[:, 0] == p, 1]
+                if len(ends):
+                    f, self.feature_names = history_features(pat.x, pat.iculos)
+                    parts.append(f[ends])
+            self._feat = np.concatenate(parts) if parts else np.zeros((0, 1), np.float32)
+        return self._feat if ids is None else self._feat[ids]
 
     def row_weights(self):
         """How many windows each hourly row belongs to, per patient.
 
-        Medians and means are taken over the values inside the training windows,
-        so an hour that appears in many windows counts that many times.
+        Medians and means are taken over the values the models see (carried forward) inside
+        the training windows, so an hour that appears in many windows counts that many times.
         """
         for pat in self.patients:
             t = np.arange(len(pat.y))
             last = len(pat.y) - 1
             w = np.minimum(t + WINDOW - 1, last) - np.maximum(WINDOW - 1, t) + 1
-            yield pat.x, np.clip(w, 0, None).astype(np.float64)
+            yield forward_fill(pat.x), np.clip(w, 0, None).astype(np.float64)
 
     def summary(self) -> dict:
         pos = int(self.labels.sum())

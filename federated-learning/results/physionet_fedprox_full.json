@@ -1,0 +1,1800 @@
+{
+ "generated_at": "2026-11-29T18:52:34",
+ "synthetic": false,
+ "model_version": "fed-20261129-r5",
+ "config": {
+  "rounds": 5,
+  "local_epochs": 1,
+  "fedprox_mu": 0.01,
+  "neural_models": [
+   "mb_tcn",
+   "cnn_rnn",
+   "event_lstm",
+   "lstm",
+   "transformer"
+  ],
+  "shared_models": [
+   "xgb_ensemble5",
+   "lstm_deep_gbm",
+   "lightgbm"
+  ],
+  "combiner": "stacking",
+  "shared_sample": null,
+  "attack_plan": {},
+  "device": "cpu"
+ },
+ "hospitals": {
+  "A": {
+   "id": "A",
+   "name": "Hospital A (PhysioNet set A)",
+   "train": {
+    "patients": 13015,
+    "patients_with_window": 12287,
+    "windows": 314493,
+    "positive_windows": 7843,
+    "positive_rate": 0.02494
+   },
+   "validation": {
+    "patients": 3254,
+    "patients_with_window": 3071,
+    "windows": 77914,
+    "positive_windows": 1771,
+    "positive_rate": 0.02273
+   },
+   "test": {
+    "patients": 4067,
+    "patients_with_window": 3832,
+    "windows": 96146,
+    "positive_windows": 2395,
+    "positive_rate": 0.02491
+   },
+   "missing_in_training": {
+    "HR": 0.0768,
+    "O2Sat": 0.1201,
+    "Temp": 0.6601,
+    "SBP": 0.1506,
+    "MAP": 0.1015,
+    "DBP": 0.477,
+    "Resp": 0.0971,
+    "EtCO2": 1.0,
+    "BaseExcess": 0.8946,
+    "HCO3": 0.9195,
+    "FiO2": 0.8553,
+    "pH": 0.8841,
+    "PaCO2": 0.9113,
+    "SaO2": 0.9501,
+    "AST": 0.985,
+    "BUN": 0.9184,
+    "Alkalinephos": 0.9854,
+    "Calcium": 0.95,
+    "Chloride": 0.9168,
+    "Creatinine": 0.9335,
+    "Bilirubin_direct": 0.9985,
+    "Glucose": 0.8772,
+    "Lactate": 0.9655,
+    "Magnesium": 0.9221,
+    "Phosphate": 0.9494,
+    "Potassium": 0.8912,
+    "Bilirubin_total": 0.9876,
+    "TroponinI": 0.9988,
+    "Hct": 0.8827,
+    "Hgb": 0.9114,
+    "PTT": 0.9516,
+    "WBC": 0.9251,
+    "Fibrinogen": 0.9923,
+    "Platelets": 0.9347,
+    "Age": 0.0,
+    "Gender": 0.0,
+    "Unit1": 0.4894,
+    "Unit2": 0.4894,
+    "HospAdmTime": 0.0
+   }
+  },
+  "B": {
+   "id": "B",
+   "name": "Hospital B (PhysioNet set B)",
+   "train": {
+    "patients": 12800,
+    "patients_with_window": 11860,
+    "windows": 299243,
+    "positive_windows": 4684,
+    "positive_rate": 0.01565
+   },
+   "validation": {
+    "patients": 3200,
+    "patients_with_window": 2976,
+    "windows": 74497,
+    "positive_windows": 1246,
+    "positive_rate": 0.01673
+   },
+   "test": {
+    "patients": 4000,
+    "patients_with_window": 3708,
+    "windows": 92597,
+    "positive_windows": 1366,
+    "positive_rate": 0.01475
+   },
+   "missing_in_training": {
+    "HR": 0.1199,
+    "O2Sat": 0.1402,
+    "Temp": 0.6608,
+    "SBP": 0.1377,
+    "MAP": 0.1459,
+    "DBP": 0.138,
+    "Resp": 0.2107,
+    "EtCO2": 0.9241,
+    "BaseExcess": 0.9977,
+    "HCO3": 0.9981,
+    "FiO2": 0.9774,
+    "pH": 0.9776,
+    "PaCO2": 0.9776,
+    "SaO2": 0.9808,
+    "AST": 0.9824,
+    "BUN": 0.9444,
+    "Alkalinephos": 0.9823,
+    "Calcium": 0.9314,
+    "Chloride": 0.994,
+    "Creatinine": 0.9444,
+    "Bilirubin_direct": 0.9975,
+    "Glucose": 0.7783,
+    "Lactate": 0.9812,
+    "Magnesium": 0.9518,
+    "Phosphate": 0.9704,
+    "Potassium": 0.9226,
+    "Bilirubin_total": 0.9822,
+    "TroponinI": 0.9815,
+    "Hct": 0.9417,
+    "Hgb": 0.9411,
+    "PTT": 0.9903,
+    "WBC": 0.9473,
+    "Fibrinogen": 0.9946,
+    "Platelets": 0.9465,
+    "Age": 0.0,
+    "Gender": 0.0,
+    "Unit1": 0.301,
+    "Unit2": 0.301,
+    "HospAdmTime": 0.0
+   }
+  }
+ },
+ "schemes": {
+  "fedprox": {
+   "A": {
+    "trained_on": [
+     "A",
+     "B"
+    ],
+    "personalised_at": "A",
+    "combiner": "stacking",
+    "threshold": 0.062142,
+    "threshold_high": 0.112886,
+    "risk_categories": {
+     "Low": "< 0.0621",
+     "Moderate": "0.0621 to < 0.1129 (alert)",
+     "High": ">= 0.1129 (alert)"
+    },
+    "ensemble_weights": {
+     "mb_tcn": 0.0,
+     "cnn_rnn": 0.0,
+     "event_lstm": 0.1078,
+     "lstm": 0.0,
+     "transformer": 0.1119,
+     "xgb_ensemble5": 0.3896,
+     "lstm_deep_gbm": 0.0281,
+     "lightgbm": 0.3626
+    },
+    "meta_coefficients": {
+     "mb_tcn": 0.0299,
+     "cnn_rnn": -0.0165,
+     "event_lstm": 0.1149,
+     "lstm": -0.2192,
+     "transformer": 0.2305,
+     "xgb_ensemble5": 0.3523,
+     "lstm_deep_gbm": 0.1876,
+     "lightgbm": 0.1381,
+     "intercept": -1.0995
+    },
+    "validation": {
+     "stacking_oof": {
+      "auroc": 0.844467,
+      "auprc": 0.137627,
+      "log_loss": 0.088126
+     },
+     "weighted": {
+      "auroc": 0.854746,
+      "auprc": 0.149538,
+      "log_loss": 0.086662
+     }
+    },
+    "operating_point": {
+     "sensitivity": 0.501976,
+     "specificity": 0.921936,
+     "precision": 0.130104,
+     "npv": 0.987592,
+     "f1": 0.206648,
+     "alerts_per_100": 8.769926
+    },
+    "test": {
+     "A": {
+      "n_windows": 96146,
+      "auroc": 0.839671,
+      "auprc": 0.133004,
+      "brier": 0.022975,
+      "log_loss": 0.097193,
+      "ece": 0.005426,
+      "threshold": 0.062142,
+      "tp": 1050,
+      "fp": 7480,
+      "tn": 86271,
+      "fn": 1345,
+      "sensitivity": 0.438413,
+      "specificity": 0.920214,
+      "precision": 0.123095,
+      "npv": 0.984649,
+      "f1": 0.19222,
+      "alerts_per_100": 8.871924,
+      "patient_level": {
+       "sepsis_patients": 276,
+       "flagged_before_onset": 131,
+       "flagged_rate": 0.474638,
+       "non_sepsis_patients": 3556,
+       "non_sepsis_with_alert": 269,
+       "false_alert_rate": 0.075647,
+       "median_lead_h": 29.0,
+       "mean_lead_h": 58.709924,
+       "q1_lead_h": 13.5,
+       "q3_lead_h": 93.5,
+       "early_1h": 0.474638,
+       "early_2h": 0.452899,
+       "early_4h": 0.434783,
+       "early_6h": 0.40942
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 87616,
+        "sepsis_rate": 0.015351
+       },
+       "Moderate": {
+        "windows": 4281,
+        "sepsis_rate": 0.10278
+       },
+       "High": {
+        "windows": 4249,
+        "sepsis_rate": 0.143563
+       }
+      }
+     },
+     "B": {
+      "n_windows": 92597,
+      "auroc": 0.876669,
+      "auprc": 0.143142,
+      "brier": 0.013615,
+      "log_loss": 0.060975,
+      "ece": 0.002872,
+      "threshold": 0.062142,
+      "tp": 578,
+      "fp": 4949,
+      "tn": 86282,
+      "fn": 788,
+      "sensitivity": 0.423133,
+      "specificity": 0.945753,
+      "precision": 0.104578,
+      "npv": 0.99095,
+      "f1": 0.167706,
+      "alerts_per_100": 5.968876,
+      "patient_level": {
+       "sepsis_patients": 151,
+       "flagged_before_onset": 75,
+       "flagged_rate": 0.496689,
+       "non_sepsis_patients": 3557,
+       "non_sepsis_with_alert": 109,
+       "false_alert_rate": 0.030644,
+       "median_lead_h": 37.0,
+       "mean_lead_h": 51.013333,
+       "q1_lead_h": 9.5,
+       "q3_lead_h": 76.0,
+       "early_1h": 0.496689,
+       "early_2h": 0.476821,
+       "early_4h": 0.443709,
+       "early_6h": 0.423841
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 87070,
+        "sepsis_rate": 0.00905
+       },
+       "Moderate": {
+        "windows": 2764,
+        "sepsis_rate": 0.0767
+       },
+       "High": {
+        "windows": 2763,
+        "sepsis_rate": 0.132465
+       }
+      }
+     }
+    },
+    "combiners_test": {
+     "A": {
+      "stacking": {
+       "auroc": 0.839671,
+       "auprc": 0.133004
+      },
+      "weighted": {
+       "auroc": 0.840845,
+       "auprc": 0.132277
+      }
+     },
+     "B": {
+      "stacking": {
+       "auroc": 0.876669,
+       "auprc": 0.143142
+      },
+      "weighted": {
+       "auroc": 0.878354,
+       "auprc": 0.144356
+      }
+     }
+    },
+    "models_test": {
+     "A": {
+      "mb_tcn": {
+       "auroc": 0.771717,
+       "auprc": 0.087776
+      },
+      "cnn_rnn": {
+       "auroc": 0.785316,
+       "auprc": 0.086102
+      },
+      "event_lstm": {
+       "auroc": 0.791583,
+       "auprc": 0.086782
+      },
+      "lstm": {
+       "auroc": 0.763086,
+       "auprc": 0.069517
+      },
+      "transformer": {
+       "auroc": 0.792415,
+       "auprc": 0.081943
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.836597,
+       "auprc": 0.118219
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.812188,
+       "auprc": 0.103322
+      },
+      "lightgbm": {
+       "auroc": 0.83347,
+       "auprc": 0.119509
+      }
+     },
+     "B": {
+      "mb_tcn": {
+       "auroc": 0.825941,
+       "auprc": 0.082829
+      },
+      "cnn_rnn": {
+       "auroc": 0.812505,
+       "auprc": 0.073378
+      },
+      "event_lstm": {
+       "auroc": 0.84186,
+       "auprc": 0.101341
+      },
+      "lstm": {
+       "auroc": 0.803123,
+       "auprc": 0.070881
+      },
+      "transformer": {
+       "auroc": 0.821406,
+       "auprc": 0.095757
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.866614,
+       "auprc": 0.108022
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.841231,
+       "auprc": 0.103102
+      },
+      "lightgbm": {
+       "auroc": 0.869949,
+       "auprc": 0.111048
+      }
+     }
+    }
+   },
+   "B": {
+    "trained_on": [
+     "A",
+     "B"
+    ],
+    "personalised_at": "B",
+    "combiner": "stacking",
+    "threshold": 0.055874,
+    "threshold_high": 0.132169,
+    "risk_categories": {
+     "Low": "< 0.0559",
+     "Moderate": "0.0559 to < 0.1322 (alert)",
+     "High": ">= 0.1322 (alert)"
+    },
+    "ensemble_weights": {
+     "mb_tcn": 0.0,
+     "cnn_rnn": 0.0,
+     "event_lstm": 0.2366,
+     "lstm": 0.0,
+     "transformer": 0.2417,
+     "xgb_ensemble5": 0.2062,
+     "lstm_deep_gbm": 0.0,
+     "lightgbm": 0.3155
+    },
+    "meta_coefficients": {
+     "mb_tcn": -0.1006,
+     "cnn_rnn": 0.1017,
+     "event_lstm": 0.2388,
+     "lstm": 0.1616,
+     "transformer": 0.2143,
+     "xgb_ensemble5": 0.0196,
+     "lstm_deep_gbm": -0.2786,
+     "lightgbm": 0.6338,
+     "intercept": -2.0017
+    },
+    "validation": {
+     "stacking_oof": {
+      "auroc": 0.86659,
+      "auprc": 0.132169,
+      "log_loss": 0.067074
+     },
+     "weighted": {
+      "auroc": 0.884853,
+      "auprc": 0.191815,
+      "log_loss": 0.064401
+     }
+    },
+    "operating_point": {
+     "sensitivity": 0.500803,
+     "specificity": 0.934486,
+     "precision": 0.115065,
+     "npv": 0.990995,
+     "f1": 0.187135,
+     "alerts_per_100": 7.279488
+    },
+    "test": {
+     "A": {
+      "n_windows": 96146,
+      "auroc": 0.833104,
+      "auprc": 0.127418,
+      "brier": 0.023308,
+      "log_loss": 0.098366,
+      "ece": 0.007114,
+      "threshold": 0.055874,
+      "tp": 1431,
+      "fp": 14164,
+      "tn": 79587,
+      "fn": 964,
+      "sensitivity": 0.597495,
+      "specificity": 0.848919,
+      "precision": 0.09176,
+      "npv": 0.988032,
+      "f1": 0.159088,
+      "alerts_per_100": 16.220124,
+      "patient_level": {
+       "sepsis_patients": 276,
+       "flagged_before_onset": 182,
+       "flagged_rate": 0.65942,
+       "non_sepsis_patients": 3556,
+       "non_sepsis_with_alert": 640,
+       "false_alert_rate": 0.179978,
+       "median_lead_h": 27.5,
+       "mean_lead_h": 53.186813,
+       "q1_lead_h": 10.0,
+       "q3_lead_h": 76.5,
+       "early_1h": 0.65942,
+       "early_2h": 0.641304,
+       "early_4h": 0.59058,
+       "early_6h": 0.565217
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 80551,
+        "sepsis_rate": 0.011968
+       },
+       "Moderate": {
+        "windows": 10262,
+        "sepsis_rate": 0.067531
+       },
+       "High": {
+        "windows": 5333,
+        "sepsis_rate": 0.138384
+       }
+      }
+     },
+     "B": {
+      "n_windows": 92597,
+      "auroc": 0.875337,
+      "auprc": 0.135764,
+      "brier": 0.013688,
+      "log_loss": 0.060975,
+      "ece": 0.001683,
+      "threshold": 0.055874,
+      "tp": 648,
+      "fp": 5797,
+      "tn": 85434,
+      "fn": 718,
+      "sensitivity": 0.474378,
+      "specificity": 0.936458,
+      "precision": 0.100543,
+      "npv": 0.991666,
+      "f1": 0.16592,
+      "alerts_per_100": 6.960269,
+      "patient_level": {
+       "sepsis_patients": 151,
+       "flagged_before_onset": 87,
+       "flagged_rate": 0.576159,
+       "non_sepsis_patients": 3557,
+       "non_sepsis_with_alert": 225,
+       "false_alert_rate": 0.063256,
+       "median_lead_h": 34.0,
+       "mean_lead_h": 50.413793,
+       "q1_lead_h": 7.0,
+       "q3_lead_h": 80.5,
+       "early_1h": 0.576159,
+       "early_2h": 0.529801,
+       "early_4h": 0.476821,
+       "early_6h": 0.450331
+      },
+      "risk_categories": {
+       "Low": {
+        "windows": 86152,
+        "sepsis_rate": 0.008334
+       },
+       "Moderate": {
+        "windows": 4250,
+        "sepsis_rate": 0.071294
+       },
+       "High": {
+        "windows": 2195,
+        "sepsis_rate": 0.157175
+       }
+      }
+     }
+    },
+    "combiners_test": {
+     "A": {
+      "stacking": {
+       "auroc": 0.833104,
+       "auprc": 0.127418
+      },
+      "weighted": {
+       "auroc": 0.83552,
+       "auprc": 0.117863
+      }
+     },
+     "B": {
+      "stacking": {
+       "auroc": 0.875337,
+       "auprc": 0.135764
+      },
+      "weighted": {
+       "auroc": 0.879391,
+       "auprc": 0.151731
+      }
+     }
+    },
+    "models_test": {
+     "A": {
+      "mb_tcn": {
+       "auroc": 0.773195,
+       "auprc": 0.086913
+      },
+      "cnn_rnn": {
+       "auroc": 0.78623,
+       "auprc": 0.085006
+      },
+      "event_lstm": {
+       "auroc": 0.791814,
+       "auprc": 0.08865
+      },
+      "lstm": {
+       "auroc": 0.762273,
+       "auprc": 0.067617
+      },
+      "transformer": {
+       "auroc": 0.792925,
+       "auprc": 0.08186
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.836134,
+       "auprc": 0.123563
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.811697,
+       "auprc": 0.098842
+      },
+      "lightgbm": {
+       "auroc": 0.832038,
+       "auprc": 0.119864
+      }
+     },
+     "B": {
+      "mb_tcn": {
+       "auroc": 0.827076,
+       "auprc": 0.080867
+      },
+      "cnn_rnn": {
+       "auroc": 0.812569,
+       "auprc": 0.075367
+      },
+      "event_lstm": {
+       "auroc": 0.842316,
+       "auprc": 0.102149
+      },
+      "lstm": {
+       "auroc": 0.801165,
+       "auprc": 0.071157
+      },
+      "transformer": {
+       "auroc": 0.821134,
+       "auprc": 0.103722
+      },
+      "xgb_ensemble5": {
+       "auroc": 0.86619,
+       "auprc": 0.113763
+      },
+      "lstm_deep_gbm": {
+       "auroc": 0.84193,
+       "auprc": 0.09538
+      },
+      "lightgbm": {
+       "auroc": 0.869034,
+       "auprc": 0.109923
+      }
+     }
+    }
+   }
+  }
+ },
+ "federation": {
+  "fedprox": {
+   "aggregation": "FedProx",
+   "mu": 0.01,
+   "preprocessing": {
+    "numbers_shared_per_hospital": 159940,
+    "patient_rows_shared": 0
+   },
+   "history": {
+    "mb_tcn": {
+     "rounds": [
+      {
+       "round": 1,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.799931,
+         "cosine_to_others": 0.2182,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.499522,
+         "cosine_to_others": 0.2182,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "78e2156d9e34fdef",
+       "validation": {
+        "A": {
+         "auroc": 0.773052,
+         "auprc": 0.083662,
+         "f1": 0.135557,
+         "accuracy": 0.854968
+        },
+        "B": {
+         "auroc": 0.81121,
+         "auprc": 0.081281,
+         "f1": 0.132289,
+         "accuracy": 0.889942
+        }
+       },
+       "weighted_val_auroc": 0.791703,
+       "bytes_up": 480008,
+       "bytes_down": 480008
+      },
+      {
+       "round": 2,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.82243,
+         "cosine_to_others": 0.0294,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.874287,
+         "cosine_to_others": 0.0294,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "ede779f74876e7ed",
+       "validation": {
+        "A": {
+         "auroc": 0.788748,
+         "auprc": 0.086608,
+         "f1": 0.143088,
+         "accuracy": 0.863799
+        },
+        "B": {
+         "auroc": 0.824762,
+         "auprc": 0.085376,
+         "f1": 0.15281,
+         "accuracy": 0.907124
+        }
+       },
+       "weighted_val_auroc": 0.806351,
+       "bytes_up": 480008,
+       "bytes_down": 480008
+      },
+      {
+       "round": 3,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.644358,
+         "cosine_to_others": -0.1116,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.600243,
+         "cosine_to_others": -0.1116,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "983c17052aa19111",
+       "validation": {
+        "A": {
+         "auroc": 0.791648,
+         "auprc": 0.08889,
+         "f1": 0.142903,
+         "accuracy": 0.863439
+        },
+        "B": {
+         "auroc": 0.797494,
+         "auprc": 0.070114,
+         "f1": 0.133149,
+         "accuracy": 0.890761
+        }
+       },
+       "weighted_val_auroc": 0.794505,
+       "bytes_up": 480008,
+       "bytes_down": 480008
+      },
+      {
+       "round": 4,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.594852,
+         "cosine_to_others": -0.1587,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.505946,
+         "cosine_to_others": -0.1587,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "0213a103717111c5",
+       "validation": {
+        "A": {
+         "auroc": 0.775891,
+         "auprc": 0.087037,
+         "f1": 0.132094,
+         "accuracy": 0.849052
+        },
+        "B": {
+         "auroc": 0.781373,
+         "auprc": 0.073514,
+         "f1": 0.127847,
+         "accuracy": 0.885901
+        }
+       },
+       "weighted_val_auroc": 0.77857,
+       "bytes_up": 480008,
+       "bytes_down": 480008
+      },
+      {
+       "round": 5,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.538417,
+         "cosine_to_others": -0.2034,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.467036,
+         "cosine_to_others": -0.2034,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "67f25c075c0afa43",
+       "validation": {
+        "A": {
+         "auroc": 0.765801,
+         "auprc": 0.083771,
+         "f1": 0.127005,
+         "accuracy": 0.843494
+        },
+        "B": {
+         "auroc": 0.79171,
+         "auprc": 0.082907,
+         "f1": 0.140874,
+         "accuracy": 0.897835
+        }
+       },
+       "weighted_val_auroc": 0.778465,
+       "bytes_up": 480008,
+       "bytes_down": 480008
+      }
+     ],
+     "best_round": 2,
+     "parameters_bytes": 240004,
+     "aggregation": "FedProx",
+     "mu": 0.01
+    },
+    "cnn_rnn": {
+     "rounds": [
+      {
+       "round": 1,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.474728,
+         "cosine_to_others": 0.2625,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.218911,
+         "cosine_to_others": 0.2625,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "9fe1f7d9ecee6f3f",
+       "validation": {
+        "A": {
+         "auroc": 0.769988,
+         "auprc": 0.069539,
+         "f1": 0.123047,
+         "accuracy": 0.837911
+        },
+        "B": {
+         "auroc": 0.804019,
+         "auprc": 0.10168,
+         "f1": 0.136518,
+         "accuracy": 0.894211
+        }
+       },
+       "weighted_val_auroc": 0.786622,
+       "bytes_up": 461832,
+       "bytes_down": 461832
+      },
+      {
+       "round": 2,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.479824,
+         "cosine_to_others": 0.0181,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.465937,
+         "cosine_to_others": 0.0181,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "f735e890bf8a8812",
+       "validation": {
+        "A": {
+         "auroc": 0.787189,
+         "auprc": 0.082273,
+         "f1": 0.135803,
+         "accuracy": 0.855109
+        },
+        "B": {
+         "auroc": 0.82979,
+         "auprc": 0.100639,
+         "f1": 0.151489,
+         "accuracy": 0.906318
+        }
+       },
+       "weighted_val_auroc": 0.808012,
+       "bytes_up": 461832,
+       "bytes_down": 461832
+      },
+      {
+       "round": 3,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.35395,
+         "cosine_to_others": -0.0574,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.399169,
+         "cosine_to_others": -0.0574,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "28a4732641290ea0",
+       "validation": {
+        "A": {
+         "auroc": 0.785799,
+         "auprc": 0.082181,
+         "f1": 0.134746,
+         "accuracy": 0.851156
+        },
+        "B": {
+         "auroc": 0.816952,
+         "auprc": 0.118183,
+         "f1": 0.149555,
+         "accuracy": 0.903822
+        }
+       },
+       "weighted_val_auroc": 0.801026,
+       "bytes_up": 461832,
+       "bytes_down": 461832
+      },
+      {
+       "round": 4,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.349515,
+         "cosine_to_others": -0.1267,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.358674,
+         "cosine_to_others": -0.1267,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "e57c8bfe99eaa7dc",
+       "validation": {
+        "A": {
+         "auroc": 0.788395,
+         "auprc": 0.089808,
+         "f1": 0.13604,
+         "accuracy": 0.855238
+        },
+        "B": {
+         "auroc": 0.78268,
+         "auprc": 0.099453,
+         "f1": 0.136681,
+         "accuracy": 0.893848
+        }
+       },
+       "weighted_val_auroc": 0.785602,
+       "bytes_up": 461832,
+       "bytes_down": 461832
+      },
+      {
+       "round": 5,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.203284,
+         "cosine_to_others": -0.1588,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.24941,
+         "cosine_to_others": -0.1588,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "76699d10f8b5e862",
+       "validation": {
+        "A": {
+         "auroc": 0.784822,
+         "auprc": 0.083683,
+         "f1": 0.141321,
+         "accuracy": 0.861655
+        },
+        "B": {
+         "auroc": 0.793999,
+         "auprc": 0.102442,
+         "f1": 0.151218,
+         "accuracy": 0.905969
+        }
+       },
+       "weighted_val_auroc": 0.789308,
+       "bytes_up": 461832,
+       "bytes_down": 461832
+      }
+     ],
+     "best_round": 2,
+     "parameters_bytes": 230916,
+     "aggregation": "FedProx",
+     "mu": 0.01
+    },
+    "event_lstm": {
+     "rounds": [
+      {
+       "round": 1,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.521606,
+         "cosine_to_others": 0.4049,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.698673,
+         "cosine_to_others": 0.4049,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "44bc0a7c48fb2488",
+       "validation": {
+        "A": {
+         "auroc": 0.765885,
+         "auprc": 0.068291,
+         "f1": 0.122505,
+         "accuracy": 0.836358
+        },
+        "B": {
+         "auroc": 0.81356,
+         "auprc": 0.091257,
+         "f1": 0.135715,
+         "accuracy": 0.893486
+        }
+       },
+       "weighted_val_auroc": 0.789188,
+       "bytes_up": 244744,
+       "bytes_down": 244744
+      },
+      {
+       "round": 2,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.808698,
+         "cosine_to_others": 0.217,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.774433,
+         "cosine_to_others": 0.217,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "be024f570c116384",
+       "validation": {
+        "A": {
+         "auroc": 0.791207,
+         "auprc": 0.082736,
+         "f1": 0.138243,
+         "accuracy": 0.858228
+        },
+        "B": {
+         "auroc": 0.835011,
+         "auprc": 0.116245,
+         "f1": 0.158645,
+         "accuracy": 0.911298
+        }
+       },
+       "weighted_val_auroc": 0.812618,
+       "bytes_up": 244744,
+       "bytes_down": 244744
+      },
+      {
+       "round": 3,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.62509,
+         "cosine_to_others": 0.0178,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.655701,
+         "cosine_to_others": 0.0178,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "582b241033ed3cbc",
+       "validation": {
+        "A": {
+         "auroc": 0.799634,
+         "auprc": 0.091568,
+         "f1": 0.146874,
+         "accuracy": 0.867598
+        },
+        "B": {
+         "auroc": 0.841966,
+         "auprc": 0.134077,
+         "f1": 0.163217,
+         "accuracy": 0.914252
+        }
+       },
+       "weighted_val_auroc": 0.820325,
+       "bytes_up": 244744,
+       "bytes_down": 244744
+      },
+      {
+       "round": 4,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.578373,
+         "cosine_to_others": -0.0176,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.680623,
+         "cosine_to_others": -0.0176,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "03b0754f9761575f",
+       "validation": {
+        "A": {
+         "auroc": 0.807679,
+         "auprc": 0.101744,
+         "f1": 0.167533,
+         "accuracy": 0.886991
+        },
+        "B": {
+         "auroc": 0.839175,
+         "auprc": 0.139367,
+         "f1": 0.170358,
+         "accuracy": 0.918547
+        }
+       },
+       "weighted_val_auroc": 0.823074,
+       "bytes_up": 244744,
+       "bytes_down": 244744
+      },
+      {
+       "round": 5,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.567999,
+         "cosine_to_others": -0.0882,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 1.640398,
+         "cosine_to_others": -0.0882,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "23d12016ae27e8d4",
+       "validation": {
+        "A": {
+         "auroc": 0.809322,
+         "auprc": 0.104761,
+         "f1": 0.168069,
+         "accuracy": 0.887042
+        },
+        "B": {
+         "auroc": 0.835542,
+         "auprc": 0.148904,
+         "f1": 0.16393,
+         "accuracy": 0.91456
+        }
+       },
+       "weighted_val_auroc": 0.822138,
+       "bytes_up": 244744,
+       "bytes_down": 244744
+      }
+     ],
+     "best_round": 4,
+     "parameters_bytes": 122372,
+     "aggregation": "FedProx",
+     "mu": 0.01
+    },
+    "lstm": {
+     "rounds": [
+      {
+       "round": 1,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.822165,
+         "cosine_to_others": 0.3886,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.711127,
+         "cosine_to_others": 0.3886,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "066977d41af3af5b",
+       "validation": {
+        "A": {
+         "auroc": 0.76182,
+         "auprc": 0.066717,
+         "f1": 0.112715,
+         "accuracy": 0.820969
+        },
+        "B": {
+         "auroc": 0.812011,
+         "auprc": 0.082583,
+         "f1": 0.120019,
+         "accuracy": 0.876975
+        }
+       },
+       "weighted_val_auroc": 0.786353,
+       "bytes_up": 297480,
+       "bytes_down": 297480
+      },
+      {
+       "round": 2,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.935535,
+         "cosine_to_others": 0.0961,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.839069,
+         "cosine_to_others": 0.0961,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "5b0af95b19587b3e",
+       "validation": {
+        "A": {
+         "auroc": 0.77188,
+         "auprc": 0.06858,
+         "f1": 0.117968,
+         "accuracy": 0.829761
+        },
+        "B": {
+         "auroc": 0.827481,
+         "auprc": 0.095147,
+         "f1": 0.152584,
+         "accuracy": 0.90711
+        }
+       },
+       "weighted_val_auroc": 0.799058,
+       "bytes_up": 297480,
+       "bytes_down": 297480
+      },
+      {
+       "round": 3,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.684457,
+         "cosine_to_others": -0.0358,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.450707,
+         "cosine_to_others": -0.0358,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "8362db5c3cf38ed0",
+       "validation": {
+        "A": {
+         "auroc": 0.776766,
+         "auprc": 0.074389,
+         "f1": 0.127666,
+         "accuracy": 0.844598
+        },
+        "B": {
+         "auroc": 0.804939,
+         "auprc": 0.087537,
+         "f1": 0.135982,
+         "accuracy": 0.893727
+        }
+       },
+       "weighted_val_auroc": 0.790536,
+       "bytes_up": 297480,
+       "bytes_down": 297480
+      },
+      {
+       "round": 4,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.567046,
+         "cosine_to_others": -0.1072,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.411678,
+         "cosine_to_others": -0.1072,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "8c8e1b43a4a412de",
+       "validation": {
+        "A": {
+         "auroc": 0.771368,
+         "auprc": 0.074434,
+         "f1": 0.131942,
+         "accuracy": 0.848346
+        },
+        "B": {
+         "auroc": 0.781433,
+         "auprc": 0.081165,
+         "f1": 0.117371,
+         "accuracy": 0.87382
+        }
+       },
+       "weighted_val_auroc": 0.776288,
+       "bytes_up": 297480,
+       "bytes_down": 297480
+      },
+      {
+       "round": 5,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.403207,
+         "cosine_to_others": -0.1485,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.322494,
+         "cosine_to_others": -0.1485,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "f0d1c3b16383df1b",
+       "validation": {
+        "A": {
+         "auroc": 0.77084,
+         "auprc": 0.075676,
+         "f1": 0.125602,
+         "accuracy": 0.841672
+        },
+        "B": {
+         "auroc": 0.775469,
+         "auprc": 0.072368,
+         "f1": 0.104876,
+         "accuracy": 0.85633
+        }
+       },
+       "weighted_val_auroc": 0.773102,
+       "bytes_up": 297480,
+       "bytes_down": 297480
+      }
+     ],
+     "best_round": 2,
+     "parameters_bytes": 148740,
+     "aggregation": "FedProx",
+     "mu": 0.01
+    },
+    "transformer": {
+     "rounds": [
+      {
+       "round": 1,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.878567,
+         "cosine_to_others": 0.1884,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 3.104948,
+         "cosine_to_others": 0.1884,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "c7a8c07a239f3e02",
+       "validation": {
+        "A": {
+         "auroc": 0.778265,
+         "auprc": 0.087971,
+         "f1": 0.137738,
+         "accuracy": 0.857625
+        },
+        "B": {
+         "auroc": 0.808337,
+         "auprc": 0.079422,
+         "f1": 0.115834,
+         "accuracy": 0.872129
+        }
+       },
+       "weighted_val_auroc": 0.792964,
+       "bytes_up": 585224,
+       "bytes_down": 585224
+      },
+      {
+       "round": 2,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.61383,
+         "cosine_to_others": 0.1539,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.566507,
+         "cosine_to_others": 0.1539,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "85467903555ae974",
+       "validation": {
+        "A": {
+         "auroc": 0.795766,
+         "auprc": 0.097305,
+         "f1": 0.142239,
+         "accuracy": 0.862695
+        },
+        "B": {
+         "auroc": 0.845491,
+         "auprc": 0.142777,
+         "f1": 0.17305,
+         "accuracy": 0.919433
+        }
+       },
+       "weighted_val_auroc": 0.820071,
+       "bytes_up": 585224,
+       "bytes_down": 585224
+      },
+      {
+       "round": 3,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.390795,
+         "cosine_to_others": -0.0086,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.310763,
+         "cosine_to_others": -0.0086,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "9e87852a958a9963",
+       "validation": {
+        "A": {
+         "auroc": 0.814208,
+         "auprc": 0.100788,
+         "f1": 0.162608,
+         "accuracy": 0.882614
+        },
+        "B": {
+         "auroc": 0.847639,
+         "auprc": 0.141955,
+         "f1": 0.16165,
+         "accuracy": 0.913258
+        }
+       },
+       "weighted_val_auroc": 0.830549,
+       "bytes_up": 585224,
+       "bytes_down": 585224
+      },
+      {
+       "round": 4,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.289095,
+         "cosine_to_others": -0.0979,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.247742,
+         "cosine_to_others": -0.0979,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "2b3e17952509cc49",
+       "validation": {
+        "A": {
+         "auroc": 0.818563,
+         "auprc": 0.101952,
+         "f1": 0.172608,
+         "accuracy": 0.88889
+        },
+        "B": {
+         "auroc": 0.831376,
+         "auprc": 0.121622,
+         "f1": 0.150457,
+         "accuracy": 0.905258
+        }
+       },
+       "weighted_val_auroc": 0.824826,
+       "bytes_up": 585224,
+       "bytes_down": 585224
+      },
+      {
+       "round": 5,
+       "clients": [
+        {
+         "client": "A",
+         "n": 314493,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.300113,
+         "cosine_to_others": -0.1381,
+         "stage": "orchestrator agent"
+        },
+        {
+         "client": "B",
+         "n": 299243,
+         "status": "accepted",
+         "reasons": [],
+         "update_norm": 2.195646,
+         "cosine_to_others": -0.1381,
+         "stage": "orchestrator agent"
+        }
+       ],
+       "accepted": 2,
+       "total": 2,
+       "global_digest": "edb7a91bdc06a70a",
+       "validation": {
+        "A": {
+         "auroc": 0.812696,
+         "auprc": 0.103321,
+         "f1": 0.1692,
+         "accuracy": 0.887068
+        },
+        "B": {
+         "auroc": 0.826463,
+         "auprc": 0.138466,
+         "f1": 0.151129,
+         "accuracy": 0.905151
+        }
+       },
+       "weighted_val_auroc": 0.819425,
+       "bytes_up": 585224,
+       "bytes_down": 585224
+      }
+     ],
+     "best_round": 3,
+     "parameters_bytes": 292612,
+     "aggregation": "FedProx",
+     "mu": 0.01
+    }
+   },
+   "pos_weight": 47.993055,
+   "shared": [
+    "neural weights after each round, per architecture (signed with HMAC-SHA256)",
+    "trained shared models (five-model XGBoost, LSTM deep-feature booster)",
+    "window counts",
+    "aggregate histograms and sums for preprocessing"
+   ],
+   "never_shared": [
+    "patient rows",
+    "patient identifiers",
+    "labels of single patients"
+   ]
+  }
+ },
+ "runtime_seconds": 1298.1
+}

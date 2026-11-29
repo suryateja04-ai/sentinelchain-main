@@ -16,10 +16,8 @@ from fedsepsis.shared import BaggedXGB, LSTMFeatureGBM, build_shared  # noqa: E4
 @pytest.mark.parametrize("name", list(M.NEURAL))
 def test_every_architecture_trains_one_step(name):
     m = M.build(name)
-    c = 2 * N_FEATURES if M.uses_mask(m) else N_FEATURES
-    x = torch.randn(8, WINDOW, c)
-    if M.uses_mask(m):
-        x[:, :, N_FEATURES:] = (torch.rand(8, WINDOW, N_FEATURES) > 0.5).float()
+    x = torch.randn(8, WINDOW, M.N_IN)
+    x[:, :, N_FEATURES:2 * N_FEATURES] = (torch.rand(8, WINDOW, N_FEATURES) > 0.5).float()
     y = torch.tensor([0, 1] * 4, dtype=torch.float32)
     out = m(x)
     assert out.shape == (8,)
@@ -35,7 +33,7 @@ def test_same_start_weights_for_every_hospital():
 
 def test_event_aggregation_reads_last_measurement():
     m = M.build("event_lstm").eval()
-    x = torch.zeros(1, WINDOW, 2 * N_FEATURES)
+    x = torch.zeros(1, WINDOW, M.N_IN)
     lab = 8 + 14                                       # Lactate
     x[0, 5, lab] = 3.0
     x[0, 5, N_FEATURES + lab] = 1.0                    # measured once, at hour 6
@@ -51,17 +49,18 @@ def test_event_aggregation_reads_last_measurement():
 
 def test_shared_models_fit_predict_and_pickle():
     rng = np.random.default_rng(0)
-    x = rng.normal(size=(300, WINDOW, N_FEATURES)).astype(np.float32)
-    y = (x[:, -1, 0] + 0.3 * rng.normal(size=300) > 0.8).astype(float)
-    xgb5 = BaggedXGB(5).fit(x, y)
+    x = rng.normal(size=(300, WINDOW, M.N_IN)).astype(np.float32)
+    f = rng.normal(size=(300, 12)).astype(np.float32)
+    y = (f[:, 0] + 0.3 * rng.normal(size=300) > 0.8).astype(float)
+    xgb5 = BaggedXGB(5).fit(x, f, y)
     assert len(xgb5.members) == 5
     lstm_state = M.build("lstm").state_dict()
-    deep = LSTMFeatureGBM(lstm_state).fit(x, y)
+    deep = LSTMFeatureGBM(lstm_state).fit(x, f, y)
     for model in (xgb5, deep):
-        p = model.predict_proba(x)
+        p = model.predict_proba(x, f)
         assert p.shape == (300,) and ((p >= 0) & (p <= 1)).all()
         again = pickle.loads(pickle.dumps(model))
-        np.testing.assert_allclose(again.predict_proba(x[:20]), p[:20], rtol=1e-6)
+        np.testing.assert_allclose(again.predict_proba(x[:20], f[:20]), p[:20], rtol=1e-6)
     with pytest.raises(ValueError):
         build_shared("lstm_deep_gbm", {})
 
