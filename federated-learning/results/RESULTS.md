@@ -18,7 +18,7 @@ features + LightGBM, LightGBM (shared models), combined per hospital by a stacki
 | AUROC (window-weighted) | 0.857 | 0.864 | 0.798 |
 | Sensitivity | 45.1% | 43.8% | 48.2% |
 | Specificity | 92.8% | 93.5% | 88.0% |
-| Precision | 11.3% | 12.1% | 7.2% |
+| Precision | 11.3% | 12.0% | 7.2% |
 | NPV | 98.8% | 98.8% | 98.9% |
 | Sepsis patients flagged before onset | 51.1% (218/427) | 50.8% (217/427) | 80.1% |
 | Non-sepsis patients with an alert | 6.9% (494/7,113) | 5.5% (392/7,113) | 24.3% |
