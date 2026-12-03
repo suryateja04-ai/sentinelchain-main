@@ -168,3 +168,43 @@ def test_hour1_models_ignore_padding_content(name):
     x2[:, :, :-1] += 7.0 * pad[:, :, None]                              # change only what sits in padding rows
     with torch.no_grad():
         torch.testing.assert_close(m(x), m(x2))
+
+
+# ---------------------------------------------------------------- Step 5: new features
+def test_extra_features_use_no_future_rows():
+    from phase3.features_v3 import extra_features
+    rng = np.random.default_rng(6)
+    x = _patient(rng, 50)
+    x[:, FEATURES.index("Lactate")] = np.nan
+    x[[3, 20, 33], FEATURES.index("Lactate")] = [1.1, 2.5, 4.0]
+    full, names, groups = extra_features(x)
+    assert set(groups) == {"slope", "baseline", "clinical", "labtraj", "frequency"}
+    for t in (0, 2, 5, 6, 19, 20, 32, 49):
+        part, _, _ = extra_features(x[:t + 1])
+        np.testing.assert_allclose(full[t], part[t], rtol=1e-5, atol=1e-5, equal_nan=True, err_msg=f"row {t}")
+
+
+def test_extra_features_keep_unmeasured_as_missing():
+    from phase3.features_v3 import extra_features
+    x = np.full((10, len(FEATURES)), np.nan, np.float32)
+    x[:, FEATURES.index("HR")] = 120.0
+    f, names, _ = extra_features(x)
+    col = lambda n: f[:, names.index(n)]
+    assert np.all(np.isnan(col("now_resp22")))          # respiratory rate never measured: unknown, not "normal"
+    assert np.all(col("now_hr90") == 1)
+    assert np.all(np.isnan(col("from_first_Lactate")))
+
+
+def test_lockbox_is_disjoint_and_sealed(monkeypatch):
+    from phase3.stage2_data import stage2_split, load_cache
+    pats = [Patient(f"p{i:04d}", np.zeros((20, len(FEATURES)), np.float32), np.zeros(20, np.int8), None) for i in range(400)]
+    sp = stage2_split(pats)
+    ids = {k: {p.pid for p in v} for k, v in sp.items()}
+    for a in ids:
+        for b in ids:
+            if a < b:
+                assert not ids[a] & ids[b]
+    assert sum(map(len, ids.values())) == 400
+    monkeypatch.delenv("PHASE3_FINAL", raising=False)
+    with pytest.raises(PermissionError):
+        load_cache("/nonexistent", "A", "lock")
