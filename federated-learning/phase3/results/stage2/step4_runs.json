@@ -1,0 +1,568 @@
+{
+ "lstm_base": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.7713720684166062,
+   0.7872237519728976,
+   0.7936501116922546,
+   0.7980792522640106,
+   0.7989191840565208
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "trf_base": {
+  "options": {
+   "model": "transformer_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.758146196815931,
+   0.7774039666669835,
+   0.7868030715314318,
+   0.788847092002425,
+   0.7903279436287484
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_neg10": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.1,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 4,
+  "round_auroc": [
+   0.7666468030368263,
+   0.7797030350156788,
+   0.7901811674948436,
+   0.7933817830103534,
+   0.7918126946770518
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_neg50": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.5,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 3,
+  "round_auroc": [
+   0.7721784440456045,
+   0.7907048854458869,
+   0.7968305714272131,
+   0.7944432764550696,
+   0.7940547561671656
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_neg100": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 1.0,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.7667667153142066,
+   0.7887204873220873,
+   0.7930993494809155,
+   0.796000799716417,
+   0.7994835723888313
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_pw0.5": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 0.5,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.768314065627807,
+   0.7864693916293446,
+   0.7938181591615824,
+   0.7998440005673038,
+   0.8011591021016726
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_pw2": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 2.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.7702430466758944,
+   0.7856317477563397,
+   0.7921126278748845,
+   0.7964807779723545,
+   0.7992328596750936
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_focal_a75": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "focal",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.712530317760938,
+   0.7386257614810424,
+   0.7538125728396449,
+   0.7635786967174435,
+   0.7685647081112952
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_focal_a90": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "focal",
+   "gamma": 2.0,
+   "alpha": 0.9,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.707585551939811,
+   0.7304962136328532,
+   0.7451100473298164,
+   0.7565696921024535,
+   0.7614501004548311
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_patient": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "patient",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.7691937433959072,
+   0.7916048018181117,
+   0.7977161973062511,
+   0.8004337941750482,
+   0.8054005001412908
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_hard": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "hard",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 4,
+  "round_auroc": [
+   0.75002827396537,
+   0.7658796540780809,
+   0.7547045813372202,
+   0.7756447614817502,
+   0.7634858629057057
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "trf_patient": {
+  "options": {
+   "model": "transformer_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "patient",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 3,
+  "round_auroc": [
+   0.7619421030694921,
+   0.7876149494273497,
+   0.7993496483733372,
+   0.797553176385055,
+   0.7910680418515202
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "trf_neg50": {
+  "options": {
+   "model": "transformer_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.5,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0
+  },
+  "best_round": 3,
+  "round_auroc": [
+   0.7607107097003498,
+   0.7863912544580912,
+   0.7970675841556821,
+   0.7850012614179454,
+   0.7846070321255594
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_base_s1": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0,
+   "seed": 1
+  },
+  "best_round": 4,
+  "round_auroc": [
+   0.7699698434561295,
+   0.7873925308889101,
+   0.7893903114133185,
+   0.7985718556955622,
+   0.7978268196836831
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_patient_s1": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "patient",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0,
+   "seed": 1
+  },
+  "best_round": 4,
+  "round_auroc": [
+   0.770004192947117,
+   0.7861075279283559,
+   0.794722548277921,
+   0.8009114457367974,
+   0.798312859688347
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_base_s2": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0,
+   "seed": 2
+  },
+  "best_round": 5,
+  "round_auroc": [
+   0.7620008828172807,
+   0.7828229307036895,
+   0.7910528923158688,
+   0.7921243077619521,
+   0.798406370533777
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_patient_s2": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "patient",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0,
+   "seed": 2
+  },
+  "best_round": 4,
+  "round_auroc": [
+   0.7655073610707634,
+   0.7877675391494866,
+   0.7905390750809567,
+   0.8013822467676691,
+   0.7986913749656902
+  ],
+  "accepted": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "lstm_base_avg3": {
+  "options": {
+   "model": "event_lstm_w16",
+   "loss": "bce",
+   "gamma": 2.0,
+   "alpha": 0.75,
+   "pw_mult": 1.0,
+   "neg_keep": 0.25,
+   "sampling": "random",
+   "rounds": 5,
+   "epochs": 1,
+   "mu": 0.01,
+   "lr": 0.001,
+   "lr_decay": 1.0,
+   "clip": 0.0,
+   "note": "mean of seeds 0,1,2"
+  }
+ }
+}

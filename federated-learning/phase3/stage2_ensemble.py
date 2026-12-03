@@ -44,14 +44,21 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("--trees", "--tree-set", "--neural", "--base-lstm", "--base-trf", "--runs", "--out"):
         ap.add_argument(k, required=True)
+    ap.add_argument("--combos", default="", help="comma-separated lstm_run+trf_run pairs replacing both networks")
     a = ap.parse_args()
     runs = [r for r in a.runs.split(",") if r]
+    combos = [c.split("+") for c in a.combos.split(",") if c]
+    runs += [r for c in combos for r in c if r not in runs]
     d = load(a.trees, a.tree_set, a.neural, sorted(set(runs) | {a.base_lstm, a.base_trf}))
     trees = [k[4:] for k in d["A"] if k.startswith("raw_") and k[4:] in ("xgb_ensemble5", "lightgbm")]
     meta = json.load(open(os.path.join(a.neural, "runs.json")))
     base_members = trees + [a.base_lstm, a.base_trf]
     base = ensemble_eval(d, base_members)
-    res = {"baseline": {"members": base_members, **strip(base)}}
+    cohorts = {h: {k: d[h][k] for k in ("y", "pid", "hour")} for h in "AB"}
+    res = {"baseline": {"members": base_members, **strip(base),
+                        "single": {r: strip(evaluate(cohorts, {h: d[h][f"raw_{r}"] for h in "AB"})) for r in (a.base_lstm, a.base_trf)}}}
+    for r, v in res["baseline"]["single"].items():
+        print(f"{r:26s} single: AUPRC {v['auprc']:.4f} DET {v['det_fa15']:.3f} prec {v['precision_at_threshold']:.3f}", flush=True)
     print(f"{'baseline':26s} DET@FA15 {base['det_fa15']:.3f} 6h {base['det6_fa15']:.3f} FA {base['fa_rate']:.3f} "
           f"prec {base['precision_at_threshold']:.3f} AUPRC {base['auprc']:.4f}", flush=True)
     for r in runs:
@@ -67,6 +74,14 @@ def main():
         print(f"{r:26s} single: AUPRC {single['auprc']:.4f} DET {single['det_fa15']:.3f} prec {single['precision_at_threshold']:.3f} | "
               f"ensemble: DET@FA15 {ens['det_fa15']:.3f} 6h {ens['det6_fa15']:.3f} FA {ens['fa_rate']:.3f} prec {ens['precision_at_threshold']:.3f} "
               f"AUPRC {ens['auprc']:.4f} | Δdet {pb['det_fa15']['mean']:+.3f} [{pb['det_fa15']['ci95'][0]:+.3f},{pb['det_fa15']['ci95'][1]:+.3f}]", flush=True)
+    for lr, tr in combos:
+        members = trees + [lr, tr]
+        ens = ensemble_eval(d, members); pb = paired_bootstrap(base, ens)
+        res[f"{lr}+{tr}"] = {"members": members, "ensemble": strip(ens), "ensemble_vs_baseline": pb}
+        print(f"{lr + '+' + tr:26s} ensemble: DET@FA15 {ens['det_fa15']:.3f} 6h {ens['det6_fa15']:.3f} FA {ens['fa_rate']:.3f} "
+              f"prec {ens['precision_at_threshold']:.3f} AUPRC {ens['auprc']:.4f} | Δdet {pb['det_fa15']['mean']:+.3f} "
+              f"[{pb['det_fa15']['ci95'][0]:+.3f},{pb['det_fa15']['ci95'][1]:+.3f}] Δ6h {pb['det6_fa15']['mean']:+.3f} "
+              f"[{pb['det6_fa15']['ci95'][0]:+.3f},{pb['det6_fa15']['ci95'][1]:+.3f}]", flush=True)
     json.dump(res, open(a.out, "w"), indent=1, default=float)
 
 

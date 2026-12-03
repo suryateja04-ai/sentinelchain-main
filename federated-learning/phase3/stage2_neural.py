@@ -15,7 +15,9 @@ Options per config (defaults = the Phase-III Step-3 baseline):
   sampling     random | patient (each patient's windows drawn with probability 1/n_windows)
                | hard (half of the negative budget = highest-scoring negatives of the current
                global model, half random; training patients only)
-  rounds, epochs, mu, lr, lr_decay (per round), clip (gradient-norm clipping, 0 = off)"""
+  rounds, epochs, mu, lr, lr_decay (per round), clip (gradient-norm clipping, 0 = off)
+  seed         0 = the Phase-II initialisation and sampling; other values change the initial
+               weights, the sampled windows and dropout (to measure run-to-run variation)"""
 from __future__ import annotations
 
 import argparse
@@ -36,7 +38,7 @@ from .stage2_data import FOLDERS, stage2_split
 from .variable import VarUnit, VarWindowSet
 
 BASE = {"model": "event_lstm_w16", "loss": "bce", "gamma": 2.0, "alpha": 0.75, "pw_mult": 1.0, "neg_keep": 0.25,
-        "sampling": "random", "rounds": 5, "epochs": 1, "mu": 0.01, "lr": 1e-3, "lr_decay": 1.0, "clip": 0.0}
+        "sampling": "random", "rounds": 5, "epochs": 1, "mu": 0.01, "lr": 1e-3, "lr_decay": 1.0, "clip": 0.0, "seed": 0}
 BATCH = 256
 
 
@@ -60,7 +62,9 @@ class Stage2Unit(VarUnit):
         opt = torch.optim.Adam(model.parameters(), lr=lr)
         y_all = self.train.labels
         pos_ids, neg_ids = np.flatnonzero(y_all == 1), np.flatnonzero(y_all == 0)
-        rng = np.random.default_rng(seed)
+        rng = np.random.default_rng(seed + 1000 * o["seed"])
+        if o["seed"]:
+            torch.manual_seed(1000 * o["seed"] + seed)
         n_neg = int(len(neg_ids) * o["neg_keep"])
         if o["loss"] == "bce":
             pw = torch.tensor(pos_weight * o["neg_keep"] * o["pw_mult"])
@@ -109,6 +113,20 @@ class Stage2Unit(VarUnit):
         return {k: v.detach().cpu() for k, v in model.state_dict().items()}, len(self.train)
 
 
+_BUILD = M.build
+
+
+def _seeded_build(seed):
+    """Seed 0 keeps the Phase-II initialisation (torch seed 42 for every hospital)."""
+    if not seed:
+        return _BUILD
+
+    def build(name):
+        torch.manual_seed(42 + 7919 * seed)
+        return M.NEURAL[name]()
+    return build
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True); ap.add_argument("--out", required=True); ap.add_argument("--configs", required=True)
@@ -137,6 +155,7 @@ def main():
         opts = {**BASE, **cfg}
         for u in units:
             u.opts = opts
+        M.build = _seeded_build(opts["seed"])
         state, hist = federated_training(units, opts["model"], opts["rounds"], opts["epochs"], pos_weight, opts["mu"], None, log)
         val = {u.id: u.predict_neural(opts["model"], state, u.val) for u in units}
         np.savez_compressed(os.path.join(a.out, f"val_{name}.npz"), **val)

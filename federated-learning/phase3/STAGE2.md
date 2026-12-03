@@ -71,3 +71,117 @@ Validation: 443 sepsis and 6,011 non-sepsis patients; false-alert rate held at 1
 row; paired patient bootstrap (2,000). **Decision: no group gives a measurable gain; the 258
 Phase-II history features (+ hours available) are kept.** The tree models already contain most of
 this information (rolling statistics, deltas, counts); the extra groups only re-express it.
+
+## Step 4 – class imbalance (validation, Event-LSTM / Transformer inside the 4-model ensemble)
+
+All runs use the unchanged federation (5 rounds, 1 local epoch, FedProx μ 0.01, HMAC-signed
+updates, orchestrator checks; every update accepted), hour-1 W = 16 models, train_core patients.
+Each candidate network replaces the matching network in the 4-model ensemble (XGBoost x5 +
+LightGBM on the Phase-II features), which is re-cross-fitted on validation; thresholds per hospital
+at ≤ 15% non-sepsis false alerts. Baseline: random 25% of non-sepsis windows per epoch, class
+weight = negative/positive ratio, binary cross-entropy.
+
+| Network option | Network alone: AUPRC | Precision at FA-15 threshold | Ensemble DET@FA15 | Δ vs baseline [95% CI] | Ensemble ≥ 6 h | Ensemble AUPRC |
+|---|---|---|---|---|---|---|
+| Baseline Event-LSTM (25% negatives) | 0.086 | 9.5% | 60.3% | – | 48.5% | 0.111 |
+| 10% of negatives | 0.077 | 9.0% | 60.9% | +0.7 [−0.7, +2.0] | 48.3% | 0.111 |
+| 50% of negatives | 0.084 | 9.9% | 61.2% | +0.9 [−0.2, +2.3] | 47.9% | 0.111 |
+| all negatives | 0.088 | 9.8% | 60.9% | +0.7 [−0.7, +2.3] | 48.5% | 0.113 |
+| class weight × 0.5 | 0.085 | 9.6% | 60.3% | +0.0 [−1.1, +1.1] | 48.1% | 0.113 |
+| class weight × 2 | 0.086 | 9.6% | 60.5% | +0.2 [−0.7, +1.1] | 48.5% | 0.112 |
+| focal loss α 0.75, γ 2 | 0.063 | 8.2% | 60.5% | +0.2 [−1.1, +1.6] | 48.8% | 0.111 |
+| focal loss α 0.90, γ 2 | 0.058 | 7.7% | 60.3% | +0.0 [−1.4, +1.4] | 48.5% | 0.111 |
+| patient-balanced sampling | 0.0995 | 9.3% | 61.6% | +1.4 [−0.2, +2.9] | 48.5% | 0.112 |
+| hard-negative sampling | 0.062 | 7.9% | 60.5% | +0.2 [−1.1, +1.6] | 48.5% | 0.111 |
+| Transformer baseline | 0.078 | 9.4% | (in baseline) | – | – | – |
+| Transformer, patient-balanced | 0.082 | 9.3% | 60.3% | −0.0 [−1.8, +1.6] | 47.2% | 0.111 |
+| Transformer, 50% of negatives | 0.085 | 9.5% | 59.8% | −0.5 [−2.3, +1.1] | 47.0% | 0.112 |
+| both patient-balanced | – | – | 61.4% | +1.1 [−0.9, +3.2] | 47.6% | 0.112 |
+| both 50% of negatives | – | – | 61.2% | +0.9 [−1.1, +2.9] | 48.3% | 0.111 |
+| LSTM patient + Transformer 50% | – | – | 62.1% | +1.8 [+0.0, +3.8] | 47.6% | 0.113 |
+
+False-alert rate 14.8–15.0% in every row (443 sepsis / 6,011 non-sepsis validation patients).
+
+**Run-to-run variation.** The most promising option (patient-balanced sampling) was repeated with
+two more seeds, together with the baseline:
+
+| Seed | Baseline LSTM AUPRC | Patient-balanced AUPRC | Baseline ensemble DET@FA15 | Δ ensemble [95% CI] |
+|---|---|---|---|---|
+| 0 | 0.0860 | 0.0995 | 60.3% | +1.4 [−0.2, +2.9] |
+| 1 | 0.0835 | 0.0905 | 61.4% | −0.2 [−1.6, +1.1] |
+| 2 | 0.0859 | 0.0857 | 60.3% | +0.5 [−0.7, +1.6] |
+
+Changing only the seed moves the baseline ensemble by about one point, the same size as every
+candidate effect; the 3-seed average network gives +0.4 [−0.7, +1.6]. The only interval above zero
+(+1.8, LSTM patient + Transformer 50%) is the best of 14 comparisons, its Transformer part was worse
+on its own, and the LSTM part did not reproduce across seeds – it is not taken as evidence.
+**Decision: no imbalance change is adopted; the baseline training (random 25% negatives, weighted
+cross-entropy) is kept.** Focal loss and hard-negative sampling clearly reduce the network's own
+AUPRC. Precision at the threshold and AUPRC move together and stay ~10% / ~0.11 for every option:
+at this false-alert budget, about 1 alert-hour in 10 falls in a sepsis window.
+
+Adoption rule for Step 6 (declared before its results): a setting is kept only if the ensemble
+Δ DET@FA15 interval is above zero **and** the gain repeats with a second seed.
+
+## Step 6 – staged federated tuning (validation)
+
+One setting changes per stage; the winner of a stage (if any) becomes the base for the next.
+Order: rounds → local epochs → FedProx μ → learning rate (with decay and clipping); Event-LSTM
+first, then the Transformer. The federation, security layer and orchestrator are unchanged; every
+update in every round was accepted. The best round is still chosen on window-weighted validation
+AUROC.
+
+**Event-LSTM, validation AUROC per federated round**
+
+| Run | Round 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 15 | 20 | Best |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline (lr 1e-3, 1 epoch, μ 0.01) | 0.771 | 0.787 | 0.794 | 0.798 | **0.799** | – | – | – | – | – | 5 |
+| 20 rounds | 0.771 | 0.787 | 0.794 | 0.798 | **0.799** | 0.795 | 0.789 | 0.784 | 0.769 | 0.754 | 5 |
+| 2 local epochs | 0.780 | 0.792 | **0.794** | 0.783 | 0.779 | – | – | – | – | – | 3 |
+| 3 local epochs | 0.780 | **0.792** | 0.787 | 0.777 | 0.769 | – | – | – | – | – | 2 |
+| lr 3e-4, 10 rounds | 0.756 | 0.776 | 0.783 | 0.787 | 0.790 | 0.792 | **0.794** | 0.792 | – | – | 8 |
+
+At lr 1e-3 the federated model over-fits after round 5 (validation AUROC falls from 0.799 to 0.754
+by round 20); more local epochs reach the peak sooner and lower. 10 and 20 rounds therefore select
+round 5 and give the baseline model unchanged.
+
+**Event-LSTM candidates inside the 4-model ensemble** (baseline DET@FA15 60.3%, ≥ 6 h 48.5%,
+AUPRC 0.111; false-alert rate 14.8–15.0% in every row)
+
+| Stage | Setting | Network AUROC | Network AUPRC | Ensemble DET@FA15 | Δ [95% CI] | Kept? |
+|---|---|---|---|---|---|---|
+| rounds | 10 or 20 rounds | 0.799 (round 5) | 0.086 | = baseline | 0 | no change |
+| epochs | 2 local epochs | 0.794 | 0.083 | 60.5% | +0.2 [−0.7, +1.4] | no |
+| epochs | 3 local epochs | 0.792 | 0.079 | 60.5% | +0.2 [−0.7, +1.1] | no |
+| μ | 0.001 | 0.792 | 0.077 | 60.3% | +0.0 [−1.1, +1.1] | no |
+| μ | 0.1 | 0.786 | 0.068 | 60.9% | +0.7 [−0.7, +2.3] | no |
+| learning rate | 3e-4, 10 rounds | 0.794 | 0.083 | 61.2% | +0.9 [+0.0, +2.0] | no (lower bound not above 0) |
+| learning rate | 1e-4, 20 rounds | 0.791 | 0.080 | 60.5% | +0.2 [−1.1, +1.6] | no |
+| learning rate | 1e-3, decay 0.7 per round, 10 rounds | 0.797 | 0.084 | 61.2% | +0.9 [−0.2, +2.0] | no |
+| clipping | gradient norm ≤ 1 | 0.799 | 0.087 | 60.3% | −0.0 [−0.9, +0.9] | no |
+
+**Transformer** (its validation AUROC was still rising at round 5, so rounds and learning rate were tested)
+
+| Setting | Validation AUROC by round (best in bold) | Network AUPRC | Ensemble DET@FA15 | Δ [95% CI] |
+|---|---|---|---|---|
+| baseline, 5 rounds, lr 1e-3 | 0.758, 0.777, 0.787, 0.789, **0.790** | 0.078 | 60.3% | – |
+| 20 rounds | … **0.790** (round 5), 0.787, 0.776 … 0.750 (round 20) | 0.078 | = baseline | 0 |
+| lr 3e-4, 10 rounds | 0.756, 0.777, 0.786, **0.791** (round 4), 0.790 … 0.764 (round 10) | 0.081 | 60.3% | +0.0 [−1.6, +1.6] |
+
+**Second-seed check of the closest candidate** (Event-LSTM lr 3e-4, 10 rounds): seed 0 gave
++0.9 [+0.0, +2.0]; with seed 1, against the seed-1 baseline, it gives **−0.7 [−2.0, +0.7]**. The
+gain does not repeat.
+
+**Step 6 decision: no setting meets the adoption rule; the Phase-II federation settings are kept**
+(5 rounds, 1 local epoch, FedProx μ 0.01, Adam lr 1e-3, no decay, no clipping). Both networks
+over-fit once trained past about round 5; lower learning rates reach the same peak later, not a
+higher one.
+
+## Locked configuration (fixed before the lockbox and test were opened)
+
+Steps 5, 4 and 6 produced no change that passed the validation rule, so the configuration taken to
+the final evaluation is the stage-2 baseline: XGBoost x5 + LightGBM on the 258 Phase-II history
+features + hours available, hour-1 Event-LSTM and Transformer (W = 16) from the unchanged federation,
+all trained on train_core patients; weighted average with isotonic calibration fitted on validation
+patients; per-hospital thresholds read off cross-fitted validation scores. File:
+`results/stage2/final_spec.json`.
