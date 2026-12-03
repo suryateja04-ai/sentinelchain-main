@@ -1,0 +1,260 @@
+{
+ "hospitals": {
+  "A": {
+   "total_patients": 20336,
+   "split_sizes": {
+    "train": 13015,
+    "val": 3254,
+    "test": 4067
+   },
+   "split_disjoint": true,
+   "split_covers_all": true,
+   "labels": {
+    "train": {
+     "patients": 13015,
+     "sepsis_patients": 1164,
+     "length_hours_median": 39.0,
+     "no_window_patients (stay < 16 rows)": 728,
+     "no_window_sepsis_patients": 264,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 132,
+     "sepsis_first_label_row_median": 30.0,
+     "sepsis_onset_row <= 15 (no window before onset)": 351,
+     "sepsis_onset_row <= 15 among patients with a window": 87,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 7,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 4849,
+     "iculos_with_gaps": 0
+    },
+    "val": {
+     "patients": 3254,
+     "sepsis_patients": 262,
+     "length_hours_median": 39.0,
+     "no_window_patients (stay < 16 rows)": 183,
+     "no_window_sepsis_patients": 61,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 30,
+     "sepsis_first_label_row_median": 28.5,
+     "sepsis_onset_row <= 15 (no window before onset)": 79,
+     "sepsis_onset_row <= 15 among patients with a window": 18,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 8,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 1183,
+     "iculos_with_gaps": 0
+    },
+    "test": {
+     "patients": 4067,
+     "sepsis_patients": 364,
+     "length_hours_median": 38.0,
+     "no_window_patients (stay < 16 rows)": 235,
+     "no_window_sepsis_patients": 88,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 41,
+     "sepsis_first_label_row_median": 22.0,
+     "sepsis_onset_row <= 15 (no window before onset)": 111,
+     "sepsis_onset_row <= 15 among patients with a window": 23,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 6,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 1465,
+     "iculos_with_gaps": 0
+    }
+   },
+   "reproduce": {
+    "oof_threshold": 0.06214195065825716,
+    "deployed_threshold": 0.06214195065825716,
+    "val_oof_auroc": 0.8444666504752533,
+    "val_in_sample_auroc": 0.8496007538135936,
+    "test_auroc": 0.8396707985567152,
+    "test_auprc": 0.13300411777017168,
+    "test_window": {
+     "tp": 1050,
+     "fp": 7480,
+     "tn": 86271,
+     "fn": 1345,
+     "sensitivity": 0.4384133611691023,
+     "specificity": 0.9202141843820333,
+     "precision": 0.123094958968347,
+     "npv": 0.9846489225712198,
+     "accuracy": 0.9082125101408275,
+     "f1": 0.19221967963386724,
+     "f2": 0.2898950855880729,
+     "alerts_per_100_windows": 8.871923948994239
+    },
+    "test_patient": {
+     "threshold": 0.06214195065825716,
+     "sepsis_patients": 364,
+     "flagged_before_onset": 131,
+     "flagged_rate": 0.3598901098901099,
+     "flagged_6h": 113,
+     "flagged_6h_rate": 0.31043956043956045,
+     "alert_in_12h_before_onset": 124,
+     "alert_in_12h_rate": 0.34065934065934067,
+     "onset_before_first_window": 111,
+     "median_lead_h": 29.0,
+     "lead_q1_h": 13.5,
+     "lead_q3_h": 93.5,
+     "leads_over_48h": 50,
+     "non_sepsis_patients": 3703,
+     "false_alert_patients": 269,
+     "false_alert_rate": 0.07264380232244126,
+     "false_alert_hours_per_100_patient_hours": 2.241943017281644,
+     "false_alert_hours_per_patient_day": 0.5380663241475946,
+     "false_alert_episodes_per_patient_day": 0.11888197841638191,
+     "utility": 0.24705827032313885
+    }
+   },
+   "test_patients_without_window": [
+    "p000034",
+    "p000056",
+    "p000063",
+    "p000126",
+    "p000403",
+    "p000438",
+    "p000451",
+    "p000999",
+    "p001021",
+    "p001118"
+   ]
+  },
+  "B": {
+   "total_patients": 20000,
+   "split_sizes": {
+    "train": 12800,
+    "val": 3200,
+    "test": 4000
+   },
+   "split_disjoint": true,
+   "split_covers_all": true,
+   "labels": {
+    "train": {
+     "patients": 12800,
+     "sepsis_patients": 746,
+     "length_hours_median": 38.0,
+     "no_window_patients (stay < 16 rows)": 940,
+     "no_window_sepsis_patients": 220,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 148,
+     "sepsis_first_label_row_median": 27.0,
+     "sepsis_onset_row <= 15 (no window before onset)": 254,
+     "sepsis_onset_row <= 15 among patients with a window": 34,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 1,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 830,
+     "iculos_with_gaps": 0
+    },
+    "val": {
+     "patients": 3200,
+     "sepsis_patients": 181,
+     "length_hours_median": 39.0,
+     "no_window_patients (stay < 16 rows)": 224,
+     "no_window_sepsis_patients": 45,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 31,
+     "sepsis_first_label_row_median": 33.0,
+     "sepsis_onset_row <= 15 (no window before onset)": 51,
+     "sepsis_onset_row <= 15 among patients with a window": 6,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 1,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 206,
+     "iculos_with_gaps": 0
+    },
+    "test": {
+     "patients": 4000,
+     "sepsis_patients": 215,
+     "length_hours_median": 38.0,
+     "no_window_patients (stay < 16 rows)": 292,
+     "no_window_sepsis_patients": 64,
+     "sepsis_label_positive_at_first_row (onset left-censored)": 44,
+     "sepsis_first_label_row_median": 25.0,
+     "sepsis_onset_row <= 15 (no window before onset)": 73,
+     "sepsis_onset_row <= 15 among patients with a window": 9,
+     "labels_turning_0_after_1": 0,
+     "rows_from_first_label_to_end": {
+      "min": 8,
+      "median": 10.0,
+      "max": 10,
+      "share_ending_within_15h": 1.0
+     },
+     "iculos_not_starting_at_1": 260,
+     "iculos_with_gaps": 0
+    }
+   },
+   "reproduce": {
+    "oof_threshold": 0.05587379862386894,
+    "deployed_threshold": 0.05587379862386894,
+    "val_oof_auroc": 0.8665902215809652,
+    "val_in_sample_auroc": 0.8756188647784253,
+    "test_auroc": 0.875336974233974,
+    "test_auprc": 0.13576395806031544,
+    "test_window": {
+     "tp": 648,
+     "fp": 5797,
+     "tn": 85434,
+     "fn": 718,
+     "sensitivity": 0.4743777452415813,
+     "specificity": 0.9364580022141596,
+     "precision": 0.10054305663304887,
+     "npv": 0.9916658928405608,
+     "accuracy": 0.9296413490717842,
+     "f1": 0.16591985661246958,
+     "f2": 0.2720631455201948,
+     "alerts_per_100_windows": 6.960268691210298
+    },
+    "test_patient": {
+     "threshold": 0.05587379862386894,
+     "sepsis_patients": 215,
+     "flagged_before_onset": 87,
+     "flagged_rate": 0.4046511627906977,
+     "flagged_6h": 68,
+     "flagged_6h_rate": 0.31627906976744186,
+     "alert_in_12h_before_onset": 80,
+     "alert_in_12h_rate": 0.37209302325581395,
+     "onset_before_first_window": 73,
+     "median_lead_h": 34.0,
+     "lead_q1_h": 7.0,
+     "lead_q3_h": 80.5,
+     "leads_over_48h": 35,
+     "non_sepsis_patients": 3785,
+     "false_alert_patients": 225,
+     "false_alert_rate": 0.059445178335535004,
+     "false_alert_hours_per_100_patient_hours": 3.814590390762918,
+     "false_alert_hours_per_patient_day": 0.9155016937831003,
+     "false_alert_episodes_per_patient_day": 0.11336418722267284,
+     "utility": 0.24268983268983274
+    }
+   },
+   "test_patients_without_window": [
+    "p100194",
+    "p100200",
+    "p100208",
+    "p100223",
+    "p100263",
+    "p100272",
+    "p100398",
+    "p100400",
+    "p100492",
+    "p100554"
+   ]
+  }
+ }
+}
