@@ -1,0 +1,786 @@
+{
+ "history_length": {
+  "event_lstm_w12": {
+   "val_auroc": 0.8032928589675863,
+   "val_auprc": 0.08911015102487045,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7214953304337997,
+     "auprc": 0.034183575893609104
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7601452392467657,
+     "auprc": 0.05264898589437469
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7253886719965852,
+     "auprc": 0.03552258442831535
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8266138798382494,
+     "auprc": 0.11167623047871826
+    }
+   }
+  },
+  "event_lstm_w16": {
+   "val_auroc": 0.8034789312034656,
+   "val_auprc": 0.09195847361717996,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7218437785451483,
+     "auprc": 0.03424628205329985
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7598317920504041,
+     "auprc": 0.0518211027872781
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7233838163757148,
+     "auprc": 0.036433267379405575
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8276541157206968,
+     "auprc": 0.11626426799739695
+    }
+   }
+  },
+  "event_lstm_w24": {
+   "val_auroc": 0.8007979409218228,
+   "val_auprc": 0.09880422124815533,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7132535028111083,
+     "auprc": 0.03514387756623224
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7521104154442009,
+     "auprc": 0.04933312936491128
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7321077485393119,
+     "auprc": 0.03529402659459095
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8249919382926483,
+     "auprc": 0.12307702926853484
+    }
+   }
+  },
+  "event_lstm_w4": {
+   "val_auroc": 0.788950844305339,
+   "val_auprc": 0.07778023141354541,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7050373626396007,
+     "auprc": 0.03191747420708806
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7424168246552458,
+     "auprc": 0.04418291490209231
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7248304534580736,
+     "auprc": 0.032525741662378024
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8131970314258639,
+     "auprc": 0.0961319958761889
+    }
+   }
+  },
+  "event_lstm_w48": {
+   "val_auroc": 0.8030646685449925,
+   "val_auprc": 0.09023625584850353,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7245950598627082,
+     "auprc": 0.03823197138569438
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7537001446300453,
+     "auprc": 0.04848500906308765
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.6974836145028325,
+     "auprc": 0.025382658686256363
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8320712434422652,
+     "auprc": 0.11076484397788205
+    }
+   }
+  },
+  "event_lstm_w8": {
+   "val_auroc": 0.7990587292893632,
+   "val_auprc": 0.0881221990378623,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7165878816330397,
+     "auprc": 0.03404217589963676
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7542316628112392,
+     "auprc": 0.046515408800196466
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.727148434373527,
+     "auprc": 0.033306651993433134
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8228314796432231,
+     "auprc": 0.10996175542921996
+    }
+   }
+  },
+  "transformer_w12": {
+   "val_auroc": 0.7994847331799785,
+   "val_auprc": 0.08690709931307959,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7188532653358413,
+     "auprc": 0.03817066372296282
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7545191737097622,
+     "auprc": 0.050119796845244514
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7258303022757387,
+     "auprc": 0.036619866978619214
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8218892375594334,
+     "auprc": 0.10463617606936203
+    }
+   }
+  },
+  "transformer_w16": {
+   "val_auroc": 0.8070104849372666,
+   "val_auprc": 0.09076760519827072,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7252092165251014,
+     "auprc": 0.0401511708941229
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7561973929195315,
+     "auprc": 0.047785576511418563
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7352969843570748,
+     "auprc": 0.03930740504062852
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8305246395177639,
+     "auprc": 0.11029343155266749
+    }
+   }
+  },
+  "transformer_w24": {
+   "val_auroc": 0.8046654291189885,
+   "val_auprc": 0.09071361485592906,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7200104990137444,
+     "auprc": 0.03939279044545183
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7438690060135016,
+     "auprc": 0.045969310726499325
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7047117308598718,
+     "auprc": 0.039169526645361864
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8320950822548582,
+     "auprc": 0.11035599964345257
+    }
+   }
+  },
+  "transformer_w4": {
+   "val_auroc": 0.7834494990727503,
+   "val_auprc": 0.07143333743594095,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7022582808297785,
+     "auprc": 0.03197823181359851
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7289290198924367,
+     "auprc": 0.04043264609041813
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7108716106254502,
+     "auprc": 0.02899018980836592
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8060736872562642,
+     "auprc": 0.08601157659101208
+    }
+   }
+  },
+  "transformer_w48": {
+   "val_auroc": 0.8048161104458472,
+   "val_auprc": 0.0893760763949439,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7181534668639518,
+     "auprc": 0.0351435965995282
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7499212612198364,
+     "auprc": 0.04037228549945092
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7115255186888045,
+     "auprc": 0.027967267568541482
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8333941667916837,
+     "auprc": 0.11061647461393674
+    }
+   }
+  },
+  "transformer_w8": {
+   "val_auroc": 0.794596604512243,
+   "val_auprc": 0.08237339908546203,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7093195804060501,
+     "auprc": 0.03305438891626693
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.747117125204663,
+     "auprc": 0.04817394017343549
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7080089286508311,
+     "auprc": 0.03656678040132174
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8181751934338596,
+     "auprc": 0.0995751144563792
+    }
+   }
+  }
+ },
+ "single_models": {
+  "xgb_ensemble5": {
+   "val_auroc": 0.8385729457816508,
+   "val_auprc": 0.11405694458724684,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7849152797819139,
+     "auprc": 0.05047618628984276
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7906087279261246,
+     "auprc": 0.05927755123754354
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7222940585342428,
+     "auprc": 0.04667592688391863
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8614880095413675,
+     "auprc": 0.13748318476631632
+    }
+   }
+  },
+  "lightgbm": {
+   "val_auroc": 0.8368568240273855,
+   "val_auprc": 0.11713006222848231,
+   "bands": {
+    "hours 1\u20136": {
+     "windows": 38724,
+     "positives": 514,
+     "auroc": 0.7769935396951315,
+     "auprc": 0.048150289377078076
+    },
+    "hours 7\u201312": {
+     "windows": 38349,
+     "positives": 526,
+     "auroc": 0.7834920792255381,
+     "auprc": 0.06208373153534311
+    },
+    "hours 13\u201316": {
+     "windows": 24675,
+     "positives": 230,
+     "auroc": 0.7181390343895346,
+     "auprc": 0.050666050610491405
+    },
+    "after hour 16": {
+     "windows": 146364,
+     "positives": 2960,
+     "auroc": 0.8616570898357843,
+     "auprc": 0.1418900608728218
+    }
+   }
+  }
+ },
+ "chosen_members": [
+  "xgb_ensemble5",
+  "lightgbm",
+  "event_lstm_w16",
+  "transformer_w16"
+ ],
+ "hospitals": {
+  "A": {
+   "weights": {
+    "xgb_ensemble5": 0.6078,
+    "lightgbm": 0.1895,
+    "event_lstm_w16": 0.0308,
+    "transformer_w16": 0.1718
+   },
+   "thresholds": {
+    "balanced": 0.026651097325415242,
+    "high_sensitivity": 0.016931837403843554,
+    "low_false_alert": 0.08678199334022667,
+    "sens_70": 0.024242858325955748,
+    "fa_15": 0.05460617304349386
+   },
+   "thresholds_16h": {
+    "balanced": 0.02759844485372012,
+    "high_sensitivity": 0.021758451517943127,
+    "low_false_alert": 0.07667920680380949,
+    "sens_70": 0.033738693827997525,
+    "fa_15": 0.04446585383033304,
+    "high_risk": 0.07667920680380949
+   },
+   "val_auroc_oof": 0.8203942872375727,
+   "test_auroc": 0.8150253717468318,
+   "test_auprc": 0.1082826083437043,
+   "test_auroc_rows_after_16": 0.8471710999035357,
+   "test_bands_balanced": {
+    "hours 1\u20136": {
+     "windows": 24402,
+     "positives": 389,
+     "auroc": 0.6754641899733617,
+     "auprc": 0.03151093099074835,
+     "sensitivity": 0.40102827763496146,
+     "specificity": 0.8096864198559114,
+     "precision": 0.033008887008040624
+    },
+    "hours 7\u201312": {
+     "windows": 24184,
+     "positives": 495,
+     "auroc": 0.7444478130112813,
+     "auprc": 0.06390653222385466,
+     "sensitivity": 0.46464646464646464,
+     "specificity": 0.8165815357338849,
+     "precision": 0.05027322404371585
+    },
+    "hours 13\u201316": {
+     "windows": 15596,
+     "positives": 259,
+     "auroc": 0.8041641292929029,
+     "auprc": 0.06719042376817064,
+     "sensitivity": 0.416988416988417,
+     "specificity": 0.8802242941905196,
+     "precision": 0.055526992287917736
+    },
+    "after hour 16": {
+     "windows": 92314,
+     "positives": 2332,
+     "auroc": 0.8475435557856759,
+     "auprc": 0.13380965205427126,
+     "sensitivity": 0.7195540308747856,
+     "specificity": 0.7911471183125514,
+     "precision": 0.08196961555371013
+    }
+   },
+   "patients_scored": {
+    "hour1": 4067,
+    "16h": 3832
+   }
+  },
+  "B": {
+   "weights": {
+    "xgb_ensemble5": 0.0917,
+    "lightgbm": 0.4909,
+    "event_lstm_w16": 0.3567,
+    "transformer_w16": 0.0607
+   },
+   "thresholds": {
+    "balanced": 0.03247528904736014,
+    "high_sensitivity": 0.014439379214169304,
+    "low_false_alert": 0.07454152232416614,
+    "sens_70": 0.0275256998032376,
+    "fa_15": 0.04796318412566754
+   },
+   "thresholds_16h": {
+    "balanced": 0.027801116458154935,
+    "high_sensitivity": 0.025967786451392194,
+    "low_false_alert": 0.06331211868931093,
+    "sens_70": 0.03677036257350306,
+    "fa_15": 0.03193582689126974,
+    "high_risk": 0.06331211868931093
+   },
+   "val_auroc_oof": 0.8641099181808368,
+   "test_auroc": 0.8627259103961944,
+   "test_auprc": 0.12513865862668846,
+   "test_auroc_rows_after_16": 0.878039247723664,
+   "test_bands_balanced": {
+    "hours 1\u20136": {
+     "windows": 24000,
+     "positives": 321,
+     "auroc": 0.8080802040900366,
+     "auprc": 0.07342111950461286,
+     "sensitivity": 0.4143302180685358,
+     "specificity": 0.9018961949406648,
+     "precision": 0.05415309446254072
+    },
+    "hours 7\u201312": {
+     "windows": 23706,
+     "positives": 277,
+     "auroc": 0.84580050056758,
+     "auprc": 0.0924392739004766,
+     "sensitivity": 0.4548736462093863,
+     "specificity": 0.9139527935464595,
+     "precision": 0.058823529411764705
+    },
+    "hours 13\u201316": {
+     "windows": 15128,
+     "positives": 116,
+     "auroc": 0.8514665279270837,
+     "auprc": 0.07723600157458532,
+     "sensitivity": 0.4224137931034483,
+     "specificity": 0.9511723954169997,
+     "precision": 0.06265984654731457
+    },
+    "after hour 16": {
+     "windows": 88889,
+     "positives": 1341,
+     "auroc": 0.8778630251436885,
+     "auprc": 0.15069807727137852,
+     "sensitivity": 0.6771066368381805,
+     "specificity": 0.8721958240051172,
+     "precision": 0.07505993221459865
+    }
+   },
+   "patients_scored": {
+    "hour1": 4000,
+    "16h": 3708
+   }
+  }
+ },
+ "pooled_test": {
+  "auroc": 0.8408799665149657,
+  "auprc": 0.11216670296566451,
+  "brier": 0.016735644473764792,
+  "ece": 0.0012003596270178754,
+  "windows": 308219,
+  "positive_windows": 5530
+ },
+ "comparison_test": {
+  "balanced": {
+   "hour1": {
+    "sensitivity": 0.6126582278481013,
+    "specificity": 0.8486697567470242,
+    "precision": 0.06887018742123023,
+    "flagged_rate": 0.8203799654576857,
+    "flagged_6h_rate": 0.6822107081174439,
+    "alert_in_12h_rate": 0.7530224525043178,
+    "false_alert_rate": 0.34775641025641024,
+    "utility": 0.38036405289265063,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488,
+    "tp": 3388,
+    "fp": 45806,
+    "tn": 256883,
+    "fn": 2142
+   },
+   "16h": {
+    "sensitivity": 0.714969423025791,
+    "specificity": 0.8187012790433663,
+    "precision": 0.07422845470104344,
+    "flagged_rate": 0.5405872193436959,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.5302245250431779,
+    "false_alert_rate": 0.20566239316239315,
+    "utility": 0.3235180305297789,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488
+   }
+  },
+  "high_sensitivity": {
+   "hour1": {
+    "sensitivity": 0.7743218806509946,
+    "specificity": 0.7415961597547317,
+    "precision": 0.05190428858881427,
+    "flagged_rate": 0.9395509499136442,
+    "flagged_6h_rate": 0.8601036269430051,
+    "alert_in_12h_rate": 0.9050086355785838,
+    "false_alert_rate": 0.6097756410256411,
+    "utility": 0.3680358711389577,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488,
+    "tp": 4282,
+    "fp": 78216,
+    "tn": 224473,
+    "fn": 1248
+   },
+   "16h": {
+    "sensitivity": 0.754054772666844,
+    "specificity": 0.7942772810327492,
+    "precision": 0.06935511481744148,
+    "flagged_rate": 0.5716753022452504,
+    "flagged_6h_rate": 0.47322970639032813,
+    "alert_in_12h_rate": 0.5664939550949913,
+    "false_alert_rate": 0.2358440170940171,
+    "utility": 0.32613477197746565,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488
+   }
+  },
+  "low_false_alert": {
+   "hour1": {
+    "sensitivity": 0.2513562386980108,
+    "specificity": 0.9713666502581858,
+    "precision": 0.1382121905140698,
+    "flagged_rate": 0.3644214162348877,
+    "flagged_6h_rate": 0.29015544041450775,
+    "alert_in_12h_rate": 0.3229706390328152,
+    "false_alert_rate": 0.04500534188034188,
+    "utility": 0.21091980628162735,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488,
+    "tp": 1390,
+    "fp": 8667,
+    "tn": 294022,
+    "fn": 4140
+   },
+   "16h": {
+    "sensitivity": 0.41770805636798725,
+    "specificity": 0.9367884442810652,
+    "precision": 0.1184408926417371,
+    "flagged_rate": 0.34196891191709844,
+    "flagged_6h_rate": 0.29015544041450775,
+    "alert_in_12h_rate": 0.32469775474956825,
+    "false_alert_rate": 0.04861111111111111,
+    "utility": 0.22980022790403118,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488
+   }
+  },
+  "sens_70": {
+   "hour1": {
+    "sensitivity": 0.6627486437613019,
+    "specificity": 0.8235978182226642,
+    "precision": 0.06423063441990887,
+    "flagged_rate": 0.8739205526770294,
+    "flagged_6h_rate": 0.7512953367875648,
+    "alert_in_12h_rate": 0.8169257340241797,
+    "false_alert_rate": 0.42935363247863245,
+    "utility": 0.3903164541935321,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488,
+    "tp": 3665,
+    "fp": 53395,
+    "tn": 249294,
+    "fn": 1865
+   },
+   "16h": {
+    "sensitivity": 0.653549587875565,
+    "specificity": 0.850888194527035,
+    "precision": 0.081821510602177,
+    "flagged_rate": 0.49740932642487046,
+    "flagged_6h_rate": 0.42487046632124353,
+    "alert_in_12h_rate": 0.4835924006908463,
+    "false_alert_rate": 0.1641292735042735,
+    "utility": 0.313674239726626,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488
+   }
+  },
+  "fa_15": {
+   "hour1": {
+    "sensitivity": 0.40958408679927666,
+    "specificity": 0.9299247742732639,
+    "precision": 0.0964815130345885,
+    "flagged_rate": 0.5906735751295337,
+    "flagged_6h_rate": 0.47150259067357514,
+    "alert_in_12h_rate": 0.5129533678756477,
+    "false_alert_rate": 0.1482371794871795,
+    "utility": 0.30465422690699795,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488,
+    "tp": 2265,
+    "fp": 21211,
+    "tn": 281478,
+    "fn": 3265
+   },
+   "16h": {
+    "sensitivity": 0.6163254453602766,
+    "specificity": 0.8637218756419544,
+    "precision": 0.08420823191775348,
+    "flagged_rate": 0.4697754749568221,
+    "flagged_6h_rate": 0.4006908462867012,
+    "alert_in_12h_rate": 0.45595854922279794,
+    "false_alert_rate": 0.14650106837606838,
+    "utility": 0.29869964152610673,
+    "sepsis_patients": 579,
+    "non_sepsis_patients": 7488
+   }
+  }
+ },
+ "bootstrap_balanced": {
+  "hour1": {
+   "sensitivity": [
+    0.5782138867087087,
+    0.6463662016350206
+   ],
+   "specificity": [
+    0.8399185101655964,
+    0.8577098524295843
+   ],
+   "flagged_rate": [
+    0.7873601475473911,
+    0.8517977679776798
+   ],
+   "flagged_6h_rate": [
+    0.6451076498422713,
+    0.7200017605633803
+   ],
+   "false_alert_rate": [
+    0.33631537625156127,
+    0.3589750433738156
+   ],
+   "utility": [
+    0.3424142655387981,
+    0.41498283458391455
+   ]
+  },
+  "16h": {
+   "sensitivity": [
+    0.6783193393820621,
+    0.7548654586339368
+   ],
+   "specificity": [
+    0.8051345508104324,
+    0.8326448022779565
+   ],
+   "flagged_rate": [
+    0.49815756514567766,
+    0.580131941818316
+   ],
+   "flagged_6h_rate": [
+    0.4066295199882566,
+    0.4902671975364325
+   ],
+   "false_alert_rate": [
+    0.19594657820641848,
+    0.21424783779863585
+   ],
+   "utility": [
+    0.2865660007151822,
+    0.3566743549031968
+   ]
+  }
+ }
+}

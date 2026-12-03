@@ -1,0 +1,223 @@
+{
+ "policies": {
+  "threshold": {
+   "validation": {
+    "flagged_rate": 0.837471783295711,
+    "flagged_6h_rate": 0.690744920993228,
+    "alert_in_12h_rate": 0.7832957110609481,
+    "false_alert_rate": 0.36000665446681085,
+    "false_alert_hours_per_100_patient_hours": 10.689575697868321,
+    "notifications_per_non_sepsis_patient_day": 0.43210216873567997,
+    "utility": 0.41654160374801585
+   },
+   "test": {
+    "flagged_rate": 0.8203799654576857,
+    "flagged_6h_rate": 0.6822107081174439,
+    "alert_in_12h_rate": 0.7530224525043178,
+    "false_alert_rate": 0.34775641025641024,
+    "false_alert_hours_per_100_patient_hours": 10.974291879154123,
+    "notifications_per_non_sepsis_patient_day": 0.4200908621057311,
+    "utility": 0.3803640528927191
+   }
+  },
+  "persist k=2 at 0.8\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.8419864559819413,
+    "flagged_6h_rate": 0.6839729119638827,
+    "alert_in_12h_rate": 0.7990970654627539,
+    "false_alert_rate": 0.3859590750291133,
+    "false_alert_hours_per_100_patient_hours": 12.684776370316476,
+    "notifications_per_non_sepsis_patient_day": 0.40531270194910546,
+    "utility": 0.404815890347311
+   }
+  },
+  "persist k=2 at 1\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.7832957110609481,
+    "flagged_6h_rate": 0.6139954853273137,
+    "alert_in_12h_rate": 0.7223476297968398,
+    "false_alert_rate": 0.29495924139078356,
+    "false_alert_hours_per_100_patient_hours": 8.889149994802988,
+    "notifications_per_non_sepsis_patient_day": 0.301517075573592,
+    "utility": 0.40529910558717636
+   }
+  },
+  "persist k=2 at 1.25\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.7042889390519187,
+    "flagged_6h_rate": 0.5553047404063205,
+    "alert_in_12h_rate": 0.6478555304740407,
+    "false_alert_rate": 0.2127765762768258,
+    "false_alert_hours_per_100_patient_hours": 5.878046465805921,
+    "notifications_per_non_sepsis_patient_day": 0.20889276530745973,
+    "utility": 0.3892778874820923
+   }
+  },
+  "persist k=2 at 1.5\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.6252821670428894,
+    "flagged_6h_rate": 0.5056433408577878,
+    "alert_in_12h_rate": 0.5665914221218962,
+    "false_alert_rate": 0.1660289469306272,
+    "false_alert_hours_per_100_patient_hours": 4.34063475851971,
+    "notifications_per_non_sepsis_patient_day": 0.16496671652785372,
+    "utility": 0.3559205482634454
+   }
+  },
+  "persist k=3 at 0.8\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.8103837471783296,
+    "flagged_6h_rate": 0.6410835214446953,
+    "alert_in_12h_rate": 0.7562076749435666,
+    "false_alert_rate": 0.33654965895857597,
+    "false_alert_hours_per_100_patient_hours": 10.995973445528536,
+    "notifications_per_non_sepsis_patient_day": 0.3248358422096791,
+    "utility": 0.39806016958996376
+   }
+  },
+  "persist k=3 at 1\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.7381489841986456,
+    "flagged_6h_rate": 0.5756207674943566,
+    "alert_in_12h_rate": 0.6704288939051919,
+    "false_alert_rate": 0.2575278655797704,
+    "false_alert_hours_per_100_patient_hours": 7.632828846579688,
+    "notifications_per_non_sepsis_patient_day": 0.24425052309055004,
+    "utility": 0.3903295001355169
+   }
+  },
+  "persist k=3 at 1.25\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.6659142212189616,
+    "flagged_6h_rate": 0.5259593679458239,
+    "alert_in_12h_rate": 0.6049661399548533,
+    "false_alert_rate": 0.18316419896855765,
+    "false_alert_hours_per_100_patient_hours": 5.007659943691506,
+    "notifications_per_non_sepsis_patient_day": 0.1708235230318012,
+    "utility": 0.37096449452123736
+   }
+  },
+  "persist k=3 at 1.5\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.5891647855530474,
+    "flagged_6h_rate": 0.48758465011286684,
+    "alert_in_12h_rate": 0.5259593679458239,
+    "false_alert_rate": 0.14157378140076526,
+    "false_alert_hours_per_100_patient_hours": 3.653273439653653,
+    "notifications_per_non_sepsis_patient_day": 0.13145276819970986,
+    "utility": 0.33711464746195857
+   },
+   "test": {
+    "flagged_rate": 0.5889464594127807,
+    "flagged_6h_rate": 0.48186528497409326,
+    "alert_in_12h_rate": 0.5060449050086355,
+    "false_alert_rate": 0.1466346153846154,
+    "false_alert_hours_per_100_patient_hours": 4.066025017800154,
+    "notifications_per_non_sepsis_patient_day": 0.1371388918003636,
+    "utility": 0.30061367898772684
+   }
+  },
+  "persist k=4 at 0.8\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.7652370203160271,
+    "flagged_6h_rate": 0.6072234762979684,
+    "alert_in_12h_rate": 0.7042889390519187,
+    "false_alert_rate": 0.3051073032773249,
+    "false_alert_hours_per_100_patient_hours": 9.642490769654874,
+    "notifications_per_non_sepsis_patient_day": 0.27841522769691024,
+    "utility": 0.3884028342432335
+   }
+  },
+  "persist k=4 at 1\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.690744920993228,
+    "flagged_6h_rate": 0.5485327313769752,
+    "alert_in_12h_rate": 0.6275395033860045,
+    "false_alert_rate": 0.22625187156879056,
+    "false_alert_hours_per_100_patient_hours": 6.615118333702396,
+    "notifications_per_non_sepsis_patient_day": 0.2052051463975669,
+    "utility": 0.3734510396097108
+   }
+  },
+  "persist k=4 at 1.25\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.6049661399548533,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5507900677200903,
+    "false_alert_rate": 0.16186990517384794,
+    "false_alert_hours_per_100_patient_hours": 4.295895264392334,
+    "notifications_per_non_sepsis_patient_day": 0.14370867810611845,
+    "utility": 0.35183799899330176
+   }
+  },
+  "persist k=4 at 1.5\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.5349887133182845,
+    "flagged_6h_rate": 0.4604966139954853,
+    "alert_in_12h_rate": 0.4717832957110609,
+    "false_alert_rate": 0.12277491266012311,
+    "false_alert_hours_per_100_patient_hours": 3.1055535721548617,
+    "notifications_per_non_sepsis_patient_day": 0.10737478590570361,
+    "utility": 0.31943779765361824
+   }
+  },
+  "threshold 1.5\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.6975169300225733,
+    "flagged_6h_rate": 0.5575620767494357,
+    "alert_in_12h_rate": 0.6320541760722348,
+    "false_alert_rate": 0.20728664115787723,
+    "false_alert_hours_per_100_patient_hours": 5.329874684225035,
+    "notifications_per_non_sepsis_patient_day": 0.23741758216927797,
+    "utility": 0.37720834785302215
+   },
+   "test": {
+    "flagged_rate": 0.6822107081174439,
+    "flagged_6h_rate": 0.5544041450777202,
+    "alert_in_12h_rate": 0.6010362694300518,
+    "false_alert_rate": 0.2065972222222222,
+    "false_alert_hours_per_100_patient_hours": 5.782429711980859,
+    "notifications_per_non_sepsis_patient_day": 0.24105564852195474,
+    "utility": 0.3375614272487717
+   }
+  },
+  "threshold 2\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.5417607223476298,
+    "flagged_6h_rate": 0.43340857787810383,
+    "alert_in_12h_rate": 0.48758465011286684,
+    "false_alert_rate": 0.11395774413575112,
+    "false_alert_hours_per_100_patient_hours": 2.6934079292844846,
+    "notifications_per_non_sepsis_patient_day": 0.1273313117710061,
+    "utility": 0.3274518914314477
+   }
+  },
+  "threshold 2.5\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.43340857787810383,
+    "flagged_6h_rate": 0.35665914221218964,
+    "alert_in_12h_rate": 0.38826185101580135,
+    "false_alert_rate": 0.06737647645982366,
+    "false_alert_hours_per_100_patient_hours": 1.3711073250753567,
+    "notifications_per_non_sepsis_patient_day": 0.0750538907542898,
+    "utility": 0.2719177604832155
+   }
+  },
+  "threshold 3\u00d7T": {
+   "validation": {
+    "flagged_rate": 0.36794582392776526,
+    "flagged_6h_rate": 0.29571106094808125,
+    "alert_in_12h_rate": 0.32505643340857787,
+    "false_alert_rate": 0.03942771585426718,
+    "false_alert_hours_per_100_patient_hours": 0.6597945598582797,
+    "notifications_per_non_sepsis_patient_day": 0.04088918614792956,
+    "utility": 0.23321252952336718
+   }
+  }
+ },
+ "chosen": {
+  "0.15": "persist k=3 at 1.5\u00d7T",
+  "0.25": "threshold 1.5\u00d7T",
+  "max_utility": "threshold"
+ }
+}
