@@ -128,3 +128,43 @@ def test_split_is_patient_level_and_reproducible():
 def test_onset_is_first_label_plus_six():
     y = np.array([0] * 10 + [1] * 8)
     assert int(np.argmax(y)) + LABEL_LEAD_HOURS == 16
+
+
+# ---------------------------------------------------------------- Step 3: predictions from hour 1
+def test_hour1_windows_pad_and_stay_causal():
+    import torch
+    from phase3.variable import VarWindowSet, N_IN_VAR
+    rng = np.random.default_rng(5)
+    x = _patient(rng, 20)
+    y = np.zeros(20, np.int8); y[12:] = 1
+    prep = Preprocessor(np.zeros(len(FEATURES)), np.zeros(len(FEATURES)), np.ones(len(FEATURES)))
+    w = VarWindowSet([Patient("p1", x.copy(), y, np.arange(1, 21, dtype=np.float32))], window=8); w.prepare(prep)
+    assert len(w) == 20 and w.index[0, 1] == 0                       # first prediction at ICU hour 1
+    b = w.batch(np.array([0, 3]))
+    assert b.shape == (2, 8, N_IN_VAR)
+    assert b[0, :7, -1].sum() == 7 and b[0, 7, -1] == 0              # 7 padding hours, then the first real hour
+    assert b[1, :4, -1].sum() == 4 and b[1, 4:, -1].sum() == 0
+    assert np.all(b[0, :7, :-1] == 0)                                # padding carries no values or measured flags
+    x2 = x.copy(); x2[4:] = 555.0
+    w2 = VarWindowSet([Patient("p1", x2, y, np.arange(1, 21, dtype=np.float32))], window=8); w2.prepare(prep)
+    np.testing.assert_array_equal(w.batch(np.array([3])), w2.batch(np.array([3])))
+    np.testing.assert_array_equal(w.features(np.array([3])), w2.features(np.array([3])))
+    assert w.labels[12] == 1 and w.labels[11] == 0
+
+
+@pytest.mark.parametrize("name", ["event_lstm_w8", "transformer_w8"])
+def test_hour1_models_ignore_padding_content(name):
+    import torch
+    from fedsepsis import models as M
+    import phase3.variable  # noqa: F401
+    torch.manual_seed(0)
+    m = M.build(name).eval()
+    x = torch.randn(3, 8, 80)
+    x[:, :, 39:78] = (torch.rand(3, 8, 39) < 0.3).float()           # measured flags are 0/1
+    pad = torch.zeros(3, 8); pad[0, :5] = 1; pad[1, :1] = 1             # 5, 1 and 0 padding hours
+    x[:, :, -1] = pad
+    x[:, :, :-1] = x[:, :, :-1] * (1 - pad[:, :, None])
+    x2 = x.clone()
+    x2[:, :, :-1] += 7.0 * pad[:, :, None]                              # change only what sits in padding rows
+    with torch.no_grad():
+        torch.testing.assert_close(m(x), m(x2))

@@ -130,3 +130,71 @@ def patient_metrics(ps: list[PatientScores], thr: float, alert_fn=None) -> dict:
             "false_alert_episodes_per_patient_day": 24 * fa_events / max(non_hours, 1),
             "utility": normalized_utility(np.array(obs), np.array(best), np.array(none)),
             "_per_patient": {"obs": obs, "best": best, "none": none}}
+
+
+# ---------------------------------------------------------------------------- fast sweeps
+class RowTable:
+    """All rows of a list of PatientScores flattened, with per-row utility contributions, so every
+    threshold of a sweep is evaluated at once (sorting + cumulative sums)."""
+
+    def __init__(self, ps: list[PatientScores]):
+        from .utility import DT_LATE, DT_OPTIMAL, M1, B1, M2, B2, M3, B3, U_FP
+        sc, utp, ufn, lab, scored = [], [], [], [], []
+        self.sep_pre, self.sep_6h, self.sep_12h, self.non_max = [], [], [], []
+        best = none = 0.0
+        for p in ps:
+            s = np.nan_to_num(p.score, nan=-np.inf)
+            t = np.arange(len(p.y), dtype=float)
+            if p.septic:
+                ts = p.onset; rel = t - ts; live = t <= ts + DT_LATE; early = rel <= DT_OPTIMAL
+                tp = np.where(live, np.where(early, np.maximum(M1 * rel + B1, U_FP), M2 * rel + B2), 0.0)
+                fn = np.where(live, np.where(early, 0.0, M3 * rel + B3), 0.0)
+                o = p.onset
+                self.sep_pre.append(s[:o].max() if o > 0 else -np.inf)
+                self.sep_6h.append(s[:max(o - 5, 0)].max() if o - 5 > 0 else -np.inf)
+                lo = max(o - 12, 0)
+                self.sep_12h.append(s[lo:o].max() if o > lo else -np.inf)
+            else:
+                tp = np.full(len(s), U_FP); fn = np.zeros(len(s))
+                self.non_max.append(s.max() if len(s) else -np.inf)
+            sc.append(s); utp.append(tp); ufn.append(fn); lab.append(p.y); scored.append(~np.isnan(p.score))
+            best += p.best_u; none += p.none_u
+        self.s = np.concatenate(sc); self.gain = np.concatenate(utp) - np.concatenate(ufn)
+        self.base = float(np.concatenate(ufn).sum()); self.best, self.none = best, none
+        self.y = np.concatenate(lab).astype(bool); self.scored = np.concatenate(scored)
+        for k in ("sep_pre", "sep_6h", "sep_12h", "non_max"):
+            setattr(self, k, np.sort(np.array(getattr(self, k), float)))
+        order = np.argsort(-self.s)
+        self._s_desc = self.s[order]; self._gain_cum = np.r_[0.0, np.cumsum(self.gain[order])]
+        ys = (self.y & self.scored)[order]; ns = (~self.y & self.scored)[order]
+        self._tp_cum = np.r_[0, np.cumsum(ys)]; self._fp_cum = np.r_[0, np.cumsum(ns)]
+        self.P, self.N = int((self.y & self.scored).sum()), int((~self.y & self.scored).sum())
+
+    def sweep(self, thresholds) -> dict:
+        th = np.asarray(thresholds, float)
+        k = np.searchsorted(-self._s_desc, -th, side="right")          # rows with score >= th
+        tp, fp = self._tp_cum[k], self._fp_cum[k]
+        frac = lambda arr: (len(arr) - np.searchsorted(arr, th, side="left")) / max(len(arr), 1)
+        util = self.base + self._gain_cum[k]
+        prec = tp / np.maximum(tp + fp, 1)
+        sens = tp / max(self.P, 1)
+        return {"threshold": th, "sensitivity": sens, "specificity": 1 - fp / max(self.N, 1), "precision": prec,
+                "f1": 2 * prec * sens / np.maximum(prec + sens, 1e-12),
+                "flagged_rate": frac(self.sep_pre), "flagged_6h_rate": frac(self.sep_6h), "alert_in_12h_rate": frac(self.sep_12h),
+                "false_alert_rate": frac(self.non_max), "utility": (util - self.none) / (self.best - self.none),
+                "raw_utility": util}
+
+
+def combine_tables(tables: list[RowTable], thresholds_per_table: list) -> dict:
+    """Pooled patient metrics when each hospital uses its own threshold."""
+    parts = [t.sweep([th]) for t, th in zip(tables, thresholds_per_table)]
+    n_sep = sum(len(t.sep_pre) for t in tables); n_non = sum(len(t.non_max) for t in tables)
+    w = lambda key, n_of: sum(p[key][0] * n_of(t) for p, t in zip(parts, tables)) / max(sum(n_of(t) for t in tables), 1)
+    util = sum(p["raw_utility"][0] for p in parts); best = sum(t.best for t in tables); none = sum(t.none for t in tables)
+    tp = sum(p["sensitivity"][0] * t.P for p, t in zip(parts, tables)); P = sum(t.P for t in tables)
+    fp = sum((1 - p["specificity"][0]) * t.N for p, t in zip(parts, tables)); N = sum(t.N for t in tables)
+    return {"sensitivity": tp / P, "specificity": 1 - fp / N, "precision": tp / max(tp + fp, 1),
+            "flagged_rate": w("flagged_rate", lambda t: len(t.sep_pre)), "flagged_6h_rate": w("flagged_6h_rate", lambda t: len(t.sep_pre)),
+            "alert_in_12h_rate": w("alert_in_12h_rate", lambda t: len(t.sep_pre)),
+            "false_alert_rate": w("false_alert_rate", lambda t: len(t.non_max)), "utility": (util - none) / (best - none),
+            "sepsis_patients": n_sep, "non_sepsis_patients": n_non}

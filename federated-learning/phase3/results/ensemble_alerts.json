@@ -1,0 +1,617 @@
+{
+ "ensemble": "weighted XGB5+LGBM+EvLSTM+TRF",
+ "members": [
+  "xgb_ensemble5",
+  "lightgbm",
+  "event_lstm",
+  "transformer"
+ ],
+ "hospitals": {
+  "A": {
+   "weights": {
+    "xgb_ensemble5": 0.4319,
+    "lightgbm": 0.2972,
+    "event_lstm": 0.1172,
+    "transformer": 0.1537
+   },
+   "thresholds": {
+    "balanced": 0.02759844485372012,
+    "high_sensitivity": 0.021758451517943127,
+    "low_false_alert": 0.07667920680380949,
+    "sens_70": 0.033738693827997525,
+    "fa_15": 0.04446585383033304,
+    "high_risk": 0.07667920680380949
+   },
+   "val_auroc": 0.847020376152918,
+   "test_auroc": 0.8410902205769651,
+   "val_auprc": 0.13361488203509614,
+   "test_auprc": 0.13094923453030521,
+   "test_brier": 0.022921759901778114,
+   "test_ece": 0.00285123998962372,
+   "test_window": {
+    "balanced": {
+     "tp": 1696,
+     "fp": 19262,
+     "tn": 74489,
+     "fn": 699,
+     "sensitivity": 0.7081419624217119,
+     "specificity": 0.7945408582308455,
+     "precision": 0.08092375226643764,
+     "npv": 0.9907033037186785,
+     "accuracy": 0.7923886589145674,
+     "f1": 0.14524900441056823,
+     "f2": 0.27768681642543713,
+     "alerts_per_100_windows": 21.798098724855947
+    },
+    "high_sensitivity": {
+     "tp": 1813,
+     "fp": 23070,
+     "tn": 70681,
+     "fn": 582,
+     "sensitivity": 0.7569937369519834,
+     "specificity": 0.7539226248253352,
+     "precision": 0.0728609894305349,
+     "npv": 0.9918330690540673,
+     "accuracy": 0.7539991263287085,
+     "f1": 0.1329276339907618,
+     "f2": 0.2630357194672547,
+     "alerts_per_100_windows": 25.88043184323841
+    },
+    "low_false_alert": {
+     "tp": 946,
+     "fp": 6448,
+     "tn": 87303,
+     "fn": 1449,
+     "sensitivity": 0.39498956158663884,
+     "specificity": 0.9312220669646191,
+     "precision": 0.1279415742493914,
+     "npv": 0.9836736073553272,
+     "accuracy": 0.9178644977430158,
+     "f1": 0.19327816937378692,
+     "f2": 0.2786614822669966,
+     "alerts_per_100_windows": 7.690387535622907
+    },
+    "sens_70": {
+     "tp": 1584,
+     "fp": 16784,
+     "tn": 76967,
+     "fn": 811,
+     "sensitivity": 0.6613778705636744,
+     "specificity": 0.8209725762925195,
+     "precision": 0.08623693379790941,
+     "npv": 0.9895728869346088,
+     "accuracy": 0.816997066960664,
+     "f1": 0.15257910706545297,
+     "f2": 0.28338342636324604,
+     "alerts_per_100_windows": 19.10427890915899
+    },
+    "fa_15": {
+     "tp": 1378,
+     "fp": 12699,
+     "tn": 81052,
+     "fn": 1017,
+     "sensitivity": 0.5753653444676409,
+     "specificity": 0.8645454448485883,
+     "precision": 0.09789017546352206,
+     "npv": 0.9876079884000049,
+     "accuracy": 0.8573419591038629,
+     "f1": 0.16731423020883926,
+     "f2": 0.29124572008285077,
+     "alerts_per_100_windows": 14.641274728017807
+    },
+    "high_risk": {
+     "tp": 946,
+     "fp": 6448,
+     "tn": 87303,
+     "fn": 1449,
+     "sensitivity": 0.39498956158663884,
+     "specificity": 0.9312220669646191,
+     "precision": 0.1279415742493914,
+     "npv": 0.9836736073553272,
+     "accuracy": 0.9178644977430158,
+     "f1": 0.19327816937378692,
+     "f2": 0.2786614822669966,
+     "alerts_per_100_windows": 7.690387535622907
+    }
+   }
+  },
+  "B": {
+   "weights": {
+    "xgb_ensemble5": 0.0,
+    "lightgbm": 0.5138,
+    "event_lstm": 0.2208,
+    "transformer": 0.2654
+   },
+   "thresholds": {
+    "balanced": 0.027801116458154935,
+    "high_sensitivity": 0.025967786451392194,
+    "low_false_alert": 0.06331211868931093,
+    "sens_70": 0.03677036257350306,
+    "fa_15": 0.03193582689126974,
+    "high_risk": 0.06331211868931093
+   },
+   "val_auroc": 0.877976191845742,
+   "test_auroc": 0.878355104020295,
+   "val_auprc": 0.15024872010085533,
+   "test_auprc": 0.15004583794657472,
+   "test_brier": 0.01349981360925608,
+   "test_ece": 0.0023238073668910997,
+   "test_window": {
+    "balanced": {
+     "tp": 993,
+     "fp": 14275,
+     "tn": 76956,
+     "fn": 373,
+     "sensitivity": 0.7269399707174231,
+     "specificity": 0.8435290635858426,
+     "precision": 0.06503798794865077,
+     "npv": 0.9951764538530177,
+     "accuracy": 0.8418091298854175,
+     "f1": 0.11939401226403751,
+     "f2": 0.23948485433146827,
+     "alerts_per_100_windows": 16.488655140015336
+    },
+    "high_sensitivity": {
+     "tp": 1023,
+     "fp": 14985,
+     "tn": 76246,
+     "fn": 343,
+     "sensitivity": 0.7489019033674963,
+     "specificity": 0.8357466212142802,
+     "precision": 0.0639055472263868,
+     "npv": 0.9955215500920498,
+     "accuracy": 0.8344654794431785,
+     "f1": 0.11776217336249568,
+     "f2": 0.2382172131147541,
+     "alerts_per_100_windows": 17.287817099906043
+    },
+    "low_false_alert": {
+     "tp": 625,
+     "fp": 5245,
+     "tn": 85986,
+     "fn": 741,
+     "sensitivity": 0.4575402635431918,
+     "specificity": 0.9425085771283884,
+     "precision": 0.10647359454855196,
+     "npv": 0.9914559479746792,
+     "accuracy": 0.9353542771364083,
+     "f1": 0.17274737423991157,
+     "f2": 0.2757190753485089,
+     "alerts_per_100_windows": 6.3392982494033285
+    },
+    "sens_70": {
+     "tp": 874,
+     "fp": 10799,
+     "tn": 80432,
+     "fn": 492,
+     "sensitivity": 0.6398243045387995,
+     "specificity": 0.8816301476471813,
+     "precision": 0.07487364002398698,
+     "npv": 0.9939202214423409,
+     "accuracy": 0.878063004201,
+     "f1": 0.13405936038039729,
+     "f2": 0.25500379296259557,
+     "alerts_per_100_windows": 12.606239942978714
+    },
+    "fa_15": {
+     "tp": 940,
+     "fp": 12510,
+     "tn": 78721,
+     "fn": 426,
+     "sensitivity": 0.6881405563689604,
+     "specificity": 0.8628755576503601,
+     "precision": 0.06988847583643122,
+     "npv": 0.9946176102694986,
+     "accuracy": 0.8602978498223485,
+     "f1": 0.12688984881209503,
+     "f2": 0.24849317965528178,
+     "alerts_per_100_windows": 14.525308595310863
+    },
+    "high_risk": {
+     "tp": 625,
+     "fp": 5245,
+     "tn": 85986,
+     "fn": 741,
+     "sensitivity": 0.4575402635431918,
+     "specificity": 0.9425085771283884,
+     "precision": 0.10647359454855196,
+     "npv": 0.9914559479746792,
+     "accuracy": 0.9353542771364083,
+     "f1": 0.17274737423991157,
+     "f2": 0.2757190753485089,
+     "alerts_per_100_windows": 6.3392982494033285
+    }
+   }
+  }
+ },
+ "policies": {
+  "threshold": {
+   "validation": {
+    "flagged_rate": 0.5801354401805869,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5733634311512416,
+    "false_alert_rate": 0.2161038096822492,
+    "false_alert_hours_per_100_patient_hours": 11.476529938278635,
+    "notifications_per_non_sepsis_patient_day": 0.4156057120732457,
+    "utility": 0.37260851047353527
+   },
+   "test": {
+    "flagged_rate": 0.540587219343696,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.5302245250431779,
+    "false_alert_rate": 0.20566239316239315,
+    "false_alert_hours_per_100_patient_hours": 12.072472365824424,
+    "notifications_per_non_sepsis_patient_day": 0.3905226582079252,
+    "utility": 0.3235180305296398
+   }
+  },
+  "persist k=2 at 0.6\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.6207674943566591,
+    "flagged_6h_rate": 0.5372460496613995,
+    "alert_in_12h_rate": 0.6117381489841986,
+    "false_alert_rate": 0.2909665613042755,
+    "false_alert_hours_per_100_patient_hours": 18.576384934824365,
+    "notifications_per_non_sepsis_patient_day": 0.475186188990366,
+    "utility": 0.3424966120726374
+   },
+   "test": {
+    "flagged_rate": 0.5872193436960277,
+    "flagged_6h_rate": 0.5043177892918825,
+    "alert_in_12h_rate": 0.5820379965457686,
+    "false_alert_rate": 0.2843215811965812,
+    "false_alert_hours_per_100_patient_hours": 18.612661476809084,
+    "notifications_per_non_sepsis_patient_day": 0.45459278182016294,
+    "utility": 0.31526185219476327
+   }
+  },
+  "persist k=2 at 0.8\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5959367945823928,
+    "flagged_6h_rate": 0.510158013544018,
+    "alert_in_12h_rate": 0.5869074492099323,
+    "false_alert_rate": 0.23157544501746796,
+    "false_alert_hours_per_100_patient_hours": 13.219608111083275,
+    "notifications_per_non_sepsis_patient_day": 0.38463115220807614,
+    "utility": 0.3637255585240253
+   },
+   "test": {
+    "flagged_rate": 0.5440414507772021,
+    "flagged_6h_rate": 0.459412780656304,
+    "alert_in_12h_rate": 0.5371329879101899,
+    "false_alert_rate": 0.22102029914529914,
+    "false_alert_hours_per_100_patient_hours": 13.50714917006671,
+    "notifications_per_non_sepsis_patient_day": 0.36190176398658547,
+    "utility": 0.3220633620587332
+   }
+  },
+  "persist k=2 at 1\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5711060948081265,
+    "flagged_6h_rate": 0.48758465011286684,
+    "alert_in_12h_rate": 0.5620767494356659,
+    "false_alert_rate": 0.18649143237398103,
+    "false_alert_hours_per_100_patient_hours": 9.813924886692327,
+    "notifications_per_non_sepsis_patient_day": 0.3101100052383447,
+    "utility": 0.36894645138808235
+   },
+   "test": {
+    "flagged_rate": 0.5043177892918825,
+    "flagged_6h_rate": 0.4231433506044905,
+    "alert_in_12h_rate": 0.4939550949913644,
+    "false_alert_rate": 0.17868589743589744,
+    "false_alert_hours_per_100_patient_hours": 10.513093695896945,
+    "notifications_per_non_sepsis_patient_day": 0.29463539838008646,
+    "utility": 0.31767502314649987
+   }
+  },
+  "persist k=3 at 0.6\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5959367945823928,
+    "flagged_6h_rate": 0.5169300225733634,
+    "alert_in_12h_rate": 0.5891647855530474,
+    "false_alert_rate": 0.2638496090500749,
+    "false_alert_hours_per_100_patient_hours": 16.64882592752864,
+    "notifications_per_non_sepsis_patient_day": 0.4030336848338534,
+    "utility": 0.34464010531614175
+   },
+   "test": {
+    "flagged_rate": 0.5561312607944733,
+    "flagged_6h_rate": 0.4835924006908463,
+    "alert_in_12h_rate": 0.5544041450777202,
+    "false_alert_rate": 0.2593482905982906,
+    "false_alert_hours_per_100_patient_hours": 16.77482233010884,
+    "notifications_per_non_sepsis_patient_day": 0.3854377277625095,
+    "utility": 0.313946062721079
+   }
+  },
+  "persist k=3 at 0.8\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5688487584650113,
+    "flagged_6h_rate": 0.49209932279909707,
+    "alert_in_12h_rate": 0.5620767494356659,
+    "false_alert_rate": 0.20761936449841956,
+    "false_alert_hours_per_100_patient_hours": 11.680749462879875,
+    "notifications_per_non_sepsis_patient_day": 0.32195321930443893,
+    "utility": 0.3616564060866534
+   },
+   "test": {
+    "flagged_rate": 0.5094991364421416,
+    "flagged_6h_rate": 0.44041450777202074,
+    "alert_in_12h_rate": 0.5025906735751295,
+    "false_alert_rate": 0.19764957264957264,
+    "false_alert_hours_per_100_patient_hours": 12.063997481748732,
+    "notifications_per_non_sepsis_patient_day": 0.302190152184704,
+    "utility": 0.3164185836716286
+   }
+  },
+  "persist k=3 at 1\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5372460496613995,
+    "flagged_6h_rate": 0.4604966139954853,
+    "alert_in_12h_rate": 0.5282167042889391,
+    "false_alert_rate": 0.16336716020628847,
+    "false_alert_hours_per_100_patient_hours": 8.598477084139963,
+    "notifications_per_non_sepsis_patient_day": 0.2559956271209602,
+    "utility": 0.36398033066171054
+   },
+   "test": {
+    "flagged_rate": 0.47668393782383417,
+    "flagged_6h_rate": 0.41278065630397237,
+    "alert_in_12h_rate": 0.46459412780656306,
+    "false_alert_rate": 0.15998931623931623,
+    "false_alert_hours_per_100_patient_hours": 9.36353620591547,
+    "notifications_per_non_sepsis_patient_day": 0.24930687555238085,
+    "utility": 0.31091505828169935
+   }
+  },
+  "rising +0.01/3h at 0.6\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.6207674943566591,
+    "flagged_6h_rate": 0.5417607223476298,
+    "alert_in_12h_rate": 0.5778781038374717,
+    "false_alert_rate": 0.2974546664448511,
+    "false_alert_hours_per_100_patient_hours": 7.641150613797344,
+    "notifications_per_non_sepsis_patient_day": 0.6386225431024666,
+    "utility": 0.307147558756341
+   },
+   "test": {
+    "flagged_rate": 0.6010362694300518,
+    "flagged_6h_rate": 0.5146804835924007,
+    "alert_in_12h_rate": 0.5509499136442142,
+    "false_alert_rate": 0.2861912393162393,
+    "false_alert_hours_per_100_patient_hours": 7.838662421153311,
+    "notifications_per_non_sepsis_patient_day": 0.628061551872344,
+    "utility": 0.26623697267526103
+   }
+  },
+  "rising +0.01/3h at 0.8\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5981941309255079,
+    "flagged_6h_rate": 0.5214446952595937,
+    "alert_in_12h_rate": 0.5643340857787811,
+    "false_alert_rate": 0.25120612210946597,
+    "false_alert_hours_per_100_patient_hours": 6.61929381040229,
+    "notifications_per_non_sepsis_patient_day": 0.5396861548272485,
+    "utility": 0.3126410345762191
+   },
+   "test": {
+    "flagged_rate": 0.5699481865284974,
+    "flagged_6h_rate": 0.4749568221070812,
+    "alert_in_12h_rate": 0.5302245250431779,
+    "false_alert_rate": 0.24091880341880342,
+    "false_alert_hours_per_100_patient_hours": 6.885843311500418,
+    "notifications_per_non_sepsis_patient_day": 0.5337724130416359,
+    "utility": 0.2674067611518653
+   }
+  },
+  "rising +0.02/3h at 0.6\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.600451467268623,
+    "flagged_6h_rate": 0.5169300225733634,
+    "alert_in_12h_rate": 0.5259593679458239,
+    "false_alert_rate": 0.23623357178506071,
+    "false_alert_hours_per_100_patient_hours": 5.250491569301782,
+    "notifications_per_non_sepsis_patient_day": 0.40613114082037033,
+    "utility": 0.29312734734967294
+   },
+   "test": {
+    "flagged_rate": 0.5682210708117443,
+    "flagged_6h_rate": 0.4749568221070812,
+    "alert_in_12h_rate": 0.49222797927461137,
+    "false_alert_rate": 0.22769764957264957,
+    "false_alert_hours_per_100_patient_hours": 5.5401527900529075,
+    "notifications_per_non_sepsis_patient_day": 0.40505103090911293,
+    "utility": 0.2493578330128434
+   }
+  },
+  "rising +0.02/3h at 0.8\u00d7T + immediate \u2265T_high": {
+   "validation": {
+    "flagged_rate": 0.5711060948081265,
+    "flagged_6h_rate": 0.4966139954853273,
+    "alert_in_12h_rate": 0.5079006772009029,
+    "false_alert_rate": 0.1998003659956746,
+    "false_alert_hours_per_100_patient_hours": 4.640110536664617,
+    "notifications_per_non_sepsis_patient_day": 0.3501947297697406,
+    "utility": 0.297066635691331
+   },
+   "test": {
+    "flagged_rate": 0.533678756476684,
+    "flagged_6h_rate": 0.4473229706390328,
+    "alert_in_12h_rate": 0.4697754749568221,
+    "false_alert_rate": 0.1952457264957265,
+    "false_alert_hours_per_100_patient_hours": 4.985047883095028,
+    "notifications_per_non_sepsis_patient_day": 0.35318474036587283,
+    "utility": 0.24942430501151416
+   }
+  },
+  "threshold + cooldown 6 h": {
+   "validation": {
+    "flagged_rate": 0.5801354401805869,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5733634311512416,
+    "false_alert_rate": 0.2161038096822492,
+    "false_alert_hours_per_100_patient_hours": 11.476529938278635,
+    "notifications_per_non_sepsis_patient_day": 0.3593048944359669,
+    "utility": 0.37260851047353527
+   },
+   "test": {
+    "flagged_rate": 0.540587219343696,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.5302245250431779,
+    "false_alert_rate": 0.20566239316239315,
+    "false_alert_hours_per_100_patient_hours": 12.072472365824424,
+    "notifications_per_non_sepsis_patient_day": 0.3412714747508989,
+    "utility": 0.3235180305296398
+   }
+  },
+  "threshold + cooldown 12 h": {
+   "validation": {
+    "flagged_rate": 0.5801354401805869,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5733634311512416,
+    "false_alert_rate": 0.2161038096822492,
+    "false_alert_hours_per_100_patient_hours": 11.476529938278635,
+    "notifications_per_non_sepsis_patient_day": 0.31193203817158993,
+    "utility": 0.37260851047353527
+   },
+   "test": {
+    "flagged_rate": 0.540587219343696,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.5302245250431779,
+    "false_alert_rate": 0.20566239316239315,
+    "false_alert_hours_per_100_patient_hours": 12.072472365824424,
+    "notifications_per_non_sepsis_patient_day": 0.2930372773829558,
+    "utility": 0.3235180305296398
+   }
+  },
+  "threshold + latch until 3 h below T": {
+   "validation": {
+    "flagged_rate": 0.5801354401805869,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5756207674943566,
+    "false_alert_rate": 0.2161038096822492,
+    "false_alert_hours_per_100_patient_hours": 13.569590270344136,
+    "notifications_per_non_sepsis_patient_day": 0.33543626301045393,
+    "utility": 0.36590854532078837
+   },
+   "test": {
+    "flagged_rate": 0.540587219343696,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.5354058721934369,
+    "false_alert_rate": 0.20566239316239315,
+    "false_alert_hours_per_100_patient_hours": 13.982953376030606,
+    "notifications_per_non_sepsis_patient_day": 0.317590227247963,
+    "utility": 0.32143187807136253
+   }
+  },
+  "threshold + latch until 6 h below T": {
+   "validation": {
+    "flagged_rate": 0.5801354401805869,
+    "flagged_6h_rate": 0.5011286681715575,
+    "alert_in_12h_rate": 0.5756207674943566,
+    "false_alert_rate": 0.2161038096822492,
+    "false_alert_hours_per_100_patient_hours": 15.601916171301463,
+    "notifications_per_non_sepsis_patient_day": 0.29553374177238256,
+    "utility": 0.3542517520424361
+   },
+   "test": {
+    "flagged_rate": 0.540587219343696,
+    "flagged_6h_rate": 0.44905008635578586,
+    "alert_in_12h_rate": 0.538860103626943,
+    "false_alert_rate": 0.20566239316239315,
+    "false_alert_hours_per_100_patient_hours": 15.865588338559512,
+    "notifications_per_non_sepsis_patient_day": 0.27836362095475625,
+    "utility": 0.31374189872516217
+   }
+  }
+ },
+ "pooled_test": {
+  "auroc": 0.8611066898548974,
+  "auprc": 0.137695859248021,
+  "brier": 0.01829936881522835,
+  "ece": 0.000817979643755638
+ },
+ "test_modes": {
+  "balanced": {
+   "sensitivity": 0.714969423025791,
+   "specificity": 0.8187012790433663,
+   "precision": 0.07422845470104344,
+   "flagged_rate": 0.5405872193436959,
+   "flagged_6h_rate": 0.44905008635578586,
+   "alert_in_12h_rate": 0.5302245250431779,
+   "false_alert_rate": 0.20566239316239315,
+   "utility": 0.3235180305297789,
+   "sepsis_patients": 579,
+   "non_sepsis_patients": 7488,
+   "tp": 2689,
+   "fp": 33537,
+   "tn": 151445,
+   "fn": 1072
+  },
+  "high_sensitivity": {
+   "sensitivity": 0.754054772666844,
+   "specificity": 0.7942772810327492,
+   "precision": 0.06935511481744148,
+   "flagged_rate": 0.5716753022452504,
+   "flagged_6h_rate": 0.47322970639032813,
+   "alert_in_12h_rate": 0.5664939550949913,
+   "false_alert_rate": 0.2358440170940171,
+   "utility": 0.32613477197746565,
+   "sepsis_patients": 579,
+   "non_sepsis_patients": 7488,
+   "tp": 2836,
+   "fp": 38055,
+   "tn": 146927,
+   "fn": 925
+  },
+  "low_false_alert": {
+   "sensitivity": 0.41770805636798725,
+   "specificity": 0.9367884442810652,
+   "precision": 0.1184408926417371,
+   "flagged_rate": 0.34196891191709844,
+   "flagged_6h_rate": 0.29015544041450775,
+   "alert_in_12h_rate": 0.32469775474956825,
+   "false_alert_rate": 0.04861111111111111,
+   "utility": 0.22980022790403118,
+   "sepsis_patients": 579,
+   "non_sepsis_patients": 7488,
+   "tp": 1571,
+   "fp": 11693,
+   "tn": 173289,
+   "fn": 2190
+  },
+  "sens_70": {
+   "sensitivity": 0.653549587875565,
+   "specificity": 0.850888194527035,
+   "precision": 0.081821510602177,
+   "flagged_rate": 0.49740932642487046,
+   "flagged_6h_rate": 0.42487046632124353,
+   "alert_in_12h_rate": 0.4835924006908463,
+   "false_alert_rate": 0.1641292735042735,
+   "utility": 0.313674239726626,
+   "sepsis_patients": 579,
+   "non_sepsis_patients": 7488,
+   "tp": 2458,
+   "fp": 27583,
+   "tn": 157399,
+   "fn": 1303
+  },
+  "fa_15": {
+   "sensitivity": 0.6163254453602766,
+   "specificity": 0.8637218756419544,
+   "precision": 0.08420823191775348,
+   "flagged_rate": 0.4697754749568221,
+   "flagged_6h_rate": 0.4006908462867012,
+   "alert_in_12h_rate": 0.45595854922279794,
+   "false_alert_rate": 0.14650106837606838,
+   "utility": 0.29869964152610673,
+   "sepsis_patients": 579,
+   "non_sepsis_patients": 7488,
+   "tp": 2318,
+   "fp": 25209,
+   "tn": 159773,
+   "fn": 1443
+  }
+ }
+}
