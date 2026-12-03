@@ -185,3 +185,41 @@ features + hours available, hour-1 Event-LSTM and Transformer (W = 16) from the 
 all trained on train_core patients; weighted average with isotonic calibration fitted on validation
 patients; per-hospital thresholds read off cross-fitted validation scores. File:
 `results/stage2/final_spec.json`.
+
+## Step 9 – locked evaluation (run once, `PHASE3_FINAL=1`)
+
+Thresholds from cross-fitted validation scores; ensemble refitted on all validation patients; lockbox
+and test scored once. 95% intervals: patient-clustered bootstrap within each hospital
+(`results/stage2/final_results.json`, which also holds every alert mode, per-hospital hourly
+metrics on all hours and on hours ≥ 16, and the fitted weights).
+
+**Patient level, FA-15 mode (primary)**
+
+| Cohort | Hospital | Sepsis / non-sepsis | Flagged before onset | ≥ 6 h before | Non-sepsis false alerts | Utility |
+|---|---|---|---|---|---|---|
+| Validation (cross-fitted) | both | 443 / 6,011 | 60.3% [55.8–64.7] | 48.5% | 14.9% | 0.353 |
+| **Lockbox** | A | 159 / 1,793 | 59.1% | 51.6% | 14.7% | 0.370 |
+| | B | 106 / 1,814 | 76.4% | 51.9% | 15.7% | 0.447 |
+| | **both** | 265 / 3,607 | **66.0% [60.4–71.4]** | 51.7% | 15.2% [14.0–16.3] | 0.400 |
+| **Test** | A | 364 / 3,703 | 52.2% | 45.6% | 14.6% | 0.278 |
+| | B | 215 / 3,785 | 66.5% | 48.8% | 14.7% | 0.337 |
+| | **both** | 579 / 7,488 | **57.5% [53.6–61.7]** | 46.8% | 14.7% [13.8–15.4] | 0.300 |
+
+**Hourly, FA-15 mode** (precision at the threshold; AUPRC over all thresholds)
+
+| Cohort | Hospital | Hours | Sensitivity | Specificity | Precision | AUPRC | AUROC |
+|---|---|---|---|---|---|---|---|
+| Lockbox | A | all / ≥ 16 | 47.7% / 63.4% | 91.8% / 89.0% | 10.4% / 11.4% | 0.111 / 0.139 | 0.829 / 0.875 |
+| Lockbox | B | all / ≥ 16 | 59.5% / 72.6% | 92.3% / 90.2% | 9.7% / 9.9% | 0.156 / 0.193 | 0.881 / 0.912 |
+| Test | A | all / ≥ 16 | 36.1% / 45.7% | 93.0% / 90.9% | 10.4% / 11.3% | 0.107 / 0.131 | 0.812 / 0.844 |
+| Test | B | all / ≥ 16 | 48.6% / 56.7% | 92.8% / 90.7% | 8.4% / 8.4% | 0.126 / 0.152 | 0.867 / 0.880 |
+
+**Other modes, both hospitals:** Balanced (max. utility) flags 81.5% of lockbox and 78.6% of test sepsis
+patients before onset at 32.0% / 31.7% non-sepsis false alerts.
+
+**Reading:** detection at FA-15 is 66.0% on the lockbox and 57.5% on the test set, on either side of
+validation (60.3%). The lockbox is the smaller cohort and its interval is wider; the ~9-point gap between
+the two is larger than the seed-to-seed variation seen in development, so results are quoted with their
+intervals. Validation thresholds transfer to within one point of the 15% false-alert target (15.2% on the
+lockbox, 14.7% on test). Hospital B detects more sepsis patients than Hospital A in every cohort.
+The full report for review: `review/E6_Phase3_Optimisation_Report.pdf` (sentinelchain-50).

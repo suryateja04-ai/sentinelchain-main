@@ -187,8 +187,8 @@ def main():
                 hc[s] = {}
                 for mode in MODES:
                     r = per_patient_counts(ps_s, thr[mode])
-                    rows[s].setdefault(mode, []).append(r)
-                    hc[s][mode] = {"patient": patient_summary(r), "patient_ci95": boot([r]),   # sensitivity/specificity here: all scored hours "hourly": hourly(c["y"], p, c["hour"], thr[mode])}
+                    rows[s].setdefault(mode, []).append(r)      # CI sensitivity/specificity: all scored hours
+                    hc[s][mode] = {"patient": patient_summary(r), "patient_ci95": boot([r]), "hourly": hourly(c["y"], p, c["hour"], thr[mode])}
                 if s != "val":
                     np.save(os.path.join(a.out, f"{cname}_{h}_{s}_scores.npy"), p.astype(np.float32))
             conf["hospitals"][h] = hc

@@ -1,0 +1,2337 @@
+{
+ "spec": {
+  "final": {
+   "features": [],
+   "lstm": "lstm_base",
+   "trf": "trf_base"
+  }
+ },
+ "spec_sha256": "4f124cdfbb40752f8be93ff5436ff90815ac554b773b1f65cec726aca328fca7",
+ "configs": {
+  "final": {
+   "members": [
+    "xgb_ensemble5",
+    "lightgbm",
+    "lstm_base",
+    "trf_base"
+   ],
+   "hospitals": {
+    "A": {
+     "thresholds_from_validation": {
+      "fa_15": 0.05347448032292798,
+      "balanced": 0.030371541644853804,
+      "high_sensitivity": 0.017665921480818133,
+      "low_false_alert": 0.08205990251930805,
+      "sens_70": 0.023783756744233907
+     },
+     "weights": {
+      "xgb_ensemble5": 0.4402767790811609,
+      "lightgbm": 0.3670569857967916,
+      "lstm_base": 0.1035969476064692,
+      "trf_base": 0.08906928751557841
+     },
+     "val": {
+      "fa_15": {
+       "patient": {
+        "patients": 3254,
+        "sepsis_patients": 262,
+        "non_sepsis_patients": 2992,
+        "flagged_before_onset": 0.5381679389312977,
+        "flagged_6h_before_onset": 0.4732824427480916,
+        "false_alert_rate_non_sepsis": 0.14906417112299467,
+        "utility": 0.312977238160854
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.3452819713065575,
+         0.4536429706839572
+        ],
+        "specificity": [
+         0.9225088739177426,
+         0.943776556376111
+        ],
+        "flagged_rate": [
+         0.47690476190476194,
+         0.5966386554621849
+        ],
+        "flagged_6h_rate": [
+         0.4129497106927471,
+         0.5320064516129033
+        ],
+        "false_alert_rate": [
+         0.13660463617878446,
+         0.16099161297912704
+        ],
+        "utility": [
+         0.2661851901798129,
+         0.3611871555499409
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 126202,
+         "sepsis_windows": 2514,
+         "sensitivity": 0.39817024661893397,
+         "specificity": 0.9326935515167195,
+         "precision_at_threshold": 0.10733433411966545,
+         "auroc": 0.8139014719819835,
+         "auprc_threshold_free": 0.10937656523392025
+        },
+        "hours_16_plus": {
+         "windows": 77914,
+         "sepsis_windows": 1771,
+         "sensitivity": 0.5093167701863354,
+         "specificity": 0.9144635751152437,
+         "precision_at_threshold": 0.12164531355360755,
+         "auroc": 0.8446965775924618,
+         "auprc_threshold_free": 0.13298071805877057
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 3254,
+        "sepsis_patients": 262,
+        "non_sepsis_patients": 2992,
+        "flagged_before_onset": 0.7977099236641222,
+        "flagged_6h_before_onset": 0.683206106870229,
+        "false_alert_rate_non_sepsis": 0.3663101604278075,
+        "utility": 0.3884487891117557
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.5571471398047729,
+         0.6570432659031984
+        ],
+        "specificity": [
+         0.8270695654435389,
+         0.8541901124842326
+        ],
+        "flagged_rate": [
+         0.7530267807327506,
+         0.8476582593878601
+        ],
+        "flagged_6h_rate": [
+         0.6293403756886903,
+         0.7407706093189963
+        ],
+        "false_alert_rate": [
+         0.34887562756118534,
+         0.3837473673554518
+        ],
+        "utility": [
+         0.33913366706036646,
+         0.43509675425471317
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 126202,
+         "sepsis_windows": 2514,
+         "sensitivity": 0.6073985680190931,
+         "specificity": 0.8402512774076709,
+         "precision_at_threshold": 0.07173729211688434,
+         "auroc": 0.8139014719819835,
+         "auprc_threshold_free": 0.10937656523392025
+        },
+        "hours_16_plus": {
+         "windows": 77914,
+         "sepsis_windows": 1771,
+         "sensitivity": 0.6973461321287409,
+         "specificity": 0.8251447933493559,
+         "precision_at_threshold": 0.08488555914495842,
+         "auroc": 0.8446965775924618,
+         "auprc_threshold_free": 0.13298071805877057
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 3254,
+        "sepsis_patients": 262,
+        "non_sepsis_patients": 2992,
+        "flagged_before_onset": 0.950381679389313,
+        "flagged_6h_before_onset": 0.8969465648854962,
+        "false_alert_rate_non_sepsis": 0.6911764705882353,
+        "utility": 0.3363799446228252
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.7623990264469145,
+         0.841602595570091
+        ],
+        "specificity": [
+         0.6597742490086772,
+         0.6911321318944159
+        ],
+        "flagged_rate": [
+         0.9219844973503124,
+         0.9754148340663734
+        ],
+        "flagged_6h_rate": [
+         0.8624508977619915,
+         0.9320035714285715
+        ],
+        "false_alert_rate": [
+         0.6743050179527742,
+         0.7082299872721494
+        ],
+        "utility": [
+         0.27167134872505605,
+         0.3914165398569686
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 126202,
+         "sepsis_windows": 2514,
+         "sensitivity": 0.8011137629276054,
+         "specificity": 0.6749967660565294,
+         "precision_at_threshold": 0.04771042096036766,
+         "auroc": 0.8139014719819835,
+         "auprc_threshold_free": 0.10937656523392025
+        },
+        "hours_16_plus": {
+         "windows": 77914,
+         "sepsis_windows": 1771,
+         "sensitivity": 0.8486730660643704,
+         "specificity": 0.6813364327646665,
+         "precision_at_threshold": 0.058330422633601116,
+         "auroc": 0.8446965775924618,
+         "auprc_threshold_free": 0.13298071805877057
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 3254,
+        "sepsis_patients": 262,
+        "non_sepsis_patients": 2992,
+        "flagged_before_onset": 0.8702290076335878,
+        "flagged_6h_before_onset": 0.7786259541984732,
+        "false_alert_rate_non_sepsis": 0.5147058823529411,
+        "utility": 0.37730705734007597
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6560162795438135,
+         0.7480432142656585
+        ],
+        "specificity": [
+         0.753531130744397,
+         0.783350976084166
+        ],
+        "flagged_rate": [
+         0.8299354333789865,
+         0.9087538886968545
+        ],
+        "flagged_6h_rate": [
+         0.7297297297297297,
+         0.8285714285714286
+        ],
+        "false_alert_rate": [
+         0.4958453801092551,
+         0.533826591582817
+        ],
+        "utility": [
+         0.324631839975229,
+         0.424178852518287
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 126202,
+         "sepsis_windows": 2514,
+         "sensitivity": 0.7016706443914081,
+         "specificity": 0.768296035185305,
+         "precision_at_threshold": 0.057982447490385565,
+         "auroc": 0.8139014719819835,
+         "auprc_threshold_free": 0.10937656523392025
+        },
+        "hours_16_plus": {
+         "windows": 77914,
+         "sepsis_windows": 1771,
+         "sensitivity": 0.7735742518351214,
+         "specificity": 0.7602799994746726,
+         "precision_at_threshold": 0.0698160322071039,
+         "auroc": 0.8446965775924618,
+         "auprc_threshold_free": 0.13298071805877057
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 3254,
+        "sepsis_patients": 262,
+        "non_sepsis_patients": 2992,
+        "flagged_before_onset": 0.366412213740458,
+        "flagged_6h_before_onset": 0.31679389312977096,
+        "false_alert_rate_non_sepsis": 0.048462566844919786,
+        "utility": 0.25534077762034146
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.2445646799111686,
+         0.342584062622011
+        ],
+        "specificity": [
+         0.9604858909836498,
+         0.9767087527924537
+        ],
+        "flagged_rate": [
+         0.30740704712494593,
+         0.4270925245098039
+        ],
+        "flagged_6h_rate": [
+         0.26135128458498025,
+         0.3688702779757662
+        ],
+        "false_alert_rate": [
+         0.040820886342820516,
+         0.05618595804821982
+        ],
+        "utility": [
+         0.2141283398976369,
+         0.2989167880495591
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 126202,
+         "sepsis_windows": 2514,
+         "sensitivity": 0.294351630867144,
+         "specificity": 0.9685175603130457,
+         "precision_at_threshold": 0.15968925334484246,
+         "auroc": 0.8139014719819835,
+         "auprc_threshold_free": 0.10937656523392025
+        },
+        "hours_16_plus": {
+         "windows": 77914,
+         "sepsis_windows": 1771,
+         "sensitivity": 0.391304347826087,
+         "specificity": 0.9536529950225234,
+         "precision_at_threshold": 0.1641402179062056,
+         "auroc": 0.8446965775924618,
+         "auprc_threshold_free": 0.13298071805877057
+        }
+       }
+      }
+     },
+     "lock": {
+      "fa_15": {
+       "patient": {
+        "patients": 1952,
+        "sepsis_patients": 159,
+        "non_sepsis_patients": 1793,
+        "flagged_before_onset": 0.5911949685534591,
+        "flagged_6h_before_onset": 0.5157232704402516,
+        "false_alert_rate_non_sepsis": 0.14668153931957614,
+        "utility": 0.37015411143442156
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.40115709487163725,
+         0.5467054170318991
+        ],
+        "specificity": [
+         0.8992484503389883,
+         0.9345652774976434
+        ],
+        "flagged_rate": [
+         0.5091347303003744,
+         0.6642904135338346
+        ],
+        "flagged_6h_rate": [
+         0.4285499139414802,
+         0.5955115945493665
+        ],
+        "false_alert_rate": [
+         0.1305785631774277,
+         0.16360803853722686
+        ],
+        "utility": [
+         0.3062551741190224,
+         0.431854398574214
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 77037,
+         "sepsis_windows": 1518,
+         "sensitivity": 0.4769433465085639,
+         "specificity": 0.9175571710430488,
+         "precision_at_threshold": 0.1041726618705036,
+         "auroc": 0.8293599507918161,
+         "auprc_threshold_free": 0.11142689220002377
+        },
+        "hours_16_plus": {
+         "windows": 48054,
+         "sepsis_windows": 1049,
+         "sensitivity": 0.6339370829361296,
+         "specificity": 0.8898202318902244,
+         "precision_at_threshold": 0.11379192334017796,
+         "auroc": 0.8751964098499145,
+         "auprc_threshold_free": 0.13876349495601156
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 1952,
+        "sepsis_patients": 159,
+        "non_sepsis_patients": 1793,
+        "flagged_before_onset": 0.779874213836478,
+        "flagged_6h_before_onset": 0.660377358490566,
+        "false_alert_rate_non_sepsis": 0.35415504740658116,
+        "utility": 0.4015195602974455
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.5699263870192889,
+         0.709762041841755
+        ],
+        "specificity": [
+         0.8024506584379417,
+         0.8435718954051022
+        ],
+        "flagged_rate": [
+         0.7113914566713098,
+         0.8461656441717791
+        ],
+        "flagged_6h_rate": [
+         0.5844136285401346,
+         0.7338349728380561
+        ],
+        "false_alert_rate": [
+         0.332041387553637,
+         0.37619307431819854
+        ],
+        "utility": [
+         0.3304075304434338,
+         0.4666126104119286
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 77037,
+         "sepsis_windows": 1518,
+         "sensitivity": 0.6429512516469038,
+         "specificity": 0.8235675790198493,
+         "precision_at_threshold": 0.06825174825174825,
+         "auroc": 0.8293599507918161,
+         "auprc_threshold_free": 0.11142689220002377
+        },
+        "hours_16_plus": {
+         "windows": 48054,
+         "sepsis_windows": 1049,
+         "sensitivity": 0.797902764537655,
+         "specificity": 0.7980002127433252,
+         "precision_at_threshold": 0.08101045296167247,
+         "auroc": 0.8751964098499145,
+         "auprc_threshold_free": 0.13876349495601156
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 1952,
+        "sepsis_patients": 159,
+        "non_sepsis_patients": 1793,
+        "flagged_before_onset": 0.949685534591195,
+        "flagged_6h_before_onset": 0.89937106918239,
+        "false_alert_rate_non_sepsis": 0.682654768544339,
+        "utility": 0.33298631318029975
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.7613308859371192,
+         0.8677750159996764
+        ],
+        "specificity": [
+         0.638379581413134,
+         0.6809860471365897
+        ],
+        "flagged_rate": [
+         0.9130434782608695,
+         0.9818181818181818
+        ],
+        "flagged_6h_rate": [
+         0.8493975903614458,
+         0.9483906546489563
+        ],
+        "false_alert_rate": [
+         0.6613878841893269,
+         0.7044450651769087
+        ],
+        "utility": [
+         0.2485711655468112,
+         0.41172250304352426
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 77037,
+         "sepsis_windows": 1518,
+         "sensitivity": 0.8168642951251647,
+         "specificity": 0.6595293899548458,
+         "precision_at_threshold": 0.04600771742356782,
+         "auroc": 0.8293599507918161,
+         "auprc_threshold_free": 0.11142689220002377
+        },
+        "hours_16_plus": {
+         "windows": 48054,
+         "sepsis_windows": 1049,
+         "sensitivity": 0.8960915157292659,
+         "specificity": 0.6543559195830231,
+         "precision_at_threshold": 0.054692500145458775,
+         "auroc": 0.8751964098499145,
+         "auprc_threshold_free": 0.13876349495601156
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 1952,
+        "sepsis_patients": 159,
+        "non_sepsis_patients": 1793,
+        "flagged_before_onset": 0.8553459119496856,
+        "flagged_6h_before_onset": 0.7421383647798742,
+        "false_alert_rate_non_sepsis": 0.5069715560513106,
+        "utility": 0.37768293997197927
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6609606565704127,
+         0.7841175308966298
+        ],
+        "specificity": [
+         0.7295679617688314,
+         0.7715733795879618
+        ],
+        "flagged_rate": [
+         0.7937395833333333,
+         0.9090909090909091
+        ],
+        "flagged_6h_rate": [
+         0.6689621585311241,
+         0.8087451783992285
+        ],
+        "false_alert_rate": [
+         0.48435710447052355,
+         0.5297768456297377
+        ],
+        "utility": [
+         0.30410630991019266,
+         0.44867157192565305
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 77037,
+         "sepsis_windows": 1518,
+         "sensitivity": 0.7233201581027668,
+         "specificity": 0.7505131159046068,
+         "precision_at_threshold": 0.0550679572696725,
+         "auroc": 0.8293599507918161,
+         "auprc_threshold_free": 0.11142689220002377
+        },
+        "hours_16_plus": {
+         "windows": 48054,
+         "sepsis_windows": 1049,
+         "sensitivity": 0.8560533841754051,
+         "specificity": 0.7301563663440059,
+         "precision_at_threshold": 0.06611691945221616,
+         "auroc": 0.8751964098499145,
+         "auprc_threshold_free": 0.13876349495601156
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 1952,
+        "sepsis_patients": 159,
+        "non_sepsis_patients": 1793,
+        "flagged_before_onset": 0.44654088050314467,
+        "flagged_6h_before_onset": 0.4025157232704403,
+        "false_alert_rate_non_sepsis": 0.0384829894032348,
+        "utility": 0.3002780472033623
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.27804558222175046,
+         0.4231948459455503
+        ],
+        "specificity": [
+         0.9418162662507276,
+         0.9696595200358427
+        ],
+        "flagged_rate": [
+         0.36477987421383645,
+         0.5298093034389213
+        ],
+        "flagged_6h_rate": [
+         0.32162118258609484,
+         0.48125083556149734
+        ],
+        "false_alert_rate": [
+         0.029874531315268026,
+         0.04746018266378447
+        ],
+        "utility": [
+         0.2345157856680745,
+         0.36365524612198513
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 77037,
+         "sepsis_windows": 1518,
+         "sensitivity": 0.35243741765480896,
+         "specificity": 0.9564083210847601,
+         "precision_at_threshold": 0.1397961850013065,
+         "auroc": 0.8293599507918161,
+         "auprc_threshold_free": 0.11142689220002377
+        },
+        "hours_16_plus": {
+         "windows": 48054,
+         "sepsis_windows": 1049,
+         "sensitivity": 0.4966634890371783,
+         "specificity": 0.9340495691947666,
+         "precision_at_threshold": 0.14388290527478598,
+         "auroc": 0.8751964098499145,
+         "auprc_threshold_free": 0.13876349495601156
+        }
+       }
+      }
+     },
+     "test": {
+      "fa_15": {
+       "patient": {
+        "patients": 4067,
+        "sepsis_patients": 364,
+        "non_sepsis_patients": 3703,
+        "flagged_before_onset": 0.521978021978022,
+        "flagged_6h_before_onset": 0.45604395604395603,
+        "false_alert_rate_non_sepsis": 0.14582770726438024,
+        "utility": 0.2782925177745182
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.31750928695177494,
+         0.40734299010817676
+        ],
+        "specificity": [
+         0.9184226041525737,
+         0.9405416226138736
+        ],
+        "flagged_rate": [
+         0.4705806353549172,
+         0.574650246841876
+        ],
+        "flagged_6h_rate": [
+         0.40667660729050437,
+         0.510752688172043
+        ],
+        "false_alert_rate": [
+         0.13476524842161025,
+         0.15694206646088074
+        ],
+        "utility": [
+         0.2405880689315546,
+         0.3186909003589393
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 156496,
+         "sepsis_windows": 3475,
+         "sensitivity": 0.3605755395683453,
+         "specificity": 0.9297482044948079,
+         "precision_at_threshold": 0.10439056902441056,
+         "auroc": 0.8115949825666944,
+         "auprc_threshold_free": 0.10713712487390967
+        },
+        "hours_16_plus": {
+         "windows": 96146,
+         "sepsis_windows": 2395,
+         "sensitivity": 0.45678496868475993,
+         "specificity": 0.9087796396838433,
+         "precision_at_threshold": 0.11341488699979266,
+         "auroc": 0.8437673605663865,
+         "auprc_threshold_free": 0.13086991721184016
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 4067,
+        "sepsis_patients": 364,
+        "non_sepsis_patients": 3703,
+        "flagged_before_onset": 0.771978021978022,
+        "flagged_6h_before_onset": 0.6648351648351648,
+        "false_alert_rate_non_sepsis": 0.349176343505266,
+        "utility": 0.3732394763570706
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.5209000319643314,
+         0.6072284049233754
+        ],
+        "specificity": [
+         0.8270765955905355,
+         0.8534759865509131
+        ],
+        "flagged_rate": [
+         0.7310895825721593,
+         0.8151283339422726
+        ],
+        "flagged_6h_rate": [
+         0.6183135238018103,
+         0.714681636070551
+        ],
+        "false_alert_rate": [
+         0.33387049370039384,
+         0.36430293772862293
+        ],
+        "utility": [
+         0.3316616526531532,
+         0.41694113033862373
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 156496,
+         "sepsis_windows": 3475,
+         "sensitivity": 0.5628776978417266,
+         "specificity": 0.8411655916508192,
+         "precision_at_threshold": 0.07448307375956742,
+         "auroc": 0.8115949825666944,
+         "auprc_threshold_free": 0.10713712487390967
+        },
+        "hours_16_plus": {
+         "windows": 96146,
+         "sepsis_windows": 2395,
+         "sensitivity": 0.6555323590814196,
+         "specificity": 0.8239272114430779,
+         "precision_at_threshold": 0.08685069425236489,
+         "auroc": 0.8437673605663865,
+         "auprc_threshold_free": 0.13086991721184016
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 4067,
+        "sepsis_patients": 364,
+        "non_sepsis_patients": 3703,
+        "flagged_before_onset": 0.9395604395604396,
+        "flagged_6h_before_onset": 0.8598901098901099,
+        "false_alert_rate_non_sepsis": 0.6778287874696193,
+        "utility": 0.38417691757890476
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.7438486666969728,
+         0.8172472406290735
+        ],
+        "specificity": [
+         0.6687005522582973,
+         0.6966238214549814
+        ],
+        "flagged_rate": [
+         0.9131622214103032,
+         0.96306087341089
+        ],
+        "flagged_6h_rate": [
+         0.8184158492400142,
+         0.8940507990516073
+        ],
+        "false_alert_rate": [
+         0.6630158710030379,
+         0.6929571669404788
+        ],
+        "utility": [
+         0.3317652014558474,
+         0.43381810189482506
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 156496,
+         "sepsis_windows": 3475,
+         "sensitivity": 0.7792805755395683,
+         "specificity": 0.6827559616000418,
+         "precision_at_threshold": 0.052835931555226034,
+         "auroc": 0.8115949825666944,
+         "auprc_threshold_free": 0.10713712487390967
+        },
+        "hours_16_plus": {
+         "windows": 96146,
+         "sepsis_windows": 2395,
+         "sensitivity": 0.8400835073068893,
+         "specificity": 0.689496645369116,
+         "precision_at_threshold": 0.06464880149090675,
+         "auroc": 0.8437673605663865,
+         "auprc_threshold_free": 0.13086991721184016
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 4067,
+        "sepsis_patients": 364,
+        "non_sepsis_patients": 3703,
+        "flagged_before_onset": 0.8736263736263736,
+        "flagged_6h_before_onset": 0.7692307692307693,
+        "false_alert_rate_non_sepsis": 0.5076964623278423,
+        "utility": 0.4021197757965619
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6441954434036212,
+         0.7270425764024745
+        ],
+        "specificity": [
+         0.7567529958297486,
+         0.784789174214784
+        ],
+        "flagged_rate": [
+         0.838145898880515,
+         0.9074651950332372
+        ],
+        "flagged_6h_rate": [
+         0.722944850305794,
+         0.8141441682962215
+        ],
+        "false_alert_rate": [
+         0.49255932592831736,
+         0.5232101496265863
+        ],
+        "utility": [
+         0.3571699409487539,
+         0.446891472047752
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 156496,
+         "sepsis_windows": 3475,
+         "sensitivity": 0.6848920863309352,
+         "specificity": 0.7708680507904144,
+         "precision_at_threshold": 0.06356498050317824,
+         "auroc": 0.8115949825666944,
+         "auprc_threshold_free": 0.10713712487390967
+        },
+        "hours_16_plus": {
+         "windows": 96146,
+         "sepsis_windows": 2395,
+         "sensitivity": 0.7578288100208769,
+         "specificity": 0.7616878753293298,
+         "precision_at_threshold": 0.07513350167653268,
+         "auroc": 0.8437673605663865,
+         "auprc_threshold_free": 0.13086991721184016
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 4067,
+        "sepsis_patients": 364,
+        "non_sepsis_patients": 3703,
+        "flagged_before_onset": 0.3489010989010989,
+        "flagged_6h_before_onset": 0.3076923076923077,
+        "false_alert_rate_non_sepsis": 0.049959492303537675,
+        "utility": 0.20166647857653422
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.2072887414835098,
+         0.28326311743257826
+        ],
+        "specificity": [
+         0.9557756968257038,
+         0.9732912477268949
+        ],
+        "flagged_rate": [
+         0.3004972494999091,
+         0.39775749516441
+        ],
+        "flagged_6h_rate": [
+         0.2630097847358121,
+         0.3532842234499693
+        ],
+        "false_alert_rate": [
+         0.04328772415214016,
+         0.05698234281598656
+        ],
+        "utility": [
+         0.1695259697048959,
+         0.23550188234191893
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 156496,
+         "sepsis_windows": 3475,
+         "sensitivity": 0.24316546762589927,
+         "specificity": 0.9647041909280426,
+         "precision_at_threshold": 0.13528658341338456,
+         "auroc": 0.8115949825666944,
+         "auprc_threshold_free": 0.10713712487390967
+        },
+        "hours_16_plus": {
+         "windows": 96146,
+         "sepsis_windows": 2395,
+         "sensitivity": 0.32943632567849684,
+         "specificity": 0.9479898881078602,
+         "precision_at_threshold": 0.13927625772285968,
+         "auroc": 0.8437673605663865,
+         "auprc_threshold_free": 0.13086991721184016
+        }
+       }
+      }
+     }
+    },
+    "B": {
+     "thresholds_from_validation": {
+      "fa_15": 0.04461428629941433,
+      "balanced": 0.027657462590971335,
+      "high_sensitivity": 0.013034735660455307,
+      "low_false_alert": 0.068316644796821,
+      "sens_70": 0.026262611068730363
+     },
+     "weights": {
+      "xgb_ensemble5": 0.3466360524307395,
+      "lightgbm": 0.2743474289961509,
+      "lstm_base": 0.1811489765578695,
+      "trf_base": 0.19786754201524012
+     },
+     "val": {
+      "fa_15": {
+       "patient": {
+        "patients": 3200,
+        "sepsis_patients": 181,
+        "non_sepsis_patients": 3019,
+        "flagged_before_onset": 0.6961325966850829,
+        "flagged_6h_before_onset": 0.5027624309392266,
+        "false_alert_rate_non_sepsis": 0.14839350778403446,
+        "utility": 0.41163997854734874
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.49720703898611657,
+         0.6201782823221031
+        ],
+        "specificity": [
+         0.9118216618821318,
+         0.93830804088471
+        ],
+        "flagged_rate": [
+         0.6264008620689655,
+         0.7636363636363637
+        ],
+        "flagged_6h_rate": [
+         0.4278319463420693,
+         0.5767246642246643
+        ],
+        "false_alert_rate": [
+         0.13541898372739647,
+         0.16267032004314252
+        ],
+        "utility": [
+         0.34967260460267025,
+         0.4682650440378496
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 121910,
+         "sepsis_windows": 1716,
+         "sensitivity": 0.5576923076923077,
+         "specificity": 0.9254039303126612,
+         "precision_at_threshold": 0.09644260808223319,
+         "auroc": 0.8624285115520118,
+         "auprc_threshold_free": 0.11179434518680163
+        },
+        "hours_16_plus": {
+         "windows": 74497,
+         "sepsis_windows": 1246,
+         "sensitivity": 0.6436597110754414,
+         "specificity": 0.9048886704618367,
+         "precision_at_threshold": 0.10323078903333763,
+         "auroc": 0.8766867261060844,
+         "auprc_threshold_free": 0.12786618721223156
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 3200,
+        "sepsis_patients": 181,
+        "non_sepsis_patients": 3019,
+        "flagged_before_onset": 0.8011049723756906,
+        "flagged_6h_before_onset": 0.6408839779005525,
+        "false_alert_rate_non_sepsis": 0.302749254720106,
+        "utility": 0.44646031259577046
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6316095701666835,
+         0.7477829594324376
+        ],
+        "specificity": [
+         0.8638085997542523,
+         0.8932152401499986
+        ],
+        "flagged_rate": [
+         0.741610220787456,
+         0.8535413093196111
+        ],
+        "flagged_6h_rate": [
+         0.5696084702396984,
+         0.710999503528494
+        ],
+        "false_alert_rate": [
+         0.2867119087999547,
+         0.3183937932480604
+        ],
+        "utility": [
+         0.38029673953570153,
+         0.505576599401868
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 121910,
+         "sepsis_windows": 1716,
+         "sensitivity": 0.6917249417249417,
+         "specificity": 0.87905386292161,
+         "precision_at_threshold": 0.0754896972780463,
+         "auroc": 0.8624285115520118,
+         "auprc_threshold_free": 0.11179434518680163
+        },
+        "hours_16_plus": {
+         "windows": 74497,
+         "sepsis_windows": 1246,
+         "sensitivity": 0.7544141252006421,
+         "specificity": 0.8619267996341347,
+         "precision_at_threshold": 0.08503709064592004,
+         "auroc": 0.8766867261060844,
+         "auprc_threshold_free": 0.12786618721223156
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 3200,
+        "sepsis_patients": 181,
+        "non_sepsis_patients": 3019,
+        "flagged_before_onset": 0.9392265193370166,
+        "flagged_6h_before_onset": 0.861878453038674,
+        "false_alert_rate_non_sepsis": 0.5617754223252732,
+        "utility": 0.3282370517928285
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.7473800296559642,
+         0.8472005888927875
+        ],
+        "specificity": [
+         0.754333543870136,
+         0.7864335507437356
+        ],
+        "flagged_rate": [
+         0.9021584253210183,
+         0.9717514124293786
+        ],
+        "flagged_6h_rate": [
+         0.806999173325985,
+         0.912092731829574
+        ],
+        "false_alert_rate": [
+         0.5440632082150452,
+         0.5798754616060212
+        ],
+        "utility": [
+         0.24356897789171592,
+         0.4035068043078758
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 121910,
+         "sepsis_windows": 1716,
+         "sensitivity": 0.8001165501165501,
+         "specificity": 0.7704710717673096,
+         "precision_at_threshold": 0.04740858395773627,
+         "auroc": 0.8624285115520118,
+         "auprc_threshold_free": 0.11179434518680163
+        },
+        "hours_16_plus": {
+         "windows": 74497,
+         "sepsis_windows": 1246,
+         "sensitivity": 0.8362760834670947,
+         "specificity": 0.7724809217621602,
+         "precision_at_threshold": 0.058843460582787444,
+         "auroc": 0.8766867261060844,
+         "auprc_threshold_free": 0.12786618721223156
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 3200,
+        "sepsis_patients": 181,
+        "non_sepsis_patients": 3019,
+        "flagged_before_onset": 0.8121546961325967,
+        "flagged_6h_before_onset": 0.6464088397790055,
+        "false_alert_rate_non_sepsis": 0.3196422656508778,
+        "utility": 0.4446176831136988
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6436482053880459,
+         0.7562055323115611
+        ],
+        "specificity": [
+         0.8578925669159807,
+         0.8877823272793426
+        ],
+        "flagged_rate": [
+         0.7530845604640786,
+         0.8670220452588857
+        ],
+        "flagged_6h_rate": [
+         0.5749962574850299,
+         0.7159258021390374
+        ],
+        "false_alert_rate": [
+         0.3041426868313593,
+         0.33619865540041505
+        ],
+        "utility": [
+         0.3785724725865545,
+         0.5037555364547572
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 121910,
+         "sepsis_windows": 1716,
+         "sensitivity": 0.701048951048951,
+         "specificity": 0.8732881841023679,
+         "precision_at_threshold": 0.07320635307004199,
+         "auroc": 0.8624285115520118,
+         "auprc_threshold_free": 0.11179434518680163
+        },
+        "hours_16_plus": {
+         "windows": 74497,
+         "sepsis_windows": 1246,
+         "sensitivity": 0.7624398073836276,
+         "specificity": 0.8570531460321361,
+         "precision_at_threshold": 0.08318010682076876,
+         "auroc": 0.8766867261060844,
+         "auprc_threshold_free": 0.12786618721223156
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 3200,
+        "sepsis_patients": 181,
+        "non_sepsis_patients": 3019,
+        "flagged_before_onset": 0.48066298342541436,
+        "flagged_6h_before_onset": 0.3425414364640884,
+        "false_alert_rate_non_sepsis": 0.04935409075852931,
+        "utility": 0.3113737358259269
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.3174596414374949,
+         0.4387999707517315
+        ],
+        "specificity": [
+         0.953926281520541,
+         0.9741436192257428
+        ],
+        "flagged_rate": [
+         0.4045395347177621,
+         0.550561797752809
+        ],
+        "flagged_6h_rate": [
+         0.26783685064935064,
+         0.4117880485527544
+        ],
+        "false_alert_rate": [
+         0.04185527580242168,
+         0.05751555759143053
+        ],
+        "utility": [
+         0.2504588372920883,
+         0.3695788593428644
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 121910,
+         "sepsis_windows": 1716,
+         "sensitivity": 0.3764568764568765,
+         "specificity": 0.9645905785646538,
+         "precision_at_threshold": 0.13178294573643412,
+         "auroc": 0.8624285115520118,
+         "auprc_threshold_free": 0.11179434518680163
+        },
+        "hours_16_plus": {
+         "windows": 74497,
+         "sepsis_windows": 1246,
+         "sensitivity": 0.46709470304975925,
+         "specificity": 0.9489836316227764,
+         "precision_at_threshold": 0.13475341514239408,
+         "auroc": 0.8766867261060844,
+         "auprc_threshold_free": 0.12786618721223156
+        }
+       }
+      }
+     },
+     "lock": {
+      "fa_15": {
+       "patient": {
+        "patients": 1920,
+        "sepsis_patients": 106,
+        "non_sepsis_patients": 1814,
+        "flagged_before_onset": 0.7641509433962265,
+        "flagged_6h_before_onset": 0.5188679245283019,
+        "false_alert_rate_non_sepsis": 0.1565600882028666,
+        "utility": 0.4474231631049127
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.5205161485890653,
+         0.668409916471521
+        ],
+        "specificity": [
+         0.907201514029706,
+         0.9379297167428974
+        ],
+        "flagged_rate": [
+         0.680927812608847,
+         0.8482353436657681
+        ],
+        "flagged_6h_rate": [
+         0.42574257425742573,
+         0.6213657832589871
+        ],
+        "false_alert_rate": [
+         0.1396995813518801,
+         0.1734411250706482
+        ],
+        "utility": [
+         0.371296024793669,
+         0.5208029837120669
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 73220,
+         "sepsis_windows": 998,
+         "sensitivity": 0.5951903807615231,
+         "specificity": 0.9232366868821135,
+         "precision_at_threshold": 0.0967741935483871,
+         "auroc": 0.8806875333009349,
+         "auprc_threshold_free": 0.15598354129357478
+        },
+        "hours_16_plus": {
+         "windows": 44881,
+         "sepsis_windows": 656,
+         "sensitivity": 0.725609756097561,
+         "specificity": 0.90215941209723,
+         "precision_at_threshold": 0.09910472621278368,
+         "auroc": 0.9116617835624371,
+         "auprc_threshold_free": 0.1930893218684011
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 1920,
+        "sepsis_patients": 106,
+        "non_sepsis_patients": 1814,
+        "flagged_before_onset": 0.8679245283018868,
+        "flagged_6h_before_onset": 0.7547169811320755,
+        "false_alert_rate_non_sepsis": 0.2855567805953694,
+        "utility": 0.45011203638674274
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6248407078665381,
+         0.770321153657408
+        ],
+        "specificity": [
+         0.8599904553393585,
+         0.8947039503868763
+        ],
+        "flagged_rate": [
+         0.7981297083613038,
+         0.9272891072891073
+        ],
+        "flagged_6h_rate": [
+         0.6727123695976155,
+         0.8359442349137931
+        ],
+        "false_alert_rate": [
+         0.26422112943209364,
+         0.30714714597629444
+        ],
+        "utility": [
+         0.36923859892823485,
+         0.5257836564581753
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 73220,
+         "sepsis_windows": 998,
+         "sensitivity": 0.6993987975951904,
+         "specificity": 0.8778765473124532,
+         "precision_at_threshold": 0.07333473418785459,
+         "auroc": 0.8806875333009349,
+         "auprc_threshold_free": 0.15598354129357478
+        },
+        "hours_16_plus": {
+         "windows": 44881,
+         "sepsis_windows": 656,
+         "sensitivity": 0.7957317073170732,
+         "specificity": 0.8595816845675522,
+         "precision_at_threshold": 0.07754010695187166,
+         "auroc": 0.9116617835624371,
+         "auprc_threshold_free": 0.1930893218684011
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 1920,
+        "sepsis_patients": 106,
+        "non_sepsis_patients": 1814,
+        "flagged_before_onset": 0.9339622641509434,
+        "flagged_6h_before_onset": 0.8962264150943396,
+        "false_alert_rate_non_sepsis": 0.538037486218302,
+        "utility": 0.36275040968529415
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.779939007141667,
+         0.8900141738070378
+        ],
+        "specificity": [
+         0.7551165331479186,
+         0.7945141233835173
+        ],
+        "flagged_rate": [
+         0.8849472430224643,
+         0.9793867031348622
+        ],
+        "flagged_6h_rate": [
+         0.8332943925233646,
+         0.9468562465902891
+        ],
+        "false_alert_rate": [
+         0.5154670661224688,
+         0.5612585498572609
+        ],
+        "utility": [
+         0.25142200153908323,
+         0.45224717966912503
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 73220,
+         "sepsis_windows": 998,
+         "sensitivity": 0.8366733466933868,
+         "specificity": 0.774874691922129,
+         "precision_at_threshold": 0.04884754884754885,
+         "auroc": 0.8806875333009349,
+         "auprc_threshold_free": 0.15598354129357478
+        },
+        "hours_16_plus": {
+         "windows": 44881,
+         "sepsis_windows": 656,
+         "sensitivity": 0.9146341463414634,
+         "specificity": 0.7731147540983606,
+         "precision_at_threshold": 0.05642279480910288,
+         "auroc": 0.9116617835624371,
+         "auprc_threshold_free": 0.1930893218684011
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 1920,
+        "sepsis_patients": 106,
+        "non_sepsis_patients": 1814,
+        "flagged_before_onset": 0.8773584905660378,
+        "flagged_6h_before_onset": 0.7641509433962265,
+        "false_alert_rate_non_sepsis": 0.29713340683572215,
+        "utility": 0.4508611752115311
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.6366276305095883,
+         0.7827448731539699
+        ],
+        "specificity": [
+         0.8552840111528223,
+         0.8901378696063214
+        ],
+        "flagged_rate": [
+         0.8137213359920239,
+         0.9339871912870072
+        ],
+        "flagged_6h_rate": [
+         0.6810189299680056,
+         0.8469517468004151
+        ],
+        "false_alert_rate": [
+         0.2756474516760404,
+         0.31899798227616555
+        ],
+        "utility": [
+         0.3669002392517606,
+         0.5263558152772937
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 73220,
+         "sepsis_windows": 998,
+         "sensitivity": 0.7104208416833667,
+         "specificity": 0.8731134557337099,
+         "precision_at_threshold": 0.07181201255950573,
+         "auroc": 0.8806875333009349,
+         "auprc_threshold_free": 0.15598354129357478
+        },
+        "hours_16_plus": {
+         "windows": 44881,
+         "sepsis_windows": 656,
+         "sensitivity": 0.8033536585365854,
+         "specificity": 0.8554889768230639,
+         "precision_at_threshold": 0.07617808615206707,
+         "auroc": 0.9116617835624371,
+         "auprc_threshold_free": 0.1930893218684011
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 1920,
+        "sepsis_patients": 106,
+        "non_sepsis_patients": 1814,
+        "flagged_before_onset": 0.5754716981132075,
+        "flagged_6h_before_onset": 0.39622641509433965,
+        "false_alert_rate_non_sepsis": 0.047409040793825796,
+        "utility": 0.365750309354202
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.34066927963582627,
+         0.49953966005665723
+        ],
+        "specificity": [
+         0.956163199242805,
+         0.9778301380062004
+        ],
+        "flagged_rate": [
+         0.48671348542664605,
+         0.669862912735849
+        ],
+        "flagged_6h_rate": [
+         0.30391846612062545,
+         0.494949494949495
+        ],
+        "false_alert_rate": [
+         0.03803591615145214,
+         0.05715880697997278
+        ],
+        "utility": [
+         0.287505933865559,
+         0.43949244095646095
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 73220,
+         "sepsis_windows": 998,
+         "sensitivity": 0.4218436873747495,
+         "specificity": 0.9675168231286866,
+         "precision_at_threshold": 0.15215034333212865,
+         "auroc": 0.8806875333009349,
+         "auprc_threshold_free": 0.15598354129357478
+        },
+        "hours_16_plus": {
+         "windows": 44881,
+         "sepsis_windows": 656,
+         "sensitivity": 0.5487804878048781,
+         "specificity": 0.9544827586206897,
+         "precision_at_threshold": 0.15170670037926676,
+         "auroc": 0.9116617835624371,
+         "auprc_threshold_free": 0.1930893218684011
+        }
+       }
+      }
+     },
+     "test": {
+      "fa_15": {
+       "patient": {
+        "patients": 4000,
+        "sepsis_patients": 215,
+        "non_sepsis_patients": 3785,
+        "flagged_before_onset": 0.6651162790697674,
+        "flagged_6h_before_onset": 0.4883720930232558,
+        "false_alert_rate_non_sepsis": 0.14715984147952443,
+        "utility": 0.3369433719433719
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.43259082660300685,
+         0.5453481412336496
+        ],
+        "specificity": [
+         0.9163322188381673,
+         0.9382260905064529
+        ],
+        "flagged_rate": [
+         0.6036866359447005,
+         0.7301605758582502
+        ],
+        "flagged_6h_rate": [
+         0.4214937934620134,
+         0.560621521335807
+        ],
+        "false_alert_rate": [
+         0.13579913554228623,
+         0.15871754107048225
+        ],
+        "utility": [
+         0.2799057337307828,
+         0.3914809364703125
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 151723,
+         "sepsis_windows": 2055,
+         "sensitivity": 0.4856447688564477,
+         "specificity": 0.9275663468476896,
+         "precision_at_threshold": 0.08429766027536109,
+         "auroc": 0.8667978962943252,
+         "auprc_threshold_free": 0.12614776600836616
+        },
+        "hours_16_plus": {
+         "windows": 92597,
+         "sepsis_windows": 1366,
+         "sensitivity": 0.5666178623718887,
+         "specificity": 0.9069066435751005,
+         "precision_at_threshold": 0.08352217546131434,
+         "auroc": 0.880363296086858,
+         "auprc_threshold_free": 0.15227333554320682
+        }
+       }
+      },
+      "balanced": {
+       "patient": {
+        "patients": 4000,
+        "sepsis_patients": 215,
+        "non_sepsis_patients": 3785,
+        "flagged_before_onset": 0.8093023255813954,
+        "flagged_6h_before_onset": 0.6465116279069767,
+        "false_alert_rate_non_sepsis": 0.285336856010568,
+        "utility": 0.3626624839124837
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.5534941071404409,
+         0.6612003574644716
+        ],
+        "specificity": [
+         0.8719065000947228,
+         0.8960454096835269
+        ],
+        "flagged_rate": [
+         0.7612575075075075,
+         0.8590980113636364
+        ],
+        "flagged_6h_rate": [
+         0.5829035642128166,
+         0.7066744186046512
+        ],
+        "false_alert_rate": [
+         0.270434045920587,
+         0.30095423522734893
+        ],
+        "utility": [
+         0.3054135661613245,
+         0.4160269058492583
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 151723,
+         "sepsis_windows": 2055,
+         "sensitivity": 0.6058394160583942,
+         "specificity": 0.8839230830905738,
+         "precision_at_threshold": 0.06687077022236546,
+         "auroc": 0.8667978962943252,
+         "auprc_threshold_free": 0.12614776600836616
+        },
+        "hours_16_plus": {
+         "windows": 92597,
+         "sepsis_windows": 1366,
+         "sensitivity": 0.677891654465593,
+         "specificity": 0.8674792559546646,
+         "precision_at_threshold": 0.07114320835894283,
+         "auroc": 0.880363296086858,
+         "auprc_threshold_free": 0.15227333554320682
+        }
+       }
+      },
+      "high_sensitivity": {
+       "patient": {
+        "patients": 4000,
+        "sepsis_patients": 215,
+        "non_sepsis_patients": 3785,
+        "flagged_before_onset": 0.9720930232558139,
+        "flagged_6h_before_onset": 0.8744186046511628,
+        "false_alert_rate_non_sepsis": 0.5511228533685602,
+        "utility": 0.32888674388674455
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.7701134718256043,
+         0.8497564828556774
+        ],
+        "specificity": [
+         0.7622838566718068,
+         0.7897658460634868
+        ],
+        "flagged_rate": [
+         0.9493538416249632,
+         0.9910333831589436
+        ],
+        "flagged_6h_rate": [
+         0.8297843114332476,
+         0.9155135835936119
+        ],
+        "false_alert_rate": [
+         0.5360499163997852,
+         0.5664207326271622
+        ],
+        "utility": [
+         0.25279545568424977,
+         0.39425665942480903
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 151723,
+         "sepsis_windows": 2055,
+         "sensitivity": 0.810705596107056,
+         "specificity": 0.7759040008552263,
+         "precision_at_threshold": 0.04732147929330228,
+         "auroc": 0.8667978962943252,
+         "auprc_threshold_free": 0.12614776600836616
+        },
+        "hours_16_plus": {
+         "windows": 92597,
+         "sepsis_windows": 1366,
+         "sensitivity": 0.8323572474377745,
+         "specificity": 0.7784305773256898,
+         "precision_at_threshold": 0.05325277504566531,
+         "auroc": 0.880363296086858,
+         "auprc_threshold_free": 0.15227333554320682
+        }
+       }
+      },
+      "sens_70": {
+       "patient": {
+        "patients": 4000,
+        "sepsis_patients": 215,
+        "non_sepsis_patients": 3785,
+        "flagged_before_onset": 0.8325581395348837,
+        "flagged_6h_before_onset": 0.6697674418604651,
+        "false_alert_rate_non_sepsis": 0.3011889035667107,
+        "utility": 0.3660456885456885
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.569804864405159,
+         0.6736366783599969
+        ],
+        "specificity": [
+         0.8666108764954535,
+         0.8910700924067163
+        ],
+        "flagged_rate": [
+         0.784037558685446,
+         0.881584928229665
+        ],
+        "flagged_6h_rate": [
+         0.6073207262118725,
+         0.7290806816668886
+        ],
+        "false_alert_rate": [
+         0.28567539246376195,
+         0.31694696491361757
+        ],
+        "utility": [
+         0.30922070089471826,
+         0.4195452692556743
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 151723,
+         "sepsis_windows": 2055,
+         "sensitivity": 0.6209245742092457,
+         "specificity": 0.87874495550151,
+         "precision_at_threshold": 0.06569192751235585,
+         "auroc": 0.8667978962943252,
+         "auprc_threshold_free": 0.12614776600836616
+        },
+        "hours_16_plus": {
+         "windows": 92597,
+         "sepsis_windows": 1366,
+         "sensitivity": 0.6903367496339677,
+         "specificity": 0.8632153544299634,
+         "precision_at_threshold": 0.07025778572492922,
+         "auroc": 0.880363296086858,
+         "auprc_threshold_free": 0.15227333554320682
+        }
+       }
+      },
+      "low_false_alert": {
+       "patient": {
+        "patients": 4000,
+        "sepsis_patients": 215,
+        "non_sepsis_patients": 3785,
+        "flagged_before_onset": 0.4418604651162791,
+        "flagged_6h_before_onset": 0.3302325581395349,
+        "false_alert_rate_non_sepsis": 0.05046235138705416,
+        "utility": 0.2610505148005147
+       },
+       "patient_ci95": {
+        "sensitivity": [
+         0.2756448730760156,
+         0.38098839341280855
+        ],
+        "specificity": [
+         0.9594279347251607,
+         0.9745038826197078
+        ],
+        "flagged_rate": [
+         0.3800882352941176,
+         0.5097160194174757
+        ],
+        "flagged_6h_rate": [
+         0.27124938514510577,
+         0.3917598992502343
+        ],
+        "false_alert_rate": [
+         0.04323501534573027,
+         0.05741495627770149
+        ],
+        "utility": [
+         0.21488627861102202,
+         0.31196335347987386
+        ]
+       },
+       "hourly": {
+        "all_hours": {
+         "windows": 151723,
+         "sepsis_windows": 2055,
+         "sensitivity": 0.32408759124087594,
+         "specificity": 0.9670804714434615,
+         "precision_at_threshold": 0.11907741820132309,
+         "auroc": 0.8667978962943252,
+         "auprc_threshold_free": 0.12614776600836616
+        },
+        "hours_16_plus": {
+         "windows": 92597,
+         "sepsis_windows": 1366,
+         "sensitivity": 0.4143484626647145,
+         "specificity": 0.9525380627199088,
+         "precision_at_threshold": 0.1156045751633987,
+         "auroc": 0.880363296086858,
+         "auprc_threshold_free": 0.15227333554320682
+        }
+       }
+      }
+     }
+    }
+   },
+   "pooled": {
+    "val": {
+     "fa_15": {
+      "patient": {
+       "patients": 6454,
+       "sepsis_patients": 443,
+       "non_sepsis_patients": 6011,
+       "flagged_before_onset": 0.6027088036117382,
+       "flagged_6h_before_onset": 0.4853273137697517,
+       "false_alert_rate_non_sepsis": 0.14872733322242554,
+       "utility": 0.35286560576141335
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.4241788224341641,
+        0.5027680013847219
+       ],
+       "specificity": [
+        0.9197937556425012,
+        0.937867323301962
+       ],
+       "flagged_rate": [
+        0.5575980206995543,
+        0.6474986677324807
+       ],
+       "flagged_6h_rate": [
+        0.43908045977011495,
+        0.5289855072463768
+       ],
+       "false_alert_rate": [
+        0.14005382455141704,
+        0.15774731037975565
+       ],
+       "utility": [
+        0.3169141881897161,
+        0.39093330469870724
+       ]
+      }
+     },
+     "balanced": {
+      "patient": {
+       "patients": 6454,
+       "sepsis_patients": 443,
+       "non_sepsis_patients": 6011,
+       "flagged_before_onset": 0.7990970654627539,
+       "flagged_6h_before_onset": 0.6659142212189616,
+       "false_alert_rate_non_sepsis": 0.33438695724505074,
+       "utility": 0.4119022728152723
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.6036053797583095,
+        0.6796662145705034
+       ],
+       "specificity": [
+        0.8493481756993831,
+        0.8697306242524483
+       ],
+       "flagged_rate": [
+        0.7636702665819628,
+        0.8370970173074195
+       ],
+       "flagged_6h_rate": [
+        0.6235729074238391,
+        0.7089874394427297
+       ],
+       "false_alert_rate": [
+        0.3224192887657711,
+        0.3460725591110729
+       ],
+       "utility": [
+        0.3749894500667704,
+        0.4505051814855256
+       ]
+      }
+     },
+     "high_sensitivity": {
+      "patient": {
+       "patients": 6454,
+       "sepsis_patients": 443,
+       "non_sepsis_patients": 6011,
+       "flagged_before_onset": 0.945823927765237,
+       "flagged_6h_before_onset": 0.8826185101580135,
+       "false_alert_rate_non_sepsis": 0.6261853269006821,
+       "utility": 0.33308785379641676
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.7700034712533176,
+        0.8311351819108804
+       ],
+       "specificity": [
+        0.7111286002528834,
+        0.7329174693753878
+       ],
+       "flagged_rate": [
+        0.924751557061733,
+        0.965199229827275
+       ],
+       "flagged_6h_rate": [
+        0.8503199217788348,
+        0.9118441405136972
+       ],
+       "false_alert_rate": [
+        0.6135139127718101,
+        0.638115162831781
+       ],
+       "utility": [
+        0.28666900012610175,
+        0.3817509390522395
+       ]
+      }
+     },
+     "sens_70": {
+      "patient": {
+       "patients": 6454,
+       "sepsis_patients": 443,
+       "non_sepsis_patients": 6011,
+       "flagged_before_onset": 0.8465011286681715,
+       "flagged_6h_before_onset": 0.7246049661399548,
+       "false_alert_rate_non_sepsis": 0.41673598402927964,
+       "utility": 0.40452007588957417
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.6680659543307975,
+        0.7382596840189037
+       ],
+       "specificity": [
+        0.8095930559774038,
+        0.8307460982056755
+       ],
+       "flagged_rate": [
+        0.8150498798514527,
+        0.881328125
+       ],
+       "flagged_6h_rate": [
+        0.6833322942643392,
+        0.7636814672988087
+       ],
+       "false_alert_rate": [
+        0.4044385552432234,
+        0.428647708426624
+       ],
+       "utility": [
+        0.365925330373986,
+        0.44606606327827464
+       ]
+      }
+     },
+     "low_false_alert": {
+      "patient": {
+       "patients": 6454,
+       "sepsis_patients": 443,
+       "non_sepsis_patients": 6011,
+       "flagged_before_onset": 0.41309255079006774,
+       "flagged_6h_before_onset": 0.327313769751693,
+       "false_alert_rate_non_sepsis": 0.04891033105972384,
+       "utility": 0.27799434700120046
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.2920075927149007,
+        0.36813631662423424
+       ],
+       "specificity": [
+        0.9592689354582613,
+        0.9734382390374496
+       ],
+       "flagged_rate": [
+        0.3688802816901408,
+        0.45998060693216886
+       ],
+       "flagged_6h_rate": [
+        0.2835804494013449,
+        0.36977146583781983
+       ],
+       "false_alert_rate": [
+        0.043478080521710274,
+        0.054518399996930776
+       ],
+       "utility": [
+        0.24411378272290227,
+        0.3130706207527986
+       ]
+      }
+     }
+    },
+    "lock": {
+     "fa_15": {
+      "patient": {
+       "patients": 3872,
+       "sepsis_patients": 265,
+       "non_sepsis_patients": 3607,
+       "flagged_before_onset": 0.660377358490566,
+       "flagged_6h_before_onset": 0.5169811320754717,
+       "false_alert_rate_non_sepsis": 0.15164957028001108,
+       "utility": 0.4004364580056622
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.47035786214372166,
+        0.5769649000833406
+       ],
+       "specificity": [
+        0.9088815401779009,
+        0.9318050307341824
+       ],
+       "flagged_rate": [
+        0.6043154663126452,
+        0.7138388928005631
+       ],
+       "flagged_6h_rate": [
+        0.45659218801721285,
+        0.5725490196078431
+       ],
+       "false_alert_rate": [
+        0.13954399316013913,
+        0.163393299479338
+       ],
+       "utility": [
+        0.3455126280445191,
+        0.44808459094207315
+       ]
+      }
+     },
+     "balanced": {
+      "patient": {
+       "patients": 3872,
+       "sepsis_patients": 265,
+       "non_sepsis_patients": 3607,
+       "flagged_before_onset": 0.8150943396226416,
+       "flagged_6h_before_onset": 0.6981132075471698,
+       "false_alert_rate_non_sepsis": 0.3196562240088716,
+       "utility": 0.4205633322847853
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.6185860057450966,
+        0.7147312533098718
+       ],
+       "specificity": [
+        0.8372214619174136,
+        0.8636640502518105
+       ],
+       "flagged_rate": [
+        0.7667980698054442,
+        0.858378272731624
+       ],
+       "flagged_6h_rate": [
+        0.6479985018726592,
+        0.7500232342007435
+       ],
+       "false_alert_rate": [
+        0.3042378269227922,
+        0.3343575483174435
+       ],
+       "utility": [
+        0.3700376136613164,
+        0.4725968466216457
+       ]
+      }
+     },
+     "high_sensitivity": {
+      "patient": {
+       "patients": 3872,
+       "sepsis_patients": 265,
+       "non_sepsis_patients": 3607,
+       "flagged_before_onset": 0.9433962264150944,
+       "flagged_6h_before_onset": 0.8981132075471698,
+       "false_alert_rate_non_sepsis": 0.6099251455503188,
+       "utility": 0.34465109573241226
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.7888241414752438,
+        0.8626980337078651
+       ],
+       "specificity": [
+        0.7020410695189653,
+        0.7306184942010798
+       ],
+       "flagged_rate": [
+        0.9140802506569637,
+        0.9698308235903508
+       ],
+       "flagged_6h_rate": [
+        0.8641789379741186,
+        0.9343692456192456
+       ],
+       "false_alert_rate": [
+        0.5936957770258582,
+        0.6249042876936985
+       ],
+       "utility": [
+        0.2762705130493286,
+        0.40557496062177534
+       ]
+      }
+     },
+     "sens_70": {
+      "patient": {
+       "patients": 3872,
+       "sepsis_patients": 265,
+       "non_sepsis_patients": 3607,
+       "flagged_before_onset": 0.8641509433962264,
+       "flagged_6h_before_onset": 0.7509433962264151,
+       "false_alert_rate_non_sepsis": 0.40144164125311893,
+       "utility": 0.4063620635419947
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.6761871526890271,
+        0.7662695304129186
+       ],
+       "specificity": [
+        0.7970752244636305,
+        0.8241774207228656
+       ],
+       "flagged_rate": [
+        0.8235131321901454,
+        0.9054576667967226
+       ],
+       "flagged_6h_rate": [
+        0.6987821977565435,
+        0.8015588320416761
+       ],
+       "false_alert_rate": [
+        0.3852333442303954,
+        0.41656188883722756
+       ],
+       "utility": [
+        0.35388025698808523,
+        0.460509037349062
+       ]
+      }
+     },
+     "low_false_alert": {
+      "patient": {
+       "patients": 3872,
+       "sepsis_patients": 265,
+       "non_sepsis_patients": 3607,
+       "flagged_before_onset": 0.4981132075471698,
+       "flagged_6h_before_onset": 0.4,
+       "false_alert_rate_non_sepsis": 0.04297199889104519,
+       "utility": 0.32593713956170706
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.3252674660972429,
+        0.43183002776835167
+       ],
+       "specificity": [
+        0.9528687097554848,
+        0.9701574727809519
+       ],
+       "flagged_rate": [
+        0.4422120881024397,
+        0.5572534170111336
+       ],
+       "flagged_6h_rate": [
+        0.3395362361831012,
+        0.45801943095072867
+       ],
+       "false_alert_rate": [
+        0.03675962631165908,
+        0.049199151919726264
+       ],
+       "utility": [
+        0.2755475395026112,
+        0.3737264823729708
+       ]
+      }
+     }
+    },
+    "test": {
+     "fa_15": {
+      "patient": {
+       "patients": 8067,
+       "sepsis_patients": 579,
+       "non_sepsis_patients": 7488,
+       "flagged_before_onset": 0.5751295336787565,
+       "flagged_6h_before_onset": 0.4680483592400691,
+       "false_alert_rate_non_sepsis": 0.14650106837606838,
+       "utility": 0.29992996700140184
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.37220200368879947,
+        0.4447869609623428
+       ],
+       "specificity": [
+        0.9207647004379406,
+        0.9362279497017597
+       ],
+       "flagged_rate": [
+        0.5361915546464057,
+        0.6174545992893802
+       ],
+       "flagged_6h_rate": [
+        0.4299044925397606,
+        0.5111521265432191
+       ],
+       "false_alert_rate": [
+        0.1379622971897176,
+        0.15442530606672894
+       ],
+       "utility": [
+        0.2668130286899662,
+        0.3355383787493915
+       ]
+      }
+     },
+     "balanced": {
+      "patient": {
+       "patients": 8067,
+       "sepsis_patients": 579,
+       "non_sepsis_patients": 7488,
+       "flagged_before_onset": 0.7858376511226253,
+       "flagged_6h_before_onset": 0.6580310880829016,
+       "false_alert_rate_non_sepsis": 0.31690705128205127,
+       "utility": 0.36933741661325414
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.5442741264095319,
+        0.6135334962181735
+       ],
+       "specificity": [
+        0.8534372488623456,
+        0.8712052680804694
+       ],
+       "flagged_rate": [
+        0.751693209994278,
+        0.820250502089779
+       ],
+       "flagged_6h_rate": [
+        0.6187924056934253,
+        0.6983070626540486
+       ],
+       "false_alert_rate": [
+        0.30622049723111827,
+        0.3274514683977443
+       ],
+       "utility": [
+        0.3333096274903669,
+        0.4035239270905543
+       ]
+      }
+     },
+     "high_sensitivity": {
+      "patient": {
+       "patients": 8067,
+       "sepsis_patients": 579,
+       "non_sepsis_patients": 7488,
+       "flagged_before_onset": 0.9516407599309153,
+       "flagged_6h_before_onset": 0.8652849740932642,
+       "false_alert_rate_non_sepsis": 0.6137820512820513,
+       "utility": 0.36377928922441755
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.7627520140258119,
+        0.8185843782203872
+       ],
+       "specificity": [
+        0.7194232854683568,
+        0.7382774472914321
+       ],
+       "flagged_rate": [
+        0.9334635325008095,
+        0.9683686867362077
+       ],
+       "flagged_6h_rate": [
+        0.8354571296587818,
+        0.8945666197513488
+       ],
+       "false_alert_rate": [
+        0.6022581465090071,
+        0.624951321395287
+       ],
+       "utility": [
+        0.3194229033028458,
+        0.40159332337198894
+       ]
+      }
+     },
+     "sens_70": {
+      "patient": {
+       "patients": 8067,
+       "sepsis_patients": 579,
+       "non_sepsis_patients": 7488,
+       "flagged_before_onset": 0.8583765112262521,
+       "flagged_6h_before_onset": 0.7322970639032815,
+       "false_alert_rate_non_sepsis": 0.4033119658119658,
+       "utility": 0.38881133822377556
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.6283958617465336,
+        0.6934727618965724
+       ],
+       "specificity": [
+        0.8148731179567762,
+        0.833414125498773
+       ],
+       "flagged_rate": [
+        0.8303232445681857,
+        0.8864454816599272
+       ],
+       "flagged_6h_rate": [
+        0.6964840106595602,
+        0.7705834341800493
+       ],
+       "false_alert_rate": [
+        0.39157709733077384,
+        0.4146520684581177
+       ],
+       "utility": [
+        0.3493168382878517,
+        0.42567084111209674
+       ]
+      }
+     },
+     "low_false_alert": {
+      "patient": {
+       "patients": 8067,
+       "sepsis_patients": 579,
+       "non_sepsis_patients": 7488,
+       "flagged_before_onset": 0.38341968911917096,
+       "flagged_6h_before_onset": 0.3160621761658031,
+       "false_alert_rate_non_sepsis": 0.050213675213675216,
+       "utility": 0.2235744130285123
+      },
+      "patient_ci95": {
+       "sensitivity": [
+        0.24210309175151118,
+        0.3065343505709669
+       ],
+       "specificity": [
+        0.9601285115771088,
+        0.9714401781893154
+       ],
+       "flagged_rate": [
+        0.34666500829187397,
+        0.42105263157894735
+       ],
+       "flagged_6h_rate": [
+        0.28028209764918627,
+        0.3534786728649494
+       ],
+       "false_alert_rate": [
+        0.04527214789669862,
+        0.05474787661133354
+       ],
+       "utility": [
+        0.19533813829284571,
+        0.25347034207633035
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
