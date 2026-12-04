@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from phase3.stage2_eval import evaluate, patients_from_rows
+from phase3.stage2_eval import evaluate, patients_from_rows, per_patient_flags
+from sklearn.metrics import average_precision_score, roc_auc_score
 from phase3.utility import normalized_utility, patient_utility
 
 
@@ -29,6 +30,36 @@ def evaluate_plus(cohorts: dict, scores: dict) -> dict:
     r["_flags"]["w12"] = np.array(w12)
     r["_flags"]["u"] = np.array([obs, best, none])            # per patient, same order as the other flags
     return r
+
+
+def evaluate_fixed(cohorts: dict, scores: dict, thr: dict) -> dict:
+    """Metrics at thresholds fixed beforehand (thr[h]); nothing is chosen on these patients."""
+    fl, w12, obs, best, none, out = [], [], [], [], [], {"hospitals": {}}
+    for h in cohorts:
+        c = cohorts[h]; ps = patients_from_rows(c["y"], c["pid"], c["hour"], scores[h])
+        f = per_patient_flags(ps, thr[h]); fl.append(f)
+        wh = []
+        for q in ps:
+            a = np.nan_to_num(q.score, nan=-1) >= thr[h]
+            if q.septic:
+                wh.append(bool(a[max(q.onset - 12, 0):q.onset].any()))
+            obs.append(patient_utility(q.y, a)); best.append(q.best_u); none.append(q.none_u)
+        w12 += wh
+        y = c["y"].astype(bool); a = scores[h] >= thr[h]
+        out["hospitals"][h] = {"threshold": float(thr[h]), "det_fa15": float(f[0][f[3]].mean()), "det6_fa15": float(f[1][f[3]].mean()),
+                               "fa_rate": float(f[2][~f[3]].mean()), "det12w_fa15": float(np.mean(wh)),
+                               "sepsis_patients": int(f[3].sum()), "non_sepsis_patients": int((~f[3]).sum()),
+                               "auroc": float(roc_auc_score(y, scores[h])), "auprc": float(average_precision_score(y, scores[h])),
+                               "hourly_sensitivity": float(a[y].mean()), "hourly_specificity": float((~a[~y]).mean()),
+                               "hourly_precision": float(a[y].sum() / max(a.sum(), 1))}
+    flag, flag6, fa, sep = (np.concatenate([f[i] for f in fl]) for i in range(4))
+    y = np.concatenate([cohorts[h]["y"] for h in cohorts]).astype(bool); p = np.concatenate([scores[h] for h in cohorts])
+    out.update({"det_fa15": float(flag[sep].mean()), "det6_fa15": float(flag6[sep].mean()), "fa_rate": float(fa[~sep].mean()),
+                "det12w_fa15": float(np.mean(w12)), "utility_fa15": normalized_utility(np.array(obs), np.array(best), np.array(none)),
+                "auroc": float(roc_auc_score(y, p)), "auprc": float(average_precision_score(y, p)),
+                "sepsis_patients": int(sep.sum()), "non_sepsis_patients": int((~sep).sum())})
+    out["_flags"] = {"flag": flag, "flag6": flag6, "fa": fa, "sep": sep, "w12": np.array(w12), "u": np.array([obs, best, none])}
+    return out
 
 
 def paired(base: dict, new: dict, n=2000, seed=3) -> dict:

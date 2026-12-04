@@ -1,0 +1,9 @@
+{"registered": "2026-12-04, before dev_confirm was opened",
+ "proposed": "Phase-III ensemble with the LightGBM member trained with patient-balanced weights",
+ "reference": "Phase-III ensemble recipe, LightGBM with current labels; both retrained on train_dev",
+ "thresholds": "per hospital, FA-15 on cross-fitted validation scores; not re-chosen on dev_confirm",
+ "accept_if_all": ["paired patient-bootstrap 95% CI of the utility difference (proposed - reference) above 0",
+                   "lower 95% bound of the DET@FA15 difference above -0.03 (non-inferiority, 3 points)",
+                   "mean false-alert-rate increase at most 0.02"],
+ "det_noninferiority_margin": 0.03, "max_false_alert_increase": 0.02,
+ "scored": "once; phase4.confirm refuses a second run"}
