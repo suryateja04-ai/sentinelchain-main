@@ -27,6 +27,7 @@ def evaluate_plus(cohorts: dict, scores: dict) -> dict:
     r["det12w_fa15"] = float(np.mean(w12))
     r["utility_fa15"] = normalized_utility(np.array(obs), np.array(best), np.array(none))
     r["_flags"]["w12"] = np.array(w12)
+    r["_flags"]["u"] = np.array([obs, best, none])            # per patient, same order as the other flags
     return r
 
 
@@ -43,6 +44,11 @@ def paired(base: dict, new: dict, n=2000, seed=3) -> dict:
             j = s if ix is idx_s else q
             d[k].append(fn[f][j].mean() - fb[f][j].mean())
         d["det12w_fa15"].append(fn["w12"][w].mean() - fb["w12"][w].mean())
+    if "u" in fb and "u" in fn:                                # normalised utility, whole patients resampled
+        rng = np.random.default_rng(seed + 1); allp = np.arange(fb["u"].shape[1]); d["utility_fa15"] = []
+        nu = lambda u, j: (u[0, j].sum() - u[2, j].sum()) / (u[1, j].sum() - u[2, j].sum())
+        for _ in range(n):
+            j = rng.choice(allp, len(allp)); d["utility_fa15"].append(nu(fn["u"], j) - nu(fb["u"], j))
     return {k: {"mean": float(np.mean(v)), "ci95": [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]} for k, v in d.items()}
 
 
