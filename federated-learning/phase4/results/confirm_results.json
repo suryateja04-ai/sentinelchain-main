@@ -1,0 +1,325 @@
+{
+ "rule": {
+  "registered": "2026-12-04, before dev_confirm was opened",
+  "proposed": "Phase-III ensemble with the LightGBM member trained with patient-balanced weights",
+  "reference": "Phase-III ensemble recipe, LightGBM with current labels; both retrained on train_dev",
+  "thresholds": "per hospital, FA-15 on cross-fitted validation scores; not re-chosen on dev_confirm",
+  "accept_if_all": [
+   "paired patient-bootstrap 95% CI of the utility difference (proposed - reference) above 0",
+   "lower 95% bound of the DET@FA15 difference above -0.03 (non-inferiority, 3 points)",
+   "mean false-alert-rate increase at most 0.02"
+  ],
+  "det_noninferiority_margin": 0.03,
+  "max_false_alert_increase": 0.02,
+  "scored": "once; phase4.confirm refuses a second run"
+ },
+ "network_rounds": {
+  "lstm": {
+   "best_round": 5,
+   "round_auroc": [
+    0.7693499487390698,
+    0.7824850928839173,
+    0.7899110216913816,
+    0.7911763287055286,
+    0.7944821003332597
+   ],
+   "accepted": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "trf": {
+   "best_round": 2,
+   "round_auroc": [
+    0.7553296478042548,
+    0.7910874929278913,
+    0.7775034285098086,
+    0.7909753462192595,
+    0.7785147174931842
+   ],
+   "accepted": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "lightgbm_reproducibility": {
+  "lgbm_base": {
+   "A": 0.0,
+   "B": 0.0
+  },
+  "lgbm_pbal": {
+   "A": 0.0,
+   "B": 0.0
+  }
+ },
+ "systems": {
+  "reference": {
+   "members": [
+    "xgb5",
+    "lgbm_base",
+    "lstm",
+    "trf"
+   ],
+   "thresholds": {
+    "A": 0.05038846180112841,
+    "B": 0.044240328439164166
+   },
+   "weights": {
+    "A": {
+     "xgb5": 0.4097296267289024,
+     "lgbm_base": 0.42806789959021324,
+     "lstm": 0.09083376530742525,
+     "trf": 0.0713687083734592
+    },
+    "B": {
+     "xgb5": 0.49925910722946554,
+     "lgbm_base": 0.16167759061333087,
+     "lstm": 0.28191144757896697,
+     "trf": 0.057151854578236516
+    }
+   },
+   "validation_cross_fitted": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.05038846180112841,
+      "det_fa15": 0.549618320610687,
+      "det6_fa15": 0.46946564885496184,
+      "fa_rate": 0.14739304812834225,
+      "det12w_fa15": 0.48091603053435117,
+      "sepsis_patients": 262,
+      "non_sepsis_patients": 2992,
+      "auroc": 0.8136153969437921,
+      "auprc": 0.11167993307232085,
+      "hourly_sensitivity": 0.41328560063643593,
+      "hourly_specificity": 0.9304540456632818,
+      "hourly_precision": 0.10776890364070117
+     },
+     "B": {
+      "threshold": 0.044240328439164166,
+      "det_fa15": 0.6850828729281768,
+      "det6_fa15": 0.49171270718232046,
+      "fa_rate": 0.14938721430937396,
+      "det12w_fa15": 0.6298342541436464,
+      "sepsis_patients": 181,
+      "non_sepsis_patients": 3019,
+      "auroc": 0.8615897742705237,
+      "auprc": 0.11696014409398248,
+      "hourly_sensitivity": 0.5361305361305362,
+      "hourly_specificity": 0.9244554636670715,
+      "hourly_precision": 0.092
+     }
+    },
+    "det_fa15": 0.6049661399548533,
+    "det6_fa15": 0.4785553047404063,
+    "fa_rate": 0.14839460988188322,
+    "det12w_fa15": 0.5417607223476298,
+    "utility_fa15": 0.35196035157006234,
+    "auroc": 0.8384350831176485,
+    "auprc": 0.11379249642930776,
+    "sepsis_patients": 443,
+    "non_sepsis_patients": 6011
+   },
+   "dev_confirm": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.05038846180112841,
+      "det_fa15": 0.5652173913043478,
+      "det6_fa15": 0.4927536231884058,
+      "fa_rate": 0.16107823800131493,
+      "det12w_fa15": 0.5289855072463768,
+      "sepsis_patients": 138,
+      "non_sepsis_patients": 1521,
+      "auroc": 0.8107414184331805,
+      "auprc": 0.1233966013749574,
+      "hourly_sensitivity": 0.4381598793363499,
+      "hourly_specificity": 0.9247927109934109,
+      "hourly_precision": 0.1085575485799701
+     },
+     "B": {
+      "threshold": 0.044240328439164166,
+      "det_fa15": 0.6354166666666666,
+      "det6_fa15": 0.4791666666666667,
+      "fa_rate": 0.14388020833333334,
+      "det12w_fa15": 0.5833333333333334,
+      "sepsis_patients": 96,
+      "non_sepsis_patients": 1536,
+      "auroc": 0.8466415200356977,
+      "auprc": 0.10892931600124571,
+      "hourly_sensitivity": 0.48253275109170307,
+      "hourly_specificity": 0.9218510774904104,
+      "hourly_precision": 0.08518018886105222
+     }
+    },
+    "det_fa15": 0.594017094017094,
+    "det6_fa15": 0.48717948717948717,
+    "fa_rate": 0.15243702976774615,
+    "det12w_fa15": 0.5512820512820513,
+    "utility_fa15": 0.34278008420067824,
+    "auroc": 0.8279988989195299,
+    "auprc": 0.11389029931993853,
+    "sepsis_patients": 234,
+    "non_sepsis_patients": 3057
+   }
+  },
+  "proposed": {
+   "members": [
+    "xgb5",
+    "lgbm_pbal",
+    "lstm",
+    "trf"
+   ],
+   "thresholds": {
+    "A": 0.04714685711904393,
+    "B": 0.046175358118190984
+   },
+   "weights": {
+    "A": {
+     "xgb5": 0.1407162968347555,
+     "lgbm_pbal": 0.7180773237806184,
+     "lstm": 0.08961779537158025,
+     "trf": 0.05158858401304591
+    },
+    "B": {
+     "xgb5": 0.3408904600197278,
+     "lgbm_pbal": 0.34341940425386613,
+     "lstm": 0.2692764715070857,
+     "trf": 0.046413664219320416
+    }
+   },
+   "validation_cross_fitted": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.04714685711904393,
+      "det_fa15": 0.5534351145038168,
+      "det6_fa15": 0.4847328244274809,
+      "fa_rate": 0.1497326203208556,
+      "det12w_fa15": 0.5,
+      "sepsis_patients": 262,
+      "non_sepsis_patients": 2992,
+      "auroc": 0.8174493790725628,
+      "auprc": 0.11299382568559715,
+      "hourly_sensitivity": 0.4594272076372315,
+      "hourly_specificity": 0.925004850915206,
+      "hourly_precision": 0.11072763876905378
+     },
+     "B": {
+      "threshold": 0.046175358118190984,
+      "det_fa15": 0.6740331491712708,
+      "det6_fa15": 0.49171270718232046,
+      "fa_rate": 0.14905597880092747,
+      "det12w_fa15": 0.6298342541436464,
+      "sepsis_patients": 181,
+      "non_sepsis_patients": 3019,
+      "auroc": 0.8620864145505559,
+      "auprc": 0.11368018796666343,
+      "hourly_sensitivity": 0.5506993006993007,
+      "hourly_specificity": 0.9221175765845216,
+      "hourly_precision": 0.0916941587424801
+     }
+    },
+    "det_fa15": 0.6027088036117382,
+    "det6_fa15": 0.48758465011286684,
+    "fa_rate": 0.14939277990351024,
+    "det12w_fa15": 0.5530474040632054,
+    "utility_fa15": 0.3803376311611879,
+    "auroc": 0.8409478982423834,
+    "auprc": 0.11315575342331173,
+    "sepsis_patients": 443,
+    "non_sepsis_patients": 6011
+   },
+   "dev_confirm": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.04714685711904393,
+      "det_fa15": 0.5797101449275363,
+      "det6_fa15": 0.4782608695652174,
+      "fa_rate": 0.15976331360946747,
+      "det12w_fa15": 0.5652173913043478,
+      "sepsis_patients": 138,
+      "non_sepsis_patients": 1521,
+      "auroc": 0.8127630119920415,
+      "auprc": 0.12607616690784196,
+      "hourly_sensitivity": 0.4856711915535445,
+      "hourly_specificity": 0.9181090198303856,
+      "hourly_precision": 0.11029285836615858
+     },
+     "B": {
+      "threshold": 0.046175358118190984,
+      "det_fa15": 0.65625,
+      "det6_fa15": 0.4895833333333333,
+      "fa_rate": 0.14908854166666666,
+      "det12w_fa15": 0.6041666666666666,
+      "sepsis_patients": 96,
+      "non_sepsis_patients": 1536,
+      "auroc": 0.8487946245284108,
+      "auprc": 0.11187464156680618,
+      "hourly_sensitivity": 0.4923580786026201,
+      "hourly_specificity": 0.9181963353802084,
+      "hourly_precision": 0.08321033210332103
+     }
+    },
+    "det_fa15": 0.6111111111111112,
+    "det6_fa15": 0.4829059829059829,
+    "fa_rate": 0.1543997383055283,
+    "det12w_fa15": 0.5811965811965812,
+    "utility_fa15": 0.36726113904806457,
+    "auroc": 0.8298496871933094,
+    "auprc": 0.11770011605326178,
+    "sepsis_patients": 234,
+    "non_sepsis_patients": 3057
+   }
+  }
+ },
+ "proposed_minus_reference_dev_confirm": {
+  "det_fa15": {
+   "mean": 0.017141025641025643,
+   "ci95": [
+    -0.012820512820512775,
+    0.047008547008547064
+   ]
+  },
+  "det6_fa15": {
+   "mean": -0.004096153846153847,
+   "ci95": [
+    -0.03418803418803418,
+    0.02564102564102566
+   ]
+  },
+  "fa_rate": {
+   "mean": 0.001904154399738306,
+   "ci95": [
+    -0.0045796532548249835,
+    0.008505070330389275
+   ]
+  },
+  "det12w_fa15": {
+   "mean": 0.02986324786324786,
+   "ci95": [
+    0.004273504273504258,
+    0.05555555555555558
+   ]
+  },
+  "utility_fa15": {
+   "mean": 0.02439009242071129,
+   "ci95": [
+    0.008764328802410185,
+    0.04242223361334989
+   ]
+  }
+ },
+ "decision": {
+  "criteria": {
+   "utility_ci_above_zero": true,
+   "det_noninferior": true,
+   "false_alert_increase_within_limit": true
+  },
+  "proposed_accepted": true
+ }
+}

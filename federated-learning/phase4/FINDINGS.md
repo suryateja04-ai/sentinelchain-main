@@ -11,7 +11,7 @@ sepsis, 6,011 non-sepsis; cross-fitted scores); lockbox and test replicate the p
 | Rank | Cause | Evidence (validation) |
 |---|---|---|
 | 1 | **Short history before onset** – sepsis in the first 24 h, including patients already positive at their first recorded hour | 174 of 443 sepsis patients have onset ≤ 24 h; only 30–38% of them are flagged vs 90% when onset is after 48 h; ≈ 113 of the 176 misses. Adjusted odds of a miss: left-censored ×4.0 [2.1–7.4], onset ≤ 12 h ×4.7 [2.3–9.3] |
-| 2 | **One threshold for every ICU hour** | sepsis-hour sensitivity is 14–26% in hours 1–24 vs 64% after hour 24; meanwhile 469 of 894 false-alert patients get their first alert in hours 1–6 and false alerts rise with stay length (5% ≤ 24 h, 14% 25–48 h, 29% 49–96 h, 100% > 96 h) |
+| 2 | **One threshold for every ICU hour** | sepsis-hour sensitivity is 0% in hour 1 and 14–26% in hours 2–24 vs 64% after hour 24; meanwhile 469 of 894 false-alert patients get their first alert in hours 1–6 and false alerts rise with stay length (5% ≤ 24 h, 14% 25–48 h, 29% 49–96 h, 100% > 96 h) |
 | 3 | **Near misses** | 107 of 176 missed patients reached 50–100% of the threshold before onset (recoverable by aggregation / threshold design); 69 never exceeded 50% |
 | 4 | **Hospital heterogeneity** | detection A 53.8% vs B 69.6%; adjusted odds of a miss at B ×0.37 [0.23–0.60] |
 | 5 | **Sparse laboratory data** | < 10 lab values per day: 21% detected (29 patients); odds of a miss ×0.69 per log-unit of labs per day; lactate never measured: 36% vs 77% (confounded with stay length) |
@@ -112,3 +112,20 @@ patient carrying equal total weight, so long stays no longer dominate – keep d
 Utility improves in all three seeds with intervals above zero; detection, ≥ 6 h detection and false alerts
 are unchanged. This does **not** meet the declared adoption rule (which requires a DET@FA15 gain); it is a
 reliable improvement of a secondary endpoint with no loss on the primary one.
+
+## Confirmation on dev_confirm (scored once, rule registered in `results/confirm_rule.json`)
+
+Both systems retrained on train_dev; 234 sepsis and 3,057 non-sepsis patients.
+
+| Measure | Reference | Proposed | Δ [95% CI] |
+|---|---|---|---|
+| Flagged before onset | 59.4% | 61.1% | +1.7 [-1.3, +4.7] |
+| Flagged ≥ 6 h before onset | 48.7% | 48.3% | -0.4 [-3.4, +2.6] |
+| Alert in the 12 h before onset | 55.1% | 58.1% | +3.0 [+0.4, +5.6] |
+| False-alert rate | 15.2% | 15.4% | +0.2 [-0.5, +0.9] |
+| Utility | 0.343 | 0.367 | +0.024 [+0.009, +0.042] |
+
+**Decision: proposed system accepted** (all three pre-registered criteria met). Full Step-10 metrics for every system,
+cohort and hospital with 95% CIs: `results/final_metrics.json`; curves: `results/curves.json`;
+inference latency 24 ms median per patient-hour on one CPU thread (`results/latency.json`).
+Report: `review/E6_Phase4_Report.pdf` (sentinelchain-50).
