@@ -1,0 +1,106 @@
+{
+ "data": {
+  "files_listed": 40336,
+  "missing": 0,
+  "checksum_mismatch": 0,
+  "patients": {
+   "A": 20336,
+   "B": 20000
+  },
+  "sepsis_patients": {
+   "A": 1790,
+   "B": 1142
+  }
+ },
+ "splits": {
+  "A": {
+   "train_core": true,
+   "val": true,
+   "lock": true,
+   "test": true
+  },
+  "B": {
+   "train_core": true,
+   "val": true,
+   "lock": true,
+   "test": true
+  },
+  "dev_confirm_counts_match": true
+ },
+ "phase3_preprocessor_recomputed_max_diff": 0.0,
+ "phase3": {
+  "threshold_A": {
+   "recomputed": 0.053474478645786326,
+   "saved": 0.05347448032292798,
+   "match": false
+  },
+  "threshold_B": {
+   "recomputed": 0.0446142825553609,
+   "saved": 0.04461428629941433,
+   "match": false
+  },
+  "val": {
+   "det": 0.6027088036117382,
+   "det_saved": 0.6027088036117382,
+   "fa": 0.1485609715521544,
+   "fa_saved": 0.14872733322242554,
+   "utility": 0.35275641770240446,
+   "utility_saved": 0.35286560576141335,
+   "match": true
+  },
+  "lock": {
+   "det": 0.660377358490566,
+   "det_saved": 0.660377358490566,
+   "fa": 0.15164957028001108,
+   "fa_saved": 0.15164957028001108,
+   "utility": 0.4004364580056622,
+   "utility_saved": 0.4004364580056622,
+   "match": true
+  },
+  "test": {
+   "det": 0.5751295336787565,
+   "det_saved": 0.5751295336787565,
+   "fa": 0.14650106837606838,
+   "fa_saved": 0.14650106837606838,
+   "utility": 0.2999299670014007,
+   "utility_saved": 0.29992996700140184,
+   "match": true
+  }
+ },
+ "phase4": {
+  "reference": {
+   "thresholds": {
+    "A": 0.05038846485186518,
+    "B": 0.0442403274800501
+   },
+   "thresholds_saved": {
+    "A": 0.05038846180112841,
+    "B": 0.044240328439164166
+   },
+   "det": 0.594017094017094,
+   "det_saved": 0.594017094017094,
+   "fa": 0.15243702976774615,
+   "fa_saved": 0.15243702976774615,
+   "utility": 0.34278008420067824,
+   "utility_saved": 0.34278008420067824,
+   "match": false
+  },
+  "proposed": {
+   "thresholds": {
+    "A": 0.04714683828255885,
+    "B": 0.046175361535389904
+   },
+   "thresholds_saved": {
+    "A": 0.04714685711904393,
+    "B": 0.046175358118190984
+   },
+   "det": 0.6111111111111112,
+   "det_saved": 0.6111111111111112,
+   "fa": 0.1543997383055283,
+   "fa_saved": 0.1543997383055283,
+   "utility": 0.36726113904806457,
+   "utility_saved": 0.36726113904806457,
+   "match": false
+  }
+ }
+}

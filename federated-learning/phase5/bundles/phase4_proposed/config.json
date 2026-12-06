@@ -1,0 +1,27 @@
+{
+ "version": "phase4-proposed-20261204",
+ "members": [
+  "xgb5",
+  "lgbm_pbal",
+  "lstm",
+  "trf"
+ ],
+ "member_models": {
+  "lstm": "event_lstm_w16",
+  "trf": "transformer_w16"
+ },
+ "tree_files": {
+  "xgb5": "trees_xgb_ensemble5.joblib",
+  "lgbm_pbal": "trees_lightgbm_patient_balanced.joblib"
+ },
+ "thresholds": {
+  "A": {
+   "fa_15": 0.04714683828255885
+  },
+  "B": {
+   "fa_15": 0.046175361535389904
+  }
+ },
+ "trained_on": "train_dev (train_core minus dev_confirm)",
+ "notification_cooldown_hours": 12
+}

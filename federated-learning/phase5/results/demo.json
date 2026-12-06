@@ -1,0 +1,564 @@
+{
+ "threshold": 0.04714683828255885,
+ "model_version": "phase4-proposed-20261204",
+ "patients": {
+  "detected": {
+   "hours": 61,
+   "onset_hour": 57,
+   "assessed_hour": 57,
+   "risk_history": [
+    0.01057,
+    0.00928,
+    0.01448,
+    0.01842,
+    0.01817,
+    0.01699,
+    0.01694,
+    0.01589,
+    0.01313,
+    0.00441,
+    0.00286,
+    0.00269,
+    0.00256,
+    0.00308,
+    0.01174,
+    0.01162,
+    0.01129,
+    0.01122,
+    0.01073,
+    0.01073,
+    0.00878,
+    0.00579,
+    0.00572,
+    0.01743,
+    0.01649,
+    0.01565,
+    0.00839,
+    0.00961,
+    0.00823,
+    0.0082,
+    0.008,
+    0.00518,
+    0.00549,
+    0.0076,
+    0.00789,
+    0.00811,
+    0.0053,
+    0.00811,
+    0.00811,
+    0.00811,
+    0.00801,
+    0.00585,
+    0.00521,
+    0.01725,
+    0.01725,
+    0.01737,
+    0.02542,
+    0.02008,
+    0.02144,
+    0.02082,
+    0.02712,
+    0.02693,
+    0.02846,
+    0.03229,
+    0.02787,
+    0.10136,
+    0.10737
+   ],
+   "risk_percent": 10.74,
+   "alert": true,
+   "uncertainty": {
+    "sd": 0.01699,
+    "level": "low"
+   },
+   "notifications": [
+    55
+   ],
+   "members": {
+    "xgb5": 0.1225,
+    "lgbm_pbal": 0.11193,
+    "lstm": 0.08095,
+    "trf": 0.04847
+   },
+   "factors": [
+    {
+     "variable": "Temp",
+     "name": "Temperature",
+     "score": 0.2606,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "time_in_icu",
+     "name": "Time in ICU",
+     "score": 0.1572,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "Resp",
+     "name": "Respiratory rate",
+     "score": 0.0619,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "BaseExcess",
+     "name": "BaseExcess",
+     "score": 0.0578,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "O2Sat",
+     "name": "SpO\u2082",
+     "score": 0.0538,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "HR",
+     "name": "Heart rate",
+     "score": 0.0474,
+     "effect": "raises risk"
+    }
+   ],
+   "network_temporal": {
+    "lstm": [
+     -0.017978332936763763,
+     -0.09002472460269928,
+     0.14167538285255432,
+     -0.10917946696281433,
+     -0.10084575414657593,
+     -0.12562336027622223,
+     -0.10785341262817383,
+     -0.05813342332839966,
+     -0.17944718897342682,
+     -0.08823876827955246,
+     -0.011670473963022232,
+     -0.198097363114357,
+     -0.042754631489515305,
+     0.010880686342716217,
+     0.18388666212558746,
+     1.087154746055603
+    ],
+    "trf": [
+     -0.05761491507291794,
+     -0.10419704020023346,
+     -0.11241801828145981,
+     -0.1311797797679901,
+     -0.13219597935676575,
+     -0.14873751997947693,
+     -0.128904789686203,
+     -0.13372163474559784,
+     -0.1433226466178894,
+     -0.15713439881801605,
+     -0.15788869559764862,
+     -0.17725655436515808,
+     -0.1669500172138214,
+     -0.16166716814041138,
+     0.1382988840341568,
+     0.021172210574150085
+    ]
+   },
+   "observations": [
+    "SpO2 91 % (reference 94\u2013100, 0 h ago)",
+    "Temperature 38.44 \u00b0C (reference 36.1\u201337.8, 1 h ago)",
+    "Respiratory rate 27 /min (reference 12\u201320, 0 h ago)",
+    "Creatinine 0.5 mg/dL (reference 0.6\u20131.2, 1 h ago)",
+    "Urea nitrogen 40 mg/dL (reference 7\u201320, 1 h ago)"
+   ],
+   "missing_information": [],
+   "guidance": [
+    "Sepsis risk is above this hospital's alert threshold.",
+    "Clinical review recommended.",
+    "Research system only \u2013 decisions rest with the treating clinician."
+   ],
+   "sufficiency_at_hour": {
+    "hours_available": 57,
+    "vitals_observed_last_6h": 0.762,
+    "lab_values_so_far": 65,
+    "key_labs_measured": {
+     "Lactate": true,
+     "WBC": true,
+     "Creatinine": true,
+     "Platelets": true
+    },
+    "insufficient": false,
+    "warnings": []
+   },
+   "stage_ms": {
+    "Data Gathering and Preprocessing Agent": 0.29,
+    "Sepsis Prediction Agent": 208.52,
+    "Explainability and Clinical Guidance Agent": 1621.34
+   }
+  },
+  "missed": {
+   "hours": 31,
+   "onset_hour": 27,
+   "assessed_hour": 27,
+   "risk_history": [
+    0.00549,
+    0.0032,
+    0.00248,
+    0.00784,
+    0.00778,
+    0.00772,
+    0.00845,
+    0.00815,
+    0.00909,
+    0.00647,
+    0.02015,
+    0.021,
+    0.02015,
+    0.01673,
+    0.02015,
+    0.01706,
+    0.01996,
+    0.01684,
+    0.01431,
+    0.01936,
+    0.04123,
+    0.0409,
+    0.0409,
+    0.04066,
+    0.04009,
+    0.03919,
+    0.02815
+   ],
+   "risk_percent": 2.81,
+   "alert": false,
+   "uncertainty": {
+    "sd": 0.01476,
+    "level": "high"
+   },
+   "notifications": [],
+   "members": {
+    "xgb5": 0.02116,
+    "lgbm_pbal": 0.02368,
+    "lstm": 0.075,
+    "trf": 0.02796
+   },
+   "factors": [
+    {
+     "variable": "BaseExcess",
+     "name": "BaseExcess",
+     "score": 0.1079,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "HR",
+     "name": "Heart rate",
+     "score": 0.1014,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "Lactate",
+     "name": "Lactate",
+     "score": 0.0897,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "PaCO2",
+     "name": "PaCO2",
+     "score": 0.061,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "SBP",
+     "name": "Systolic BP",
+     "score": -0.059,
+     "effect": "lowers risk"
+    },
+    {
+     "variable": "time_in_icu",
+     "name": "Time in ICU",
+     "score": -0.0563,
+     "effect": "lowers risk"
+    }
+   ],
+   "network_temporal": {
+    "lstm": [
+     0.05694012716412544,
+     0.10060960054397583,
+     0.10199788212776184,
+     0.09643635898828506,
+     -0.039172977209091187,
+     0.021593406796455383,
+     0.005909979343414307,
+     0.01780311018228531,
+     0.006026901304721832,
+     0.38532555103302,
+     -0.03492449223995209,
+     0.787476658821106,
+     0.039511606097221375,
+     0.10092691332101822,
+     -0.0714859813451767,
+     0.6667212247848511
+    ],
+    "trf": [
+     -0.14828379452228546,
+     -0.13230453431606293,
+     -0.1295863687992096,
+     -0.13155090808868408,
+     -0.1299002468585968,
+     -0.13215899467468262,
+     -0.0601000115275383,
+     -0.14668849110603333,
+     -0.08341799676418304,
+     0.23156967759132385,
+     -0.1522134691476822,
+     -0.11520014703273773,
+     -0.19228628277778625,
+     -0.20604649186134338,
+     -0.3781947195529938,
+     -0.4197240173816681
+    ]
+   },
+   "observations": [
+    "Heart rate 114 bpm (reference 60\u2013100, 0 h ago)",
+    "Respiratory rate 22 /min (reference 12\u201320, 0 h ago)"
+   ],
+   "missing_information": [],
+   "guidance": [
+    "Sepsis risk is below this hospital's alert threshold.",
+    "Continue routine monitoring.",
+    "The models disagree on this patient; the estimate is uncertain.",
+    "Research system only \u2013 decisions rest with the treating clinician."
+   ],
+   "sufficiency_at_hour": {
+    "hours_available": 27,
+    "vitals_observed_last_6h": 0.881,
+    "lab_values_so_far": 32,
+    "key_labs_measured": {
+     "Lactate": true,
+     "WBC": true,
+     "Creatinine": true,
+     "Platelets": true
+    },
+    "insufficient": false,
+    "warnings": []
+   },
+   "stage_ms": {
+    "Data Gathering and Preprocessing Agent": 0.26,
+    "Sepsis Prediction Agent": 602.06,
+    "Explainability and Clinical Guidance Agent": 1887.79
+   }
+  },
+  "non_sepsis": {
+   "hours": 54,
+   "onset_hour": null,
+   "assessed_hour": 54,
+   "risk_history": [
+    0.01717,
+    0.02164,
+    0.0286,
+    0.04913,
+    0.03727,
+    0.03733,
+    0.0371,
+    0.0371,
+    0.02921,
+    0.02831,
+    0.03744,
+    0.03224,
+    0.03224,
+    0.03224,
+    0.0278,
+    0.02546,
+    0.01333,
+    0.01287,
+    0.01327,
+    0.01283,
+    0.01208,
+    0.00961,
+    0.00957,
+    0.0127,
+    0.01311,
+    0.01195,
+    0.01717,
+    0.01646,
+    0.01562,
+    0.01308,
+    0.00952,
+    0.01363,
+    0.01701,
+    0.01723,
+    0.01924,
+    0.01207,
+    0.0136,
+    0.01802,
+    0.01939,
+    0.02797,
+    0.0235,
+    0.02466,
+    0.03184,
+    0.03185,
+    0.03767,
+    0.03654,
+    0.03563,
+    0.03563,
+    0.03486,
+    0.04484,
+    0.04511,
+    0.04526,
+    0.0447,
+    0.03448
+   ],
+   "risk_percent": 3.45,
+   "alert": false,
+   "uncertainty": {
+    "sd": 0.01003,
+    "level": "low"
+   },
+   "notifications": [
+    3
+   ],
+   "members": {
+    "xgb5": 0.04811,
+    "lgbm_pbal": 0.03619,
+    "lstm": 0.00929,
+    "trf": 0.01713
+   },
+   "factors": [
+    {
+     "variable": "time_in_icu",
+     "name": "Time in ICU",
+     "score": 0.12,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "BaseExcess",
+     "name": "BaseExcess",
+     "score": 0.0794,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "MAP",
+     "name": "Mean arterial pressure",
+     "score": 0.0697,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "SBP",
+     "name": "Systolic BP",
+     "score": 0.0677,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "Resp",
+     "name": "Respiratory rate",
+     "score": 0.0576,
+     "effect": "raises risk"
+    },
+    {
+     "variable": "HospAdmTime",
+     "name": "Hospital-to-ICU time",
+     "score": 0.0565,
+     "effect": "raises risk"
+    }
+   ],
+   "network_temporal": {
+    "lstm": [
+     -0.11950613558292389,
+     -0.23941323161125183,
+     -0.13042694330215454,
+     -0.15713618695735931,
+     -0.0658627450466156,
+     0.02934255450963974,
+     -0.037875525653362274,
+     0.049915362149477005,
+     -0.04855925217270851,
+     -0.008922480046749115,
+     0.7748291492462158,
+     -0.12880674004554749,
+     -0.018533386290073395,
+     0.08840227127075195,
+     -0.029836326837539673,
+     -0.437615305185318
+    ],
+    "trf": [
+     -0.029101984575390816,
+     -0.18910156190395355,
+     -0.09900154918432236,
+     -0.14361679553985596,
+     -0.1147909164428711,
+     -0.07833777368068695,
+     -0.07896952331066132,
+     -0.09953038394451141,
+     -0.14777550101280212,
+     -0.18066498637199402,
+     -0.14843980967998505,
+     -0.2512546181678772,
+     -0.28082993626594543,
+     -0.32193130254745483,
+     -0.3640724718570709,
+     -0.48811712861061096
+    ]
+   },
+   "observations": [
+    "SpO2 85 % (reference 94\u2013100, 0 h ago)",
+    "Systolic BP 78 mmHg (reference 90\u2013140, 0 h ago)",
+    "Mean arterial pressure 44 mmHg (reference 65\u2013110, 0 h ago)",
+    "White cell count 14.7 \u00d710\u2079/L (reference 4\u201311, 14 h ago)",
+    "Urea nitrogen 22 mg/dL (reference 7\u201320, 14 h ago)"
+   ],
+   "missing_information": [
+    "Not yet measured: Lactate."
+   ],
+   "guidance": [
+    "Sepsis risk is below this hospital's alert threshold.",
+    "Continue routine monitoring.",
+    "Research system only \u2013 decisions rest with the treating clinician."
+   ],
+   "sufficiency_at_hour": {
+    "hours_available": 54,
+    "vitals_observed_last_6h": 0.69,
+    "lab_values_so_far": 57,
+    "key_labs_measured": {
+     "Lactate": false,
+     "WBC": true,
+     "Creatinine": true,
+     "Platelets": true
+    },
+    "insufficient": false,
+    "warnings": [
+     "Not yet measured: Lactate."
+    ]
+   },
+   "stage_ms": {
+    "Data Gathering and Preprocessing Agent": 0.31,
+    "Sepsis Prediction Agent": 995.43,
+    "Explainability and Clinical Guidance Agent": 1787.37
+   }
+  }
+ },
+ "early_hour_example": {
+  "hours_available": 3,
+  "vitals_observed_last_6h": 0.476,
+  "lab_values_so_far": 3,
+  "key_labs_measured": {
+   "Lactate": false,
+   "WBC": false,
+   "Creatinine": false,
+   "Platelets": false
+  },
+  "insufficient": true,
+  "warnings": [
+   "Only 3 h of ICU data \u2013 the risk estimate is less reliable early in the stay.",
+   "Fewer than half of the vital signs were recorded in the last 6 h.",
+   "Not yet measured: Lactate, WBC, Creatinine, Platelets.",
+   "Insufficient data: a low risk score is NOT evidence that the patient is safe."
+  ]
+ },
+ "latency_ms": {
+  "assessment_without_explanation_median": 526.6712265000706,
+  "assessment_with_explanation_median": 2175.3072770001154,
+  "note": "whole-record hourly scoring up to the assessed hour, 4 CPU threads"
+ },
+ "monitor": {
+  "A": {
+   "patient_hours": 44,
+   "alerted_share": 0.022727272727272728,
+   "mean_risk": 0.012501708705025054,
+   "insufficient_data_share": 0.022727272727272728,
+   "high_uncertainty_share": 0.022727272727272728,
+   "calibration": []
+  }
+ }
+}
