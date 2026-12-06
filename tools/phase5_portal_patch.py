@@ -48,7 +48,7 @@ u.jsx(Hi,{icon:Rk,label:"agent_features",value:"7",note:"risk history · uncerta
 u.jsx(Hi,{icon:EL,label:"assessment_time",value:`${(D.latency.assessment_with_explanation_median/1000).toFixed(1)} s`,note:`with explanation · ${(D.latency.assessment_without_explanation_median/1000).toFixed(1)} s without`})]}),
 u.jsxs("div",{className:"grid grid--lab-top",children:[
 u.jsxs(pe,{title:"Choosing the operating point",eyebrow:"thresholds fixed on validation · measured once on dev_confirm (3,291 patients)",children:[u.jsx(Dt,{width:"100%",height:250,children:u.jsxs(lu,{data:O,margin:{top:12,right:16,left:-6,bottom:8},children:[
-u.jsx(Ot,{...Lt}),u.jsx(it,{dataKey:"fa",type:"number",domain:[.08,.32],ticks:O.map(x=>x.fa),tickFormatter:x=>`${Math.round(x*100)}%`,...Me}),u.jsx(Je,{domain:[0,1],tickFormatter:x=>`${Math.round(x*100)}%`,...Me,width:44}),
+u.jsx(Ot,{...Lt}),u.jsx(it,{dataKey:"fa",type:"number",domain:[.08,.32],ticks:O.map(x=>x.fa),tickFormatter:x=>`${(x*100).toFixed(1)}%`,...Me}),u.jsx(Je,{domain:[0,1],tickFormatter:x=>`${Math.round(x*100)}%`,...Me,width:44}),
 u.jsx(Xe,{content:u.jsx(Xt,{labelFormatter:x=>`${pct(x)} false alerts`,formatter:x=>pct(x)})}),u.jsx(Or,{wrapperStyle:{fontSize:11,color:"#8b97a3"}}),
 u.jsx(hn,{type:"linear",dataKey:"det",name:"Warned before onset",stroke:"#3fdcc8",strokeWidth:2.2,dot:{r:3}}),u.jsx(hn,{type:"linear",dataKey:"det6",name:"≥ 6 h before onset",stroke:"#4e9bf0",strokeWidth:2,dot:{r:3}}),
 u.jsx(hn,{type:"linear",dataKey:"early",name:"Onset ≤ 24 h",stroke:"#f0a73a",strokeWidth:2,strokeDasharray:"5 3",dot:{r:3}})]})}),
