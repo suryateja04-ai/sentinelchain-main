@@ -1,0 +1,308 @@
+{
+ "operating_points": {
+  "10": {
+   "thresholds": {
+    "A": 0.06360113019446244,
+    "B": 0.06508512636557463
+   },
+   "hospitals": {
+    "A": {
+     "threshold": 0.06360113019446244,
+     "det_fa15": 0.572463768115942,
+     "det6_fa15": 0.4927536231884058,
+     "fa_rate": 0.1071663379355687,
+     "det12w_fa15": 0.5434782608695652,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159540708075823,
+     "auprc": 0.13816977871554595,
+     "hourly_sensitivity": 0.4751131221719457,
+     "hourly_specificity": 0.9295690280273653,
+     "hourly_precision": 0.12357787367595136
+    },
+    "B": {
+     "threshold": 0.06508512636557463,
+     "det_fa15": 0.5625,
+     "det6_fa15": 0.4166666666666667,
+     "fa_rate": 0.10026041666666667,
+     "det12w_fa15": 0.5104166666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569403328376042,
+     "auprc": 0.14896652504597355,
+     "hourly_sensitivity": 0.4039301310043668,
+     "hourly_specificity": 0.9498543041996609,
+     "hourly_precision": 0.10831381733021077
+    }
+   },
+   "det_fa15": 0.5683760683760684,
+   "det6_fa15": 0.46153846153846156,
+   "fa_rate": 0.10369643441282303,
+   "det12w_fa15": 0.5299145299145299,
+   "utility_fa15": 0.3557449421120336,
+   "auroc": 0.8348773222816015,
+   "auprc": 0.1426224781839898,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057,
+   "early_onset": {
+    "n": 100,
+    "detected": 0.32
+   },
+   "late_onset": {
+    "n": 134,
+    "detected": 0.753731343283582
+   }
+  },
+  "15": {
+   "thresholds": {
+    "A": 0.05210421183364225,
+    "B": 0.04939826283008348
+   },
+   "hospitals": {
+    "A": {
+     "threshold": 0.05210421183364225,
+     "det_fa15": 0.6159420289855072,
+     "det6_fa15": 0.5362318840579711,
+     "fa_rate": 0.1525312294543064,
+     "det12w_fa15": 0.5797101449275363,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159540708075823,
+     "auprc": 0.13816977871554595,
+     "hourly_sensitivity": 0.5211161387631976,
+     "hourly_specificity": 0.9133799930640941,
+     "hourly_precision": 0.11170384739734886
+    },
+    "B": {
+     "threshold": 0.04939826283008348,
+     "det_fa15": 0.6458333333333334,
+     "det6_fa15": 0.4479166666666667,
+     "fa_rate": 0.146484375,
+     "det12w_fa15": 0.6041666666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569403328376042,
+     "auprc": 0.14896652504597355,
+     "hourly_sensitivity": 0.48799126637554585,
+     "hourly_specificity": 0.9285020496188862,
+     "hourly_precision": 0.09331941544885178
+    }
+   },
+   "det_fa15": 0.6282051282051282,
+   "det6_fa15": 0.5,
+   "fa_rate": 0.14949296696107295,
+   "det12w_fa15": 0.5897435897435898,
+   "utility_fa15": 0.3885934393638171,
+   "auroc": 0.8348773222816015,
+   "auprc": 0.1426224781839898,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057,
+   "early_onset": {
+    "n": 100,
+    "detected": 0.43
+   },
+   "late_onset": {
+    "n": 134,
+    "detected": 0.7761194029850746
+   }
+  },
+  "20": {
+   "thresholds": {
+    "A": 0.04325036756025791,
+    "B": 0.038456088266449945
+   },
+   "hospitals": {
+    "A": {
+     "threshold": 0.04325036756025791,
+     "det_fa15": 0.6811594202898551,
+     "det6_fa15": 0.5652173913043478,
+     "fa_rate": 0.21499013806706113,
+     "det12w_fa15": 0.6521739130434783,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159540708075823,
+     "auprc": 0.13816977871554595,
+     "hourly_sensitivity": 0.5656108597285068,
+     "hourly_specificity": 0.889860966613071,
+     "hourly_precision": 0.09693679720822024
+    },
+    "B": {
+     "threshold": 0.038456088266449945,
+     "det_fa15": 0.7083333333333334,
+     "det6_fa15": 0.5,
+     "fa_rate": 0.21158854166666666,
+     "det12w_fa15": 0.6666666666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569403328376042,
+     "auprc": 0.14896652504597355,
+     "hourly_sensitivity": 0.5578602620087336,
+     "hourly_specificity": 0.9070674810266204,
+     "hourly_precision": 0.08300844704353476
+    }
+   },
+   "det_fa15": 0.6923076923076923,
+   "det6_fa15": 0.5384615384615384,
+   "fa_rate": 0.21328099443899248,
+   "det12w_fa15": 0.6581196581196581,
+   "utility_fa15": 0.4059890656063618,
+   "auroc": 0.8348773222816015,
+   "auprc": 0.1426224781839898,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057,
+   "early_onset": {
+    "n": 100,
+    "detected": 0.53
+   },
+   "late_onset": {
+    "n": 134,
+    "detected": 0.8134328358208955
+   }
+  },
+  "25": {
+   "thresholds": {
+    "A": 0.03669456685435301,
+    "B": 0.027594520986775374
+   },
+   "hospitals": {
+    "A": {
+     "threshold": 0.03669456685435301,
+     "det_fa15": 0.7246376811594203,
+     "det6_fa15": 0.6014492753623188,
+     "fa_rate": 0.2577251808021039,
+     "det12w_fa15": 0.7028985507246377,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159540708075823,
+     "auprc": 0.13816977871554595,
+     "hourly_sensitivity": 0.6048265460030166,
+     "hourly_specificity": 0.8680601532204673,
+     "hourly_precision": 0.08744003488879197
+    },
+    "B": {
+     "threshold": 0.027594520986775374,
+     "det_fa15": 0.7291666666666666,
+     "det6_fa15": 0.5208333333333334,
+     "fa_rate": 0.24739583333333334,
+     "det12w_fa15": 0.6875,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569403328376042,
+     "auprc": 0.14896652504597355,
+     "hourly_sensitivity": 0.6037117903930131,
+     "hourly_specificity": 0.8867523829906326,
+     "hourly_precision": 0.07440796555435952
+    }
+   },
+   "det_fa15": 0.7264957264957265,
+   "det6_fa15": 0.5683760683760684,
+   "fa_rate": 0.25253516519463526,
+   "det12w_fa15": 0.6965811965811965,
+   "utility_fa15": 0.41412554087241255,
+   "auroc": 0.8348773222816015,
+   "auprc": 0.1426224781839898,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057,
+   "early_onset": {
+    "n": 100,
+    "detected": 0.6
+   },
+   "late_onset": {
+    "n": 134,
+    "detected": 0.8208955223880597
+   }
+  },
+  "30": {
+   "thresholds": {
+    "A": 0.030840934773822264,
+    "B": 0.02344352602422224
+   },
+   "hospitals": {
+    "A": {
+     "threshold": 0.030840934773822264,
+     "det_fa15": 0.7463768115942029,
+     "det6_fa15": 0.6231884057971014,
+     "fa_rate": 0.29520052596975677,
+     "det12w_fa15": 0.717391304347826,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159540708075823,
+     "auprc": 0.13816977871554595,
+     "hourly_sensitivity": 0.6342383107088989,
+     "hourly_specificity": 0.843863299599609,
+     "hourly_precision": 0.07826167876419132
+    },
+    "B": {
+     "threshold": 0.02344352602422224,
+     "det_fa15": 0.8125,
+     "det6_fa15": 0.5833333333333334,
+     "fa_rate": 0.3111979166666667,
+     "det12w_fa15": 0.7604166666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569403328376042,
+     "auprc": 0.14896652504597355,
+     "hourly_sensitivity": 0.6441048034934498,
+     "hourly_specificity": 0.8682481932074477,
+     "hourly_precision": 0.06866053764692191
+    }
+   },
+   "det_fa15": 0.7735042735042735,
+   "det6_fa15": 0.6068376068376068,
+   "fa_rate": 0.30323846908734053,
+   "det12w_fa15": 0.7350427350427351,
+   "utility_fa15": 0.41163898959186057,
+   "auroc": 0.8348773222816015,
+   "auprc": 0.1426224781839898,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057,
+   "early_onset": {
+    "n": 100,
+    "detected": 0.67
+   },
+   "late_onset": {
+    "n": 134,
+    "detected": 0.8507462686567164
+   }
+  }
+ },
+ "uncertainty": {
+  "low": {
+   "patient_hours": 118804,
+   "alerted": 6053,
+   "alert_precision": 0.08755988765901206,
+   "sepsis_hour_rate": 0.013139288239453217,
+   "sensitivity_in_group": 0.3395259449071108
+  },
+  "medium": {
+   "patient_hours": 1483,
+   "alerted": 1478,
+   "alert_precision": 0.17861975642760486,
+   "sepsis_hour_rate": 0.17801753202966958,
+   "sensitivity_in_group": 1.0
+  },
+  "high": {
+   "patient_hours": 6136,
+   "alerted": 3445,
+   "alert_precision": 0.09985486211901307,
+   "sepsis_hour_rate": 0.06795958279009126,
+   "sensitivity_in_group": 0.8249400479616307
+  }
+ },
+ "sufficiency": {
+  "first_6_hours": {
+   "patient_hours": 19746,
+   "alerted": 721,
+   "alert_precision": 0.07350901525658807,
+   "sepsis_hour_rate": 0.014281373442722577,
+   "sensitivity_in_group": 0.1879432624113475
+  },
+  "later_hours": {
+   "patient_hours": 106677,
+   "alerted": 10255,
+   "alert_precision": 0.10580204778156997,
+   "sepsis_hour_rate": 0.018373220094303363,
+   "sensitivity_in_group": 0.5535714285714286
+  }
+ }
+}

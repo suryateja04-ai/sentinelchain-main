@@ -1,0 +1,502 @@
+{
+ "vault": [
+  {
+   "hospital": "A",
+   "files": 20336,
+   "identical": 20336,
+   "plain_MB": 131.4,
+   "enc_MB": 132.0,
+   "seconds": 1.2,
+   "wards": {
+    "ICU-other": 9522,
+    "SICU": 5470,
+    "MICU": 5344
+   },
+   "readable": false
+  },
+  {
+   "hospital": "B",
+   "files": 20000,
+   "identical": 20000,
+   "plain_MB": 123.7,
+   "enc_MB": 124.2,
+   "seconds": 1.1,
+   "wards": {
+    "MICU": 6923,
+    "SICU": 6982,
+    "ICU-other": 6095
+   },
+   "readable": false
+  }
+ ],
+ "vault_attacks": [
+  {
+   "attack": "wrong master secret",
+   "A": true,
+   "B": true
+  },
+  {
+   "attack": "opened as the other hospital",
+   "A": true,
+   "B": true
+  },
+  {
+   "attack": "one byte of a file changed",
+   "A": true,
+   "B": true
+  },
+  {
+   "attack": "file replaced by another patient's file",
+   "A": true,
+   "B": true
+  }
+ ],
+ "matrix": {
+  "cols": [
+   "read identified record, own ward",
+   "read identified record, other ward",
+   "read de-identified record",
+   "assess sepsis risk (own ward)",
+   "run local federated training",
+   "create user account",
+   "read audit log"
+  ],
+  "rows": [
+   {
+    "user": "admin.a",
+    "role": "administrator",
+    "cells": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "user": "dr.micu",
+    "role": "clinician",
+    "cells": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "user": "dr.sicu",
+    "role": "clinician",
+    "cells": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "user": "nurse.micu",
+    "role": "nurse",
+    "cells": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "user": "analyst",
+    "role": "data analyst",
+    "cells": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "user": "ml.eng",
+    "role": "ml engineer",
+    "cells": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "user": "privacy",
+    "role": "privacy officer",
+    "cells": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "label": "outsider with no account",
+   "allowed": false,
+   "result": "denied: login failed"
+  },
+  {
+   "label": "no session token",
+   "allowed": false,
+   "result": "denied: no valid session"
+  },
+  {
+   "label": "forged session token",
+   "allowed": false,
+   "result": "denied: no valid session"
+  },
+  {
+   "label": "correct password, wrong one-time code",
+   "allowed": false,
+   "result": "denied: login failed"
+  },
+  {
+   "label": "correct login after 5 wrong passwords (locked 15 min)",
+   "allowed": false,
+   "result": "denied: account locked"
+  },
+  {
+   "label": "Hospital B account at Hospital A",
+   "allowed": false,
+   "result": "denied: login failed"
+  },
+  {
+   "label": "session idle for 16 minutes",
+   "allowed": false,
+   "result": "denied: session expired"
+  },
+  {
+   "label": "break-glass without a reason",
+   "allowed": false,
+   "result": "denied: patient not in your ward"
+  },
+  {
+   "label": "break-glass with a reason",
+   "allowed": true,
+   "result": "allowed (flagged for review)"
+  }
+ ],
+ "audit": {
+  "entries": 86,
+  "chain_ok": true,
+  "allowed": 34,
+  "denied": 52,
+  "break_glass_for_review": 1,
+  "raw_patient_ids_in_log": false,
+  "one_decision_edited": {
+   "detected": true,
+   "at_entry": 43,
+   "reason": "entry content changed"
+  },
+  "one_entry_deleted": {
+   "detected": true,
+   "at_entry": 43,
+   "reason": "chain broken (entry removed, inserted or reordered)"
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "attacks": [],
+   "accepted": 2,
+   "rejected": [],
+   "auroc": 0.7724851482446478,
+   "seconds": 6.79
+  },
+  {
+   "round": 2,
+   "attacks": [
+    "update changed in transit → A",
+    "update forged in hospital's name → B"
+   ],
+   "accepted": 1,
+   "rejected": [
+    "A: signature invalid",
+    "B: signature invalid"
+   ],
+   "auroc": 0.7496266427804074,
+   "seconds": 5.67
+  },
+  {
+   "round": 3,
+   "attacks": [
+    "old update replayed → B",
+    "global model changed in transit → A"
+   ],
+   "accepted": 0,
+   "rejected": [
+    "B: stale round 2 (current 3)",
+    "A: global model refused (signature invalid)"
+   ],
+   "auroc": 0.7496266427804074,
+   "seconds": 3.17
+  },
+  {
+   "round": 4,
+   "attacks": [
+    "abnormal (scaled) update → B"
+   ],
+   "accepted": 1,
+   "rejected": [
+    "B: update 13.6x larger than other hospitals"
+   ],
+   "auroc": 0.764252346979933,
+   "seconds": 5.11
+  }
+ ],
+ "fl_audit": {
+  "chain_ok": true,
+  "rounds_checked": 4,
+  "all_signatures_ok": true,
+  "all_aggregates_recomputed_equal": true,
+  "ok": true
+ },
+ "cost": {
+  "parameters_bytes": 125581,
+  "envelope_bytes": 167783,
+  "seal_ms": 1.2,
+  "unseal_verify_ms": 1.0
+ },
+ "patients_per_hospital": 2500,
+ "insider": [
+  {
+   "case": "an update stored at the server is edited after aggregation",
+   "detected": true
+  },
+  {
+   "case": "a hash in the round ledger is edited",
+   "detected": true
+  },
+  {
+   "case": "the server operator swaps the global model and re-signs the whole ledger",
+   "detected": true
+  }
+ ],
+ "bundles": [
+  {
+   "bundle": "primary",
+   "version": "phase4-proposed-v1",
+   "files": 9,
+   "ok": true
+  },
+  {
+   "bundle": "fallback",
+   "version": "phase3-locked-v1",
+   "files": 11,
+   "ok": true
+  }
+ ],
+ "bundle_cases": [
+  {
+   "case": "threshold edited in config.json",
+   "refused": true,
+   "reason": "file(s) changed or missing: config.json"
+  },
+  {
+   "case": "one byte of a network's parameters changed",
+   "refused": true,
+   "reason": "file(s) changed or missing: trf.pt"
+  },
+  {
+   "case": "extra file added",
+   "refused": true,
+   "reason": "unexpected file(s): extra_model.joblib"
+  },
+  {
+   "case": "edited and signed by the ML engineer alone",
+   "refused": true,
+   "reason": "missing valid signature of: clinical_safety_officer"
+  },
+  {
+   "case": "one person signs in both roles",
+   "refused": true,
+   "reason": "missing valid signature of: clinical_safety_officer"
+  },
+  {
+   "case": "re-signed with an outsider's keys",
+   "refused": true,
+   "reason": "missing valid signature of: ml_engineer, clinical_safety_officer"
+  }
+ ],
+ "agents": {
+  "own_ward": {
+   "model_version": "phase4-proposed-20261204",
+   "used_fallback": false,
+   "patient_in_trace": "P-fd4279cfb63f",
+   "raw_id_in_trace": false
+  },
+  "denied": [
+   {
+    "who": "nurse.micu -> MICU",
+    "result": "denied: nurse may not risk:assess"
+   },
+   {
+    "who": "analyst -> MICU",
+    "result": "denied: data_analyst may not risk:assess"
+   },
+   {
+    "who": "dr.micu -> SICU",
+    "result": "denied: patient not in your ward"
+   }
+  ],
+  "tampered": {
+   "model_version": "phase3-locked-20261203",
+   "used_fallback": true
+  }
+ },
+ "tests": 56,
+ "accuracy": {
+  "seeds": [
+   {
+    "seed": 0,
+    "local": 0.6027088036117382,
+    "federated": 0.6230248306997742,
+    "local_util": 0.3803515700623379,
+    "federated_util": 0.39543346110659383,
+    "d": 0.020107223476297967,
+    "lo": -0.009029345372460473,
+    "hi": 0.04966139954853277,
+    "du": 0.01524655544578697,
+    "ulo": -0.0002971277461999943,
+    "uhi": 0.030526263391360952
+   },
+   {
+    "seed": 1,
+    "local": 0.5936794582392777,
+    "federated": 0.6275395033860045,
+    "local_util": 0.381496108723429,
+    "federated_util": 0.40224880938552676,
+    "d": 0.03388487584650112,
+    "lo": 0.006772009029345383,
+    "hi": 0.06320541760722342,
+    "du": 0.02110205050121806,
+    "ulo": 0.005661768545002688,
+    "uhi": 0.036689261562781475
+   },
+   {
+    "seed": 2,
+    "local": 0.6049661399548533,
+    "federated": 0.6320541760722348,
+    "local_util": 0.37932396329422696,
+    "federated_util": 0.4004661788051264,
+    "d": 0.02710835214446953,
+    "lo": -0.004514672686230292,
+    "hi": 0.05869074492099324,
+    "du": 0.021211651785568726,
+    "ulo": 0.0051509807949379266,
+    "uhi": 0.03703481217001527
+   }
+  ],
+  "adopted": false,
+  "rule": "95% CI of the change in patients warned at FA-15 above zero in every seed",
+  "numbers_per_hospital": 1061382,
+  "bins": 255,
+  "plus": {
+   "val": [
+    {
+     "name": "Phase IV (reference)",
+     "det": 0.6027088036117382,
+     "fa": 0.14939277990351024,
+     "util": 0.3803515700623379
+    },
+    {
+     "name": "F3 · federated trees, 3 seeds",
+     "det": 0.6320541760722348,
+     "fa": 0.14922641823323907,
+     "util": 0.40138459751422934,
+     "d": 0.02932731376975169,
+     "lo": -0.0022573363431150906,
+     "hi": 0.06320541760722342,
+     "passes": false
+    },
+    {
+     "name": "W3 · F3 + signature features",
+     "det": 0.6388261851015802,
+     "fa": 0.14872733322242554,
+     "util": 0.40245634413598175,
+     "d": 0.0362234762979684,
+     "lo": 0.004514672686230292,
+     "hi": 0.06772009029345372,
+     "passes": true
+    }
+   ],
+   "chosen": "W3",
+   "adopted": true,
+   "n_signature": 84,
+   "confirm": [
+    {
+     "m": "Sepsis patients warned before onset",
+     "a": 0.6111111111111112,
+     "b": 0.6282051282051282,
+     "d": 0.01750854700854701,
+     "lo": -0.021367521367521403,
+     "hi": 0.05555555555555558,
+     "pct": true
+    },
+    {
+     "m": "Warned ≥ 6 h before onset",
+     "a": 0.4829059829059829,
+     "b": 0.5,
+     "d": 0.017335470085470085,
+     "lo": -0.01709401709401709,
+     "hi": 0.05128205128205132,
+     "pct": true
+    },
+    {
+     "m": "Non-sepsis patients with a false alert",
+     "a": 0.1543997383055283,
+     "b": 0.14949296696107295,
+     "d": -0.004886490022898266,
+     "lo": -0.013738959764474978,
+     "hi": 0.0032711808963035716,
+     "pct": true
+    },
+    {
+     "m": "Utility (official challenge score)",
+     "a": 0.36726113904806457,
+     "b": 0.38847357034264995,
+     "d": 0.021416526971828685,
+     "lo": 0.002033276557395525,
+     "hi": 0.04097432320717315,
+     "pct": false
+    },
+    {
+     "m": "AUROC (hourly)",
+     "a": 0.8298518997272987,
+     "b": 0.8348806123483778,
+     "pct": false
+    }
+   ],
+   "patients": [
+    234,
+    3057
+   ]
+  }
+ }
+}

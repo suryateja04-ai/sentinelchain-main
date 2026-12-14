@@ -1,0 +1,29 @@
+{
+ "version": "phase6-fedtrees-signature-20261214",
+ "members": [
+  "xgb5",
+  "lgbm_pbal",
+  "lstm",
+  "trf"
+ ],
+ "member_models": {
+  "lstm": "event_lstm_w16",
+  "trf": "transformer_w16"
+ },
+ "tree_files": {
+  "xgb5": "trees_xgb_federated_signature.joblib",
+  "lgbm_pbal": "trees_lightgbm_federated_signature.joblib"
+ },
+ "tree_features": null,
+ "thresholds": {
+  "A": {
+   "fa_15": 0.05217506821970731
+  },
+  "B": {
+   "fa_15": 0.04962800539127944
+  }
+ },
+ "trained_on": "train_dev (train_core minus dev_confirm); trees trained federated on both hospitals",
+ "adopted_by": "phase6/results/fed_trees_plus.json (pre-registered rule phase6/results/accuracy_rule.json)",
+ "notification_cooldown_hours": 12
+}

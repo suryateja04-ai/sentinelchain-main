@@ -1,0 +1,46 @@
+{
+ "cohort": "validation only (random sepsis and non-sepsis patients per hospital, seed 2026)",
+ "primary_model": "phase6-fedtrees-signature-20261214",
+ "fallback_model": "phase4-proposed-20261204",
+ "patients": 400,
+ "sepsis_patients": 200,
+ "non_sepsis_patients": 200,
+ "patient_hours_replayed": 19614,
+ "consistency": {
+  "max_abs_risk_difference": 4.9997580847740974e-06,
+  "patients_alerts_identical": 400,
+  "patients_notifications_identical": 400
+ },
+ "timing_ms_per_new_hour": {
+  "median": 67.61030149937142,
+  "p95": 114.17547194960201,
+  "max": 415.5888280001818
+ },
+ "timing_ms_with_explanation": {
+  "median": 198.128544499923,
+  "max": 673.3752159998403,
+  "n": 40
+ },
+ "warnings_in_sample": {
+  "sepsis_warned_before_onset": 123,
+  "median_hours_early": 31.0,
+  "non_sepsis_with_false_alert": 29,
+  "note": "small sample chosen half sepsis / half non-sepsis to exercise the alert path; accuracy figures come from the full sealed cohorts"
+ },
+ "hours_flagged": {
+  "insufficient_data": 3705,
+  "high_uncertainty": 3102,
+  "fallback_used": 0
+ },
+ "per_hospital": {
+  "A": {
+   "patients": 200,
+   "median_ms": 80.43005749823351
+  },
+  "B": {
+   "patients": 200,
+   "median_ms": 54.723093500797404
+  }
+ },
+ "seconds": 1535
+}

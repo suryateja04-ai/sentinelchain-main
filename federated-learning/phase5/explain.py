@@ -38,25 +38,36 @@ def variable_of(feature: str) -> str:
     return best or "other"
 
 
+def variables_of(feature: str) -> list[str]:
+    """Variables a feature describes; a vital-sign pair feature (sig6_levy_HR_SBP) belongs to both."""
+    if feature.startswith("sig") and feature.count("_") == 3:
+        return feature.split("_")[2:]
+    return [variable_of(feature)]
+
+
 def tree_shap(pred, X_row):
-    """Per-variable SHAP (log-odds) for each tree member, averaged over its copies."""
+    """Per-variable SHAP (log-odds) for each tree member, averaged over its copies.
+    A pair feature's contribution is split equally between its two vital signs (the total is unchanged)."""
     import xgboost as xgb
     names = pred.feature_names
     out = {}
     for k, t in pred.trees.items():
-        acc = np.zeros(X_row.shape[1] + 1); tot = 0
+        Xt = pred.tree_input(t, X_row)
+        acc = np.zeros(Xt.shape[1] + 1); tot = 0
         for ms, w in zip(t["models"], t["train_rows"]):
             for m in ms:
                 if hasattr(m, "get_booster"):
-                    c = m.get_booster().predict(xgb.DMatrix(X_row), pred_contribs=True)[0]
+                    c = m.get_booster().predict(xgb.DMatrix(Xt), pred_contribs=True)[0]
                 else:
-                    c = m.predict(X_row, pred_contrib=True)[0]
+                    c = m.predict(Xt, pred_contrib=True)[0]
                 acc += c * w / len(ms)
             tot += w
         acc /= tot
         per = {}
         for f, v in zip(names, acc[:-1]):
-            per[variable_of(f)] = per.get(variable_of(f), 0.0) + float(v)
+            vs = variables_of(f)
+            for var in vs:
+                per[var] = per.get(var, 0.0) + float(v) / len(vs)
         out[k] = per
     return out
 

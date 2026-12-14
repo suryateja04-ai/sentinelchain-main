@@ -15,6 +15,8 @@ from phase6.ledger import HashChainLog
 from phase6.secure_fl import SecureFederatedServer, SecureHospitalClient, audit_rounds, state_hash
 from phase6.vault import HospitalVault
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 HEADER = "HR|O2Sat|Temp|SBP|MAP|DBP|Resp|EtCO2|BaseExcess|HCO3|FiO2|pH|PaCO2|SaO2|AST|BUN|Alkalinephos|Calcium|Chloride|Creatinine|Bilirubin_direct|Glucose|Lactate|Magnesium|Phosphate|Potassium|Bilirubin_total|TroponinI|Hct|Hgb|PTT|WBC|Fibrinogen|Platelets|Age|Gender|Unit1|Unit2|HospAdmTime|ICULOS|SepsisLabel"
 
 
@@ -211,3 +213,45 @@ def test_federated_bins_need_only_aggregates_and_histograms_add():
         sa, sb = gradient_histogram(bA, gA, hA, j, 256), gradient_histogram(bB, gB, hB, j, 256)
         pooled = gradient_histogram(np.vstack([bA, bB]), np.r_[gA, gB], np.r_[hA, hB], j, 256)
         assert np.allclose(sa[0] + sb[0], pooled[0]) and np.allclose(sa[1] + sb[1], pooled[1])
+
+
+# ---------------------------------------------------------------- Phase-VI accuracy: signature features and adopted bundle
+def test_signature_features_exact_and_causal():
+    import itertools
+    from phase6.signature import VITALS, WINDOWS, _path, signature_features, signature_names
+    from fedsepsis.config import FEATURES
+    rng = np.random.default_rng(1); T = 25
+    x = np.full((T, len(FEATURES)), np.nan, np.float32)
+    for v in VITALS:
+        c = rng.normal(size=T).cumsum(); c[rng.random(T) < 0.4] = np.nan; x[:, FEATURES.index(v)] = c
+    F = signature_features(x); names = signature_names()
+    assert F.shape == (T, 84) and len(names) == 84
+    P = np.stack([_path(x[:, FEATURES.index(v)].astype(float)) for v in VITALS], 1)
+    for t in (0, 5, 13, 24):
+        for L in WINDOWS:
+            W = P[max(0, t - L + 1):t + 1]; W = W - W[0]
+            for i, j in itertools.combinations(range(len(VITALS)), 2):        # Levy area of every pair, by definition
+                la = 0.5 * sum(W[k - 1, i] * (W[k, j] - W[k - 1, j]) - W[k - 1, j] * (W[k, i] - W[k - 1, i]) for k in range(1, len(W)))
+                assert abs(F[t, names.index(f"sig{L}_levy_{VITALS[i]}_{VITALS[j]}")] - la) < 1e-4
+    assert np.array_equal(signature_features(x[:11]), F[:11])                # row t never uses later rows
+
+
+B6 = os.path.join(ROOT, "phase6", "bundles", "phase6_fedtrees_sig")
+
+
+@pytest.mark.skipif(not os.path.isdir(B6), reason="Phase-VI bundle not built")
+def test_phase6_bundle_signed_causal_and_explained():
+    from phase5.agents import OrchestratorV5
+    from phase5.predictor import BundlePredictor
+    from phase6.bundle_sign import verify_bundle
+    trust = json.load(open(os.path.join(ROOT, "phase6", "trust.json")))["trust"]
+    assert verify_bundle(B6, trust)["ok"]
+    p = BundlePredictor(B6)
+    rng = np.random.default_rng(0); x = np.full((30, 39), np.nan, np.float32)
+    x[:, :7] = np.array([90, 96, 37.2, 120, 80, 65, 20]) + rng.normal(0, 3, (30, 7)); x[::8, 10] = 11
+    full = p.predict(x, "A")["risk"]
+    assert p.uses_signature and len(p.feature_names) == 259 + 84
+    assert np.allclose(full[:12], p.predict(x[:12], "A")["risk"], atol=1e-6)
+    tr = OrchestratorV5(B6).assess(x, "B", "demo")
+    ex = next(s for s in tr["stages"] if s["agent"].startswith("Explain"))["output"]
+    assert ex["factors"] and tr["audit"]["model_version"].startswith("phase6")

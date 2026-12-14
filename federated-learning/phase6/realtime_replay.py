@@ -94,6 +94,8 @@ def main():
     early = [r["hours_early"] for r in sep if r["hours_early"] is not None]
     res = {
         "cohort": "validation only (random sepsis and non-sepsis patients per hospital, seed 2026)",
+        "primary_model": json.load(open(os.path.join(a.primary, "config.json")))["version"],
+        "fallback_model": json.load(open(os.path.join(a.fallback, "config.json")))["version"],
         "patients": len(rows), "sepsis_patients": len(sep), "non_sepsis_patients": len(non),
         "patient_hours_replayed": int(len(ms)),
         "consistency": {"max_abs_risk_difference": float(max(r["max_abs_diff"] for r in rows)),

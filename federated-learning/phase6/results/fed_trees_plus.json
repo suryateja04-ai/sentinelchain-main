@@ -1,0 +1,470 @@
+{
+ "rule": {
+  "registered": "2026-12-14, before the seed-ensemble and signature-feature arms were trained or scored",
+  "reference": "Phase-IV system (XGBoost x5 + patient-balanced LightGBM trained per hospital, Event-LSTM, Transformer)",
+  "candidates": {
+   "F3": "federated histogram trees (XGBoost x5 + patient-balanced LightGBM on both hospitals' binned rows), seed ensemble of seeds 0, 1, 2",
+   "W3": "as F3 plus signature features of the vital signs (time-value and pairwise Levy areas, increments and areas over the last 6 and 12 hours), seed ensemble of seeds 0, 1, 2"
+  },
+  "stage_1_validation": {
+   "pass_if_all": [
+    "paired patient-bootstrap 95% CI of the change in sepsis patients warned at FA-15 (candidate - reference) above 0",
+    "mean change in PhysioNet utility at FA-15 >= 0"
+   ],
+   "choice": "if both pass, W3 is chosen only if its mean change in patients warned is larger than F3's; otherwise F3 (simpler). If none passes, Phase IV is kept and dev_confirm is not scored"
+  },
+  "stage_2_dev_confirm_once": {
+   "thresholds": "per hospital, FA-15 on cross-fitted validation scores; calibrators and weights fitted on validation; nothing re-chosen on dev_confirm",
+   "adopt_if_all": [
+    "mean change in sepsis patients warned > 0",
+    "lower 95% bound of that change above -0.03 (non-inferiority, as in Phase IV)",
+    "mean change in utility > 0",
+    "mean increase of the false-alert rate at most 0.02"
+   ]
+  },
+  "never_used": [
+   "test",
+   "lockbox"
+  ]
+ },
+ "signature_features": [
+  "sig6_inc_HR",
+  "sig6_inc_O2Sat",
+  "sig6_inc_Temp",
+  "sig6_inc_SBP",
+  "sig6_inc_MAP",
+  "sig6_inc_DBP",
+  "sig6_inc_Resp",
+  "sig6_area_HR",
+  "sig6_area_O2Sat",
+  "sig6_area_Temp",
+  "sig6_area_SBP",
+  "sig6_area_MAP",
+  "sig6_area_DBP",
+  "sig6_area_Resp",
+  "sig6_levy_t_HR",
+  "sig6_levy_t_O2Sat",
+  "sig6_levy_t_Temp",
+  "sig6_levy_t_SBP",
+  "sig6_levy_t_MAP",
+  "sig6_levy_t_DBP",
+  "sig6_levy_t_Resp",
+  "sig6_levy_HR_O2Sat",
+  "sig6_levy_HR_Temp",
+  "sig6_levy_HR_SBP",
+  "sig6_levy_HR_MAP",
+  "sig6_levy_HR_DBP",
+  "sig6_levy_HR_Resp",
+  "sig6_levy_O2Sat_Temp",
+  "sig6_levy_O2Sat_SBP",
+  "sig6_levy_O2Sat_MAP",
+  "sig6_levy_O2Sat_DBP",
+  "sig6_levy_O2Sat_Resp",
+  "sig6_levy_Temp_SBP",
+  "sig6_levy_Temp_MAP",
+  "sig6_levy_Temp_DBP",
+  "sig6_levy_Temp_Resp",
+  "sig6_levy_SBP_MAP",
+  "sig6_levy_SBP_DBP",
+  "sig6_levy_SBP_Resp",
+  "sig6_levy_MAP_DBP",
+  "sig6_levy_MAP_Resp",
+  "sig6_levy_DBP_Resp",
+  "sig12_inc_HR",
+  "sig12_inc_O2Sat",
+  "sig12_inc_Temp",
+  "sig12_inc_SBP",
+  "sig12_inc_MAP",
+  "sig12_inc_DBP",
+  "sig12_inc_Resp",
+  "sig12_area_HR",
+  "sig12_area_O2Sat",
+  "sig12_area_Temp",
+  "sig12_area_SBP",
+  "sig12_area_MAP",
+  "sig12_area_DBP",
+  "sig12_area_Resp",
+  "sig12_levy_t_HR",
+  "sig12_levy_t_O2Sat",
+  "sig12_levy_t_Temp",
+  "sig12_levy_t_SBP",
+  "sig12_levy_t_MAP",
+  "sig12_levy_t_DBP",
+  "sig12_levy_t_Resp",
+  "sig12_levy_HR_O2Sat",
+  "sig12_levy_HR_Temp",
+  "sig12_levy_HR_SBP",
+  "sig12_levy_HR_MAP",
+  "sig12_levy_HR_DBP",
+  "sig12_levy_HR_Resp",
+  "sig12_levy_O2Sat_Temp",
+  "sig12_levy_O2Sat_SBP",
+  "sig12_levy_O2Sat_MAP",
+  "sig12_levy_O2Sat_DBP",
+  "sig12_levy_O2Sat_Resp",
+  "sig12_levy_Temp_SBP",
+  "sig12_levy_Temp_MAP",
+  "sig12_levy_Temp_DBP",
+  "sig12_levy_Temp_Resp",
+  "sig12_levy_SBP_MAP",
+  "sig12_levy_SBP_DBP",
+  "sig12_levy_SBP_Resp",
+  "sig12_levy_MAP_DBP",
+  "sig12_levy_MAP_Resp",
+  "sig12_levy_DBP_Resp"
+ ],
+ "communication": {
+  "F3": {
+   "numbers_sent_per_hospital": 1061382
+  },
+  "W3": {
+   "numbers_sent_per_hospital": 1405614
+  }
+ },
+ "validation_reference": {
+  "hospitals": {
+   "A": {
+    "threshold": 0.04714683828255885,
+    "auroc": 0.817449814831652,
+    "auprc": 0.11296672357416386,
+    "precision_at_threshold": 0.11073825503355705,
+    "sensitivity": 0.4594272076372315,
+    "specificity": 0.9250129357738827,
+    "precision": 0.11073825503355705,
+    "f1": 0.1784610630407911,
+    "flagged_rate": 0.5534351145038168,
+    "flagged_6h_rate": 0.4847328244274809,
+    "alert_in_12h_rate": 0.5,
+    "false_alert_rate": 0.1497326203208556,
+    "utility": 0.3659794350488933,
+    "raw_utility": -846.3499999996543
+   },
+   "B": {
+    "threshold": 0.046175361535389904,
+    "auroc": 0.8620853115357834,
+    "auprc": 0.11357411912250232,
+    "precision_at_threshold": 0.09170305676855896,
+    "sensitivity": 0.5506993006993007,
+    "specificity": 0.9221258964673777,
+    "precision": 0.09170305676855896,
+    "f1": 0.15722485650112306,
+    "flagged_rate": 0.6740331491712708,
+    "flagged_6h_rate": 0.49171270718232046,
+    "alert_in_12h_rate": 0.6298342541436464,
+    "false_alert_rate": 0.14905597880092747,
+    "utility": 0.4015285013792058,
+    "raw_utility": -478.27777777746746
+   }
+  },
+  "det_fa15": 0.6027088036117382,
+  "det6_fa15": 0.48758465011286684,
+  "fa_rate": 0.14939277990351024,
+  "precision_at_threshold": 0.10127803231251507,
+  "auprc": 0.11313094152140375,
+  "auroc": 0.8409478187558169,
+  "sepsis_patients": 443,
+  "non_sepsis_patients": 6011,
+  "det12w_fa15": 0.5530474040632054,
+  "utility_fa15": 0.3803515700623379
+ },
+ "stage_1": {
+  "F3": {
+   "change_vs_phase4": {
+    "det_fa15": {
+     "mean": 0.02932731376975169,
+     "ci95": [
+      -0.0022573363431150906,
+      0.06320541760722342
+     ]
+    },
+    "det6_fa15": {
+     "mean": 0.00017720090293453806,
+     "ci95": [
+      -0.027088036117381475,
+      0.02934537246049662
+     ]
+    },
+    "fa_rate": {
+     "mean": -0.00018358010314423577,
+     "ci95": [
+      -0.006155381800033277,
+      0.005822658459490926
+     ]
+    },
+    "det12w_fa15": {
+     "mean": 0.03689277652370203,
+     "ci95": [
+      0.009029345372460473,
+      0.06772009029345372
+     ]
+    },
+    "utility_fa15": {
+     "mean": 0.021106927534304654,
+     "ci95": [
+      0.004936689515520484,
+      0.03707037789156251
+     ]
+    }
+   },
+   "passes": false,
+   "validation": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.049927326402866096,
+      "auroc": 0.8281403890493167,
+      "auprc": 0.12565521355599535,
+      "precision_at_threshold": 0.11288683602771363,
+      "sensitivity": 0.48607796340493237,
+      "specificity": 0.9223611021279348,
+      "precision": 0.11288683602771363,
+      "f1": 0.18322213059449732,
+      "flagged_rate": 0.5916030534351145,
+      "flagged_6h_rate": 0.4961832061068702,
+      "alert_in_12h_rate": 0.5458015267175572,
+      "false_alert_rate": 0.1497326203208556,
+      "utility": 0.38778192312200593,
+      "raw_utility": -753.172222221858
+     },
+     "B": {
+      "threshold": 0.04783128697705681,
+      "auroc": 0.8656203235809955,
+      "auprc": 0.13074665494197374,
+      "precision_at_threshold": 0.10071263885977783,
+      "sensitivity": 0.5600233100233101,
+      "specificity": 0.9286070852122402,
+      "precision": 0.10071263885977783,
+      "f1": 0.17072304139278735,
+      "flagged_rate": 0.6906077348066298,
+      "flagged_6h_rate": 0.47513812154696133,
+      "alert_in_12h_rate": 0.6519337016574586,
+      "false_alert_rate": 0.14872474329248095,
+      "utility": 0.4214277505364184,
+      "raw_utility": -420.5611111108144
+     }
+    },
+    "det_fa15": 0.6320541760722348,
+    "det6_fa15": 0.48758465011286684,
+    "fa_rate": 0.14922641823323907,
+    "precision_at_threshold": 0.10718318849118673,
+    "auprc": 0.1276529168433438,
+    "auroc": 0.8482158648866407,
+    "sepsis_patients": 443,
+    "non_sepsis_patients": 6011,
+    "det12w_fa15": 0.5891647855530474,
+    "utility_fa15": 0.40138459751422934
+   }
+  },
+  "W3": {
+   "change_vs_phase4": {
+    "det_fa15": {
+     "mean": 0.0362234762979684,
+     "ci95": [
+      0.004514672686230292,
+      0.06772009029345372
+     ]
+    },
+    "det6_fa15": {
+     "mean": 0.004854401805869076,
+     "ci95": [
+      -0.02257336343115124,
+      0.033860045146726914
+     ]
+    },
+    "fa_rate": {
+     "mean": -0.0006634503410414244,
+     "ci95": [
+      -0.0069871901513891,
+      0.0054940941607053585
+     ]
+    },
+    "det12w_fa15": {
+     "mean": 0.04596726862302483,
+     "ci95": [
+      0.018058690744920947,
+      0.0744920993227991
+     ]
+    },
+    "utility_fa15": {
+     "mean": 0.02227949413934669,
+     "ci95": [
+      0.006889594702953529,
+      0.03778935132245561
+     ]
+    }
+   },
+   "passes": true,
+   "validation": {
+    "hospitals": {
+     "A": {
+      "threshold": 0.05217507044475347,
+      "auroc": 0.8291488031167498,
+      "auprc": 0.12402504821632578,
+      "precision_at_threshold": 0.11436813698120231,
+      "sensitivity": 0.4888623707239459,
+      "specificity": 0.9230563999741285,
+      "precision": 0.11436813698120231,
+      "f1": 0.18536953242835597,
+      "flagged_rate": 0.5954198473282443,
+      "flagged_6h_rate": 0.5038167938931297,
+      "alert_in_12h_rate": 0.5534351145038168,
+      "false_alert_rate": 0.1497326203208556,
+      "utility": 0.3921354010946272,
+      "raw_utility": -734.5666666663114
+     },
+     "B": {
+      "threshold": 0.049628034432518564,
+      "auroc": 0.8667458228854804,
+      "auprc": 0.13430038575352854,
+      "precision_at_threshold": 0.10100369783412573,
+      "sensitivity": 0.5571095571095571,
+      "specificity": 0.9292061167778758,
+      "precision": 0.10100369783412573,
+      "f1": 0.17100438243448707,
+      "flagged_rate": 0.7016574585635359,
+      "flagged_6h_rate": 0.47513812154696133,
+      "alert_in_12h_rate": 0.6629834254143646,
+      "false_alert_rate": 0.14773103676714144,
+      "utility": 0.4176639595465324,
+      "raw_utility": -431.47777777747933
+     }
+    },
+    "det_fa15": 0.6388261851015802,
+    "det6_fa15": 0.49209932279909707,
+    "fa_rate": 0.14872733322242554,
+    "precision_at_threshold": 0.10810944535154124,
+    "auprc": 0.12822607828127822,
+    "auroc": 0.8493610312416522,
+    "sepsis_patients": 443,
+    "non_sepsis_patients": 6011,
+    "det12w_fa15": 0.5981941309255079,
+    "utility_fa15": 0.40245634413598175
+   }
+  }
+ },
+ "chosen": "W3",
+ "stage_2": {
+  "reference": {
+   "hospitals": {
+    "A": {
+     "threshold": 0.04714683828255885,
+     "det_fa15": 0.5797101449275363,
+     "det6_fa15": 0.4782608695652174,
+     "fa_rate": 0.15976331360946747,
+     "det12w_fa15": 0.5652173913043478,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8127676839566447,
+     "auprc": 0.12603950745101936,
+     "hourly_sensitivity": 0.4856711915535445,
+     "hourly_specificity": 0.9181090198303856,
+     "hourly_precision": 0.11029285836615858
+    },
+    "B": {
+     "threshold": 0.046175361535389904,
+     "det_fa15": 0.65625,
+     "det6_fa15": 0.4895833333333333,
+     "fa_rate": 0.14908854166666666,
+     "det12w_fa15": 0.6041666666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8487984167241367,
+     "auprc": 0.11172434968429366,
+     "hourly_sensitivity": 0.4923580786026201,
+     "hourly_specificity": 0.9181963353802084,
+     "hourly_precision": 0.08321033210332103
+    }
+   },
+   "det_fa15": 0.6111111111111112,
+   "det6_fa15": 0.4829059829059829,
+   "fa_rate": 0.1543997383055283,
+   "det12w_fa15": 0.5811965811965812,
+   "utility_fa15": 0.36726113904806457,
+   "auroc": 0.8298518997272987,
+   "auprc": 0.1176514629218352,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057
+  },
+  "candidate": {
+   "hospitals": {
+    "A": {
+     "threshold": 0.05217507044475347,
+     "det_fa15": 0.6159420289855072,
+     "det6_fa15": 0.5362318840579711,
+     "fa_rate": 0.1525312294543064,
+     "det12w_fa15": 0.5797101449275363,
+     "sepsis_patients": 138,
+     "non_sepsis_patients": 1521,
+     "auroc": 0.8159667374189936,
+     "auprc": 0.1381735385275262,
+     "hourly_sensitivity": 0.5211161387631976,
+     "hourly_specificity": 0.9133799930640941,
+     "hourly_precision": 0.11170384739734886
+    },
+    "B": {
+     "threshold": 0.049628034432518564,
+     "det_fa15": 0.6458333333333334,
+     "det6_fa15": 0.4479166666666667,
+     "fa_rate": 0.146484375,
+     "det12w_fa15": 0.6041666666666666,
+     "sepsis_patients": 96,
+     "non_sepsis_patients": 1536,
+     "auroc": 0.8569384367397412,
+     "auprc": 0.14896669971905263,
+     "hourly_sensitivity": 0.4868995633187773,
+     "hourly_specificity": 0.9292428757223055,
+     "hourly_precision": 0.09401349072512648
+    }
+   },
+   "det_fa15": 0.6282051282051282,
+   "det6_fa15": 0.5,
+   "fa_rate": 0.14949296696107295,
+   "det12w_fa15": 0.5897435897435898,
+   "utility_fa15": 0.38847357034264995,
+   "auroc": 0.8348806123483778,
+   "auprc": 0.1426249748351578,
+   "sepsis_patients": 234,
+   "non_sepsis_patients": 3057
+  },
+  "change": {
+   "det_fa15": {
+    "mean": 0.01750854700854701,
+    "ci95": [
+     -0.021367521367521403,
+     0.05555555555555558
+    ]
+   },
+   "det6_fa15": {
+    "mean": 0.017335470085470085,
+    "ci95": [
+     -0.01709401709401709,
+     0.05128205128205132
+    ]
+   },
+   "fa_rate": {
+    "mean": -0.004886490022898266,
+    "ci95": [
+     -0.013738959764474978,
+     0.0032711808963035716
+    ]
+   },
+   "det12w_fa15": {
+    "mean": 0.00830982905982906,
+    "ci95": [
+     -0.02564102564102566,
+     0.042735042735042805
+    ]
+   },
+   "utility_fa15": {
+    "mean": 0.021416526971828685,
+    "ci95": [
+     0.002033276557395525,
+     0.04097432320717315
+    ]
+   }
+  }
+ },
+ "decision": {
+  "adopted": true,
+  "candidate": "W3"
+ }
+}

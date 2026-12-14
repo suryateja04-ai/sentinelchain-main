@@ -1,0 +1,36 @@
+{
+ "version": "phase6-fedtrees-signature-20261214",
+ "manifest": {
+  "MANIFEST.json": "a5723e4b6d2022d5467f441557372fad4dce6ae04b4ffc707c5c5c5dd25ddd20",
+  "config.json": "1f45d34ab5bf6c599dc2cdf143ed0be02ece69364fe13c174d104eda955072e3",
+  "ensemble_A.joblib": "5e49ceee0075643372c1b8d188ecc47cf462a719d3faa1f13cdb02a95571750f",
+  "ensemble_B.joblib": "91c4b8d8c0ac218456496fe428ca33622d7add59f293e79300033a8dafd68702",
+  "lstm.pt": "7f30dbb472800f563deea6e23eecf89c0525bbb38db55afb6168a2bdaa023d93",
+  "preprocessor.json": "2cdc4e0c365f9926814b8d80d6bb5ad316285c3da58792ee78277c5899701c6d",
+  "trees_lightgbm_federated_signature.joblib": "f6baf123e3cce3d32bd9b0b4bbc60e4d1bdf59fcb42675f92eb0a8aa51beaada",
+  "trees_xgb_federated_signature.joblib": "7ff391e00ba34d7a29e90116a3497ef6b7bbc7c56703b26c62f1842e605a8c25",
+  "trf.pt": "e8b3eac7f9a2f6a448fd3b2b724d5b3df1a23d4474708e18f7d62833d5a64cea"
+ },
+ "signatures": [
+  {
+   "role": "ml_engineer",
+   "signer": "ml-engineer (demo key)",
+   "public": {
+    "name": "ml-engineer (demo key)",
+    "sign": "zUToHPDQ345aS9U7Tu3Zo4GOaV4jvOQg4gwGRsmTCSM=",
+    "kex": "YP4chqiDRtVjS8E9WzRlk4Nz9hnAFxS9+ZKyFvD7a2Q="
+   },
+   "signature": "Vt/FRqTb0bM5NeCtCyx9IAsiQ0q5GpI3yQYFFMLwCjxe4WDFcwQHyjXSc39pMV6mgaId2cQgL1BhJ104mHibAg=="
+  },
+  {
+   "role": "clinical_safety_officer",
+   "signer": "clinical-safety-officer (demo key)",
+   "public": {
+    "name": "clinical-safety-officer (demo key)",
+    "sign": "XCFDdNisMpIiKDOWonOyqj0pU6cT7UUmFjqY8K1BD3U=",
+    "kex": "d4wVqhaWG2hQIUK1/g3L2McYn4Le+Y+MIfq2Ilfz1VQ="
+   },
+   "signature": "onuE4J+p6YHI/Z/dzfcV0cMDYBsGVzGRZumkbqXzRP9cVFT9MjAzfAyr3JczDpDmajhkS7kD2zKKuSjmeFY9AQ=="
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "sepsis_patients": 234,
+ "median_lead_h": {
+  "phase4": 31.0,
+  "phase6": 25.0
+ },
+ "warned_by_both": 134,
+ "among_both": {
+  "earlier": 37,
+  "same_hour": 56,
+  "later": 41,
+  "median_change_h": 0.0
+ },
+ "warned_only_by_phase6": {
+  "n": 13,
+  "lead_h": [
+   1,
+   2,
+   3,
+   3,
+   4,
+   4,
+   6,
+   11,
+   12,
+   22,
+   23,
+   28,
+   28
+  ],
+  "less_than_6h": 6
+ },
+ "warned_only_by_phase4": {
+  "n": 9,
+  "lead_h": [
+   2,
+   3,
+   4,
+   4,
+   6,
+   11,
+   12,
+   29,
+   34
+  ]
+ }
+}

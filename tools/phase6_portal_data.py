@@ -6,6 +6,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TESTS = int(os.environ.get("TESTS_PASSED", "56"))
 R = os.path.join(ROOT, "federated-learning", "phase6", "results")
 sec = json.load(open(os.path.join(R, "security_demo.json")))
 fed = json.load(open(os.path.join(R, "fed_trees.json"))) if os.path.exists(os.path.join(R, "fed_trees.json")) else None
@@ -46,7 +47,7 @@ d = {
     "agents": {"own_ward": B["agents"]["clinician own ward"],
                "denied": [{"who": k, "result": v} for k, v in B["agents"].items() if isinstance(v, str)],
                "tampered": {k: v for k, v in B["agents"]["tampered primary bundle"].items() if k != "registry_errors"}},
-    "tests": 54,
+    "tests": TESTS,
 }
 if fed:
     seeds = sorted(k for k in fed if k.startswith("seed_"))
@@ -59,6 +60,25 @@ if fed:
                                 "uhi": fed[s]["federated_vs_local"]["utility_fa15"]["ci95"][1]} for s in seeds],
                      "adopted": fed.get("decision", {}).get("adopted"), "rule": fed.get("decision", {}).get("rule"),
                      "numbers_per_hospital": fed["protocol"]["numbers_sent_per_hospital"], "bins": fed["protocol"]["max_bins"]}
+pf = os.path.join(R, "fed_trees_plus.json")
+if os.path.exists(pf) and "accuracy" in d:
+    pl = json.load(open(pf)); st1 = pl["stage_1"]; vr = pl["validation_reference"]
+    d["accuracy"]["plus"] = {
+        "val": [{"name": "Phase IV (reference)", "det": vr["det_fa15"], "fa": vr["fa_rate"], "util": vr["utility_fa15"]}]
+               + [{"name": n, "det": st1[k]["validation"]["det_fa15"], "fa": st1[k]["validation"]["fa_rate"], "util": st1[k]["validation"]["utility_fa15"],
+                   "d": st1[k]["change_vs_phase4"]["det_fa15"]["mean"], "lo": st1[k]["change_vs_phase4"]["det_fa15"]["ci95"][0],
+                   "hi": st1[k]["change_vs_phase4"]["det_fa15"]["ci95"][1], "passes": st1[k]["passes"]}
+                  for k, n in (("F3", "F3 · federated trees, 3 seeds"), ("W3", "W3 · F3 + signature features"))],
+        "chosen": pl["chosen"], "adopted": pl.get("decision", {}).get("adopted"), "n_signature": len(pl["signature_features"])}
+    if "stage_2" in pl:
+        r_, c_, ch = pl["stage_2"]["reference"], pl["stage_2"]["candidate"], pl["stage_2"]["change"]
+        d["accuracy"]["plus"]["confirm"] = [
+            {"m": "Sepsis patients warned before onset", "a": r_["det_fa15"], "b": c_["det_fa15"], "d": ch["det_fa15"]["mean"], "lo": ch["det_fa15"]["ci95"][0], "hi": ch["det_fa15"]["ci95"][1], "pct": True},
+            {"m": "Warned ≥ 6 h before onset", "a": r_["det6_fa15"], "b": c_["det6_fa15"], "d": ch["det6_fa15"]["mean"], "lo": ch["det6_fa15"]["ci95"][0], "hi": ch["det6_fa15"]["ci95"][1], "pct": True},
+            {"m": "Non-sepsis patients with a false alert", "a": r_["fa_rate"], "b": c_["fa_rate"], "d": ch["fa_rate"]["mean"], "lo": ch["fa_rate"]["ci95"][0], "hi": ch["fa_rate"]["ci95"][1], "pct": True},
+            {"m": "Utility (official challenge score)", "a": r_["utility_fa15"], "b": c_["utility_fa15"], "d": ch["utility_fa15"]["mean"], "lo": ch["utility_fa15"]["ci95"][0], "hi": ch["utility_fa15"]["ci95"][1], "pct": False},
+            {"m": "AUROC (hourly)", "a": r_["auroc"], "b": c_["auroc"], "pct": False}]
+        d["accuracy"]["plus"]["patients"] = [r_["sepsis_patients"], r_["non_sepsis_patients"]]
 os.makedirs(os.path.join(ROOT, "tools", "portal_data"), exist_ok=True)
 json.dump(d, open(os.path.join(ROOT, "tools", "portal_data", "phase6.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("written tools/portal_data/phase6.json")

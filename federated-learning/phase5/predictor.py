@@ -1,6 +1,6 @@
 """Phase V prediction engine: scores every ICU hour of a patient with a verified model bundle.
 
-BundlePredictor(bundle) loads a Phase-III or Phase-IV bundle (trees, federated networks,
+BundlePredictor(bundle) loads a Phase-III, Phase-IV or Phase-VI bundle (trees, federated networks,
 preprocessor, per-hospital calibrators, weights, thresholds) and returns, for each hour:
   risk               calibrated ensemble probability
   members            each member's calibrated probability
@@ -46,13 +46,30 @@ class BundlePredictor:
         self.ens = {h: joblib.load(os.path.join(bundle, f"ensemble_{h}.joblib")) for h in "AB"}
         self.thr = {h: self.cfg["thresholds"][h]["fa_15"] for h in "AB"}
         self.feature_names = self.cfg.get("tree_features")
+        self.uses_signature = any(t.get("signature") for t in self.trees.values())
 
     # ---------------------------------------------------------------- inputs
     def tree_matrix(self, x, iculos):
+        """History features (and, for Phase-VI bundles, the vital-sign signature features) for every hour."""
         f, names = history_features(x, iculos)
+        X = np.concatenate([f, (np.arange(len(x)) + 1)[:, None]], 1).astype(np.float32)
+        if self.uses_signature:
+            from phase6.signature import signature_features, signature_names
+            X = np.concatenate([X, signature_features(x)], 1)
+            names = names + ["hours_available"] + signature_names()
+        else:
+            names = names + ["hours_available"]
         if self.feature_names is None:
-            self.feature_names = names + ["hours_available"]
-        return np.concatenate([f, (np.arange(len(x)) + 1)[:, None]], 1).astype(np.float32)
+            self.feature_names = names
+        return X
+
+    @staticmethod
+    def tree_input(t, X):
+        """What a tree member reads: federated trees use the hospitals' shared bin edges."""
+        if "edges" in t:
+            from phase6.fed_trees import apply_bins
+            return apply_bins(X, t["edges"])
+        return X
 
     def windows(self, x, iculos):
         w = VarWindowSet([Patient("p", x, np.zeros(len(x), np.int8), iculos)], 16); w.prepare(self.prep)
@@ -63,8 +80,10 @@ class BundlePredictor:
         x = np.asarray(x, np.float32)
         iculos = np.arange(1, len(x) + 1, dtype=np.float32) if iculos is None else np.asarray(iculos, np.float32)
         X = self.tree_matrix(x, iculos)
-        raw = {k: sum(np.mean([m.predict_proba(X)[:, 1] for m in ms], 0) * w for ms, w in zip(t["models"], t["train_rows"])) / sum(t["train_rows"])
-               for k, t in self.trees.items()}
+        raw = {}
+        for k, t in self.trees.items():
+            Xt = self.tree_input(t, X)
+            raw[k] = sum(np.mean([m.predict_proba(Xt)[:, 1] for m in ms], 0) * w for ms, w in zip(t["models"], t["train_rows"])) / sum(t["train_rows"])
         w = self.windows(x, iculos)
         xb = torch.from_numpy(w.batch(np.arange(len(w))))
         with torch.no_grad():

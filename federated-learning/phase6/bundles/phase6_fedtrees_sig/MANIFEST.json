@@ -1,0 +1,66 @@
+{
+ "verification": {
+  "kept_trees_vs_adoption_runs_max_abs_diff": 1.7881393432617188e-07,
+  "dev_confirm": {
+   "det_fa15": {
+    "bundle": 0.6282051282051282,
+    "adoption_test": 0.6282051282051282
+   },
+   "det6_fa15": {
+    "bundle": 0.5,
+    "adoption_test": 0.5
+   },
+   "fa_rate": {
+    "bundle": 0.14949296696107295,
+    "adoption_test": 0.14949296696107295
+   },
+   "utility_fa15": {
+    "bundle": 0.38847357034264995,
+    "adoption_test": 0.38847357034264995
+   },
+   "auroc": {
+    "bundle": 0.8348769110232546,
+    "adoption_test": 0.8348806123483778
+   }
+  },
+  "thresholds": {
+   "A": 0.05217506821970731,
+   "B": 0.04962800539127944
+  },
+  "match": true
+ },
+ "files": {
+  "config.json": {
+   "sha256": "1f45d34ab5bf6c599dc2cdf143ed0be02ece69364fe13c174d104eda955072e3",
+   "bytes": 705
+  },
+  "ensemble_A.joblib": {
+   "sha256": "5e49ceee0075643372c1b8d188ecc47cf462a719d3faa1f13cdb02a95571750f",
+   "bytes": 5506
+  },
+  "ensemble_B.joblib": {
+   "sha256": "91c4b8d8c0ac218456496fe428ca33622d7add59f293e79300033a8dafd68702",
+   "bytes": 5010
+  },
+  "lstm.pt": {
+   "sha256": "7f30dbb472800f563deea6e23eecf89c0525bbb38db55afb6168a2bdaa023d93",
+   "bytes": 126127
+  },
+  "preprocessor.json": {
+   "sha256": "2cdc4e0c365f9926814b8d80d6bb5ad316285c3da58792ee78277c5899701c6d",
+   "bytes": 2326
+  },
+  "trees_lightgbm_federated_signature.joblib": {
+   "sha256": "f6baf123e3cce3d32bd9b0b4bbc60e4d1bdf59fcb42675f92eb0a8aa51beaada",
+   "bytes": 2835660
+  },
+  "trees_xgb_federated_signature.joblib": {
+   "sha256": "7ff391e00ba34d7a29e90116a3497ef6b7bbc7c56703b26c62f1842e605a8c25",
+   "bytes": 8579241
+  },
+  "trf.pt": {
+   "sha256": "e8b3eac7f9a2f6a448fd3b2b724d5b3df1a23d4474708e18f7d62833d5a64cea",
+   "bytes": 302174
+  }
+ }
+}
