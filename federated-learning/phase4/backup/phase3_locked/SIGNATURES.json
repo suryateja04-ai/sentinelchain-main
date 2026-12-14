@@ -1,0 +1,38 @@
+{
+ "version": "phase3-locked-v1",
+ "manifest": {
+  "MANIFEST.json": "635a0e877c59f115559a464bfdcd54f7618b4f2ee26f7e8be3cd9f711d56e36a",
+  "config.json": "07165bda2a05a6e92d370c927cf9d0985ac4612126fa01750b559e7cc8350d01",
+  "ensemble_A.joblib": "3157de90c2d3f9ccc3903c270416d728f1b55e9d2b85d84cf28938d34598369d",
+  "ensemble_B.joblib": "8c8bf0e5e0aa6e4f9006e7cbf3580cb4d073a91ab519804d21134f9ccaa50765",
+  "final_results.json": "84ca76cfa33057f4032e824c69735a30405144451b8ca4b9dc6224ee7c2b736a",
+  "final_spec.json": "4f124cdfbb40752f8be93ff5436ff90815ac554b773b1f65cec726aca328fca7",
+  "lstm_base.pt": "b33d8759577e9569d58d58d773ad0a7ac48c883da1b8bd213c7a2bec1337998e",
+  "preprocessor.json": "497243e960be60eb7ad747b28df50d153a07814a2609be1f8493e67a340417e4",
+  "trees_lightgbm.joblib": "5ce5c90447b1899dbe6957c578e1e6dd9d6d406b206e13b9f23e5d4a9cfe5730",
+  "trees_xgb_ensemble5.joblib": "0e3d2fd0acaea070a11d8687f77be6e225815ba42fc532c241c808f28ee7e67b",
+  "trf_base.pt": "bb939f5da891e98966ad2cc6cc3be246dad5ce087c7093dd2915c2e3997cb79a"
+ },
+ "signatures": [
+  {
+   "role": "ml_engineer",
+   "signer": "ml-engineer (demo key)",
+   "public": {
+    "name": "ml-engineer (demo key)",
+    "sign": "zUToHPDQ345aS9U7Tu3Zo4GOaV4jvOQg4gwGRsmTCSM=",
+    "kex": "kBH79Irp47aszVKL49Od16mZmT/wDC2Nit+hj42YEgw="
+   },
+   "signature": "UhQ/d1moIvGxDrf67IlEwGMpf9EJCOfysmSUBz7XbTFv5c/qGVMza9L++iD6tCWBrRfdDm6vHh7m33AcmblJDA=="
+  },
+  {
+   "role": "clinical_safety_officer",
+   "signer": "clinical-safety-officer (demo key)",
+   "public": {
+    "name": "clinical-safety-officer (demo key)",
+    "sign": "XCFDdNisMpIiKDOWonOyqj0pU6cT7UUmFjqY8K1BD3U=",
+    "kex": "3giIm3qunoC4KtL38NYxcns8g/VVFMkNGYaxg9SSzBA="
+   },
+   "signature": "G9gVXa6vp3OfJ9VvXlHXoQjCD+SFtau8pzqI13dTlFasKFkH2qEDF44XB1dOtOmAMg0wtMdifrzH0BscX11DCQ=="
+  }
+ ]
+}

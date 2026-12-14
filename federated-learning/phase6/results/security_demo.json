@@ -1,0 +1,415 @@
+{
+ "vault": {
+  "A": {
+   "files": 20336,
+   "round_trip_identical": 20336,
+   "plain_MB": 131.4,
+   "encrypted_MB": 132.0,
+   "encrypt_seconds": 1.2,
+   "decrypt_check_seconds": 0.7,
+   "plaintext_visible_in_encrypted_file": false,
+   "patient_values_in_index": false,
+   "wards": {
+    "ICU-other": 9522,
+    "SICU": 5470,
+    "MICU": 5344
+   },
+   "attacks": {
+    "wrong master secret": "refused: decryption failed: wrong key, wrong context or modified data",
+    "opened as the other hospital": "refused: vault belongs to another hospital",
+    "one byte of a file changed": "refused: decryption failed: wrong key, wrong context or modified data",
+    "file replaced by another patient's file": "refused: decryption failed: wrong key, wrong context or modified data"
+   }
+  },
+  "B": {
+   "files": 20000,
+   "round_trip_identical": 20000,
+   "plain_MB": 123.7,
+   "encrypted_MB": 124.2,
+   "encrypt_seconds": 1.1,
+   "decrypt_check_seconds": 0.6,
+   "plaintext_visible_in_encrypted_file": false,
+   "patient_values_in_index": false,
+   "wards": {
+    "MICU": 6923,
+    "SICU": 6982,
+    "ICU-other": 6095
+   },
+   "attacks": {
+    "wrong master secret": "refused: decryption failed: wrong key, wrong context or modified data",
+    "opened as the other hospital": "refused: vault belongs to another hospital",
+    "one byte of a file changed": "refused: decryption failed: wrong key, wrong context or modified data",
+    "file replaced by another patient's file": "refused: decryption failed: wrong key, wrong context or modified data"
+   }
+  }
+ },
+ "access": {
+  "matrix": {
+   "admin.a (administrator)": {
+    "read identified record, own ward": "denied",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "denied",
+    "run local federated training": "denied",
+    "create user account": "allowed",
+    "read audit log": "allowed"
+   },
+   "dr.micu (clinician)": {
+    "read identified record, own ward": "allowed",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "allowed",
+    "run local federated training": "denied",
+    "create user account": "denied",
+    "read audit log": "denied"
+   },
+   "dr.sicu (clinician)": {
+    "read identified record, own ward": "allowed",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "allowed",
+    "run local federated training": "denied",
+    "create user account": "denied",
+    "read audit log": "denied"
+   },
+   "nurse.micu (nurse)": {
+    "read identified record, own ward": "allowed",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "denied",
+    "run local federated training": "denied",
+    "create user account": "denied",
+    "read audit log": "denied"
+   },
+   "analyst (data_analyst)": {
+    "read identified record, own ward": "denied",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "allowed",
+    "assess sepsis risk (own ward)": "denied",
+    "run local federated training": "denied",
+    "create user account": "denied",
+    "read audit log": "denied"
+   },
+   "ml.eng (ml_engineer)": {
+    "read identified record, own ward": "denied",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "denied",
+    "run local federated training": "allowed",
+    "create user account": "denied",
+    "read audit log": "denied"
+   },
+   "privacy (privacy_officer)": {
+    "read identified record, own ward": "denied",
+    "read identified record, other ward": "denied",
+    "read de-identified record": "denied",
+    "assess sepsis risk (own ward)": "denied",
+    "run local federated training": "denied",
+    "create user account": "denied",
+    "read audit log": "allowed"
+   }
+  },
+  "scenarios": {
+   "outsider with no account": "denied: login failed",
+   "no session token": "denied: no valid session",
+   "forged session token": "denied: no valid session",
+   "correct password, wrong one-time code": "denied: login failed",
+   "correct login after 5 wrong passwords (locked 15 min)": "denied: account locked",
+   "Hospital B account at Hospital A": "denied: login failed",
+   "session idle for 16 minutes": "denied: session expired",
+   "break-glass without a reason": "denied: patient not in your ward",
+   "break-glass with a reason": "allowed (flagged for review)"
+  },
+  "audit": {
+   "entries": 86,
+   "chain_ok": true,
+   "allowed": 34,
+   "denied": 52,
+   "break_glass_for_review": 1,
+   "raw_patient_ids_in_log": false,
+   "one_decision_edited": {
+    "detected": true,
+    "at_entry": 43,
+    "reason": "entry content changed"
+   },
+   "one_entry_deleted": {
+    "detected": true,
+    "at_entry": 43,
+    "reason": "chain broken (entry removed, inserted or reordered)"
+   }
+  },
+  "roles": {
+   "clinician": [
+    "alert:ack",
+    "record:read",
+    "risk:assess"
+   ],
+   "nurse": [
+    "alert:ack",
+    "record:read",
+    "risk:view"
+   ],
+   "data_analyst": [
+    "record:read_deidentified"
+   ],
+   "ml_engineer": [
+    "monitor:read",
+    "training:run"
+   ],
+   "administrator": [
+    "audit:read",
+    "user:manage"
+   ],
+   "privacy_officer": [
+    "audit:read"
+   ]
+  }
+ },
+ "bundles": {
+  "signed": {
+   "primary": {
+    "version": "phase4-proposed-v1",
+    "files": 9,
+    "ok": true
+   },
+   "fallback": {
+    "version": "phase3-locked-v1",
+    "files": 11,
+    "ok": true
+   }
+  },
+  "tamper_cases": {
+   "threshold edited in config.json": {
+    "accepted": false,
+    "reasons": [
+     "file(s) changed or missing: config.json"
+    ]
+   },
+   "one byte of a network's parameters changed": {
+    "accepted": false,
+    "reasons": [
+     "file(s) changed or missing: trf.pt"
+    ]
+   },
+   "extra file added": {
+    "accepted": false,
+    "reasons": [
+     "unexpected file(s): extra_model.joblib"
+    ]
+   },
+   "edited and signed by the ML engineer alone": {
+    "accepted": false,
+    "reasons": [
+     "missing valid signature of: clinical_safety_officer"
+    ]
+   },
+   "one person signs in both roles": {
+    "accepted": false,
+    "reasons": [
+     "missing valid signature of: clinical_safety_officer"
+    ]
+   },
+   "re-signed with an outsider's keys": {
+    "accepted": false,
+    "reasons": [
+     "missing valid signature of: ml_engineer, clinical_safety_officer"
+    ]
+   }
+  },
+  "agents": {
+   "clinician own ward": {
+    "model_version": "phase4-proposed-20261204",
+    "used_fallback": false,
+    "patient_in_trace": "P-fd4279cfb63f",
+    "raw_id_in_trace": false
+   },
+   "nurse.micu -> MICU": "denied: nurse may not risk:assess",
+   "analyst -> MICU": "denied: data_analyst may not risk:assess",
+   "dr.micu -> SICU": "denied: patient not in your ward",
+   "tampered primary bundle": {
+    "model_version": "phase3-locked-20261203",
+    "used_fallback": true,
+    "registry_errors": [
+     "bundle copy: refused \u2013 file(s) changed or missing: trf.pt"
+    ]
+   }
+  }
+ },
+ "federated": {
+  "model": "event_lstm_w16",
+  "patients_per_hospital": 2500,
+  "cohort": "train_dev only (80 % train / 20 % check, split inside the demo)",
+  "rounds": [
+   {
+    "round": 1,
+    "attacks": {},
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "n": 77674,
+      "status": "accepted",
+      "reasons": [],
+      "update_norm": 2.147335,
+      "cosine_to_others": 0.3356,
+      "stage": "orchestrator agent"
+     },
+     {
+      "client": "B",
+      "n": 75839,
+      "status": "accepted",
+      "reasons": [],
+      "update_norm": 2.224691,
+      "cosine_to_others": 0.3356,
+      "stage": "orchestrator agent"
+     }
+    ],
+    "accepted": 2,
+    "weighted_val_auroc": 0.7724851482446478,
+    "envelope_bytes": 168051,
+    "parameters_bytes": 122628,
+    "round_seconds": 6.79
+   },
+   {
+    "round": 2,
+    "attacks": {
+     "mitm_modify": "A",
+     "forged": "B"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "signature invalid: message not from the registered sender or modified in transit"
+      ]
+     },
+     {
+      "client": "B",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "signature invalid: message not from the registered sender or modified in transit"
+      ]
+     },
+     {
+      "client": "B",
+      "n": 75839,
+      "status": "accepted",
+      "reasons": [],
+      "update_norm": 1.573916,
+      "stage": "orchestrator agent"
+     }
+    ],
+    "accepted": 1,
+    "weighted_val_auroc": 0.7496266427804074,
+    "envelope_bytes": 168050,
+    "parameters_bytes": 122628,
+    "round_seconds": 5.67
+   },
+   {
+    "round": 3,
+    "attacks": {
+     "replay": "B",
+     "global_tamper": "A"
+    },
+    "client_events": [
+     {
+      "client": "A",
+      "event": "global model refused",
+      "reason": "signature invalid: message not from the registered sender or modified in transit"
+     }
+    ],
+    "decisions": [
+     {
+      "client": "B",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "stale round 2 (current 3)"
+      ]
+     }
+    ],
+    "accepted": 0,
+    "weighted_val_auroc": 0.7496266427804074,
+    "envelope_bytes": 168050,
+    "parameters_bytes": 122628,
+    "round_seconds": 3.17
+   },
+   {
+    "round": 4,
+    "attacks": {
+     "scale": "B"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "n": 77674,
+      "status": "accepted",
+      "reasons": [],
+      "update_norm": 1.779963,
+      "cosine_to_others": 0.1519,
+      "stage": "orchestrator agent"
+     },
+     {
+      "client": "B",
+      "n": 75839,
+      "status": "rejected",
+      "reasons": [
+       "update 13.6x larger than other hospitals"
+      ],
+      "update_norm": 24.17477,
+      "cosine_to_others": 0.1519,
+      "stage": "orchestrator agent"
+     }
+    ],
+    "accepted": 1,
+    "weighted_val_auroc": 0.764252346979933,
+    "envelope_bytes": 168051,
+    "parameters_bytes": 122628,
+    "round_seconds": 5.11
+   }
+  ],
+  "training_seconds": 20.7,
+  "audit": {
+   "chain_ok": true,
+   "rounds_checked": 4,
+   "all_signatures_ok": true,
+   "all_aggregates_recomputed_equal": true,
+   "ok": true
+  },
+  "insider_edits_stored_update": {
+   "detected": true,
+   "detail": [
+    {
+     "round": 1,
+     "accepted": [
+      "A",
+      "B"
+     ],
+     "signatures_ok": false,
+     "aggregate_matches_ledger": false
+    }
+   ]
+  },
+  "insider_edits_ledger_hash": {
+   "detected": true,
+   "reason": "entry content changed"
+  },
+  "server_operator_swaps_model_and_resigns_ledger": {
+   "chain_valid": true,
+   "detected": true,
+   "how": "aggregate recomputed from the hospitals' signed updates differs from the ledger"
+  },
+  "cost": {
+   "parameters_bytes": 125581,
+   "envelope_bytes": 167783,
+   "seal_ms": 1.2,
+   "unseal_verify_ms": 1.0
+  }
+ },
+ "seconds": 103
+}

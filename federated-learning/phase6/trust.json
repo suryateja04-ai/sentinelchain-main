@@ -1,0 +1,19 @@
+{
+ "note": "public keys only - the matching private keys are held by the two approvers, never in the repository",
+ "trust": {
+  "ml_engineer": [
+   {
+    "name": "ml-engineer (demo key)",
+    "sign": "zUToHPDQ345aS9U7Tu3Zo4GOaV4jvOQg4gwGRsmTCSM=",
+    "kex": "kBH79Irp47aszVKL49Od16mZmT/wDC2Nit+hj42YEgw="
+   }
+  ],
+  "clinical_safety_officer": [
+   {
+    "name": "clinical-safety-officer (demo key)",
+    "sign": "XCFDdNisMpIiKDOWonOyqj0pU6cT7UUmFjqY8K1BD3U=",
+    "kex": "3giIm3qunoC4KtL38NYxcns8g/VVFMkNGYaxg9SSzBA="
+   }
+  ]
+ }
+}

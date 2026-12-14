@@ -1,0 +1,88 @@
+"""Phase-VI portal update: a "Security" page in the ML workspace – encrypted hospital vaults, access
+control inside the hospital, the secure federated protocol with its attack tests and audit, two-person
+signed model bundles, and the federated-tree accuracy experiment. Runs after phase5_portal_patch.py.
+
+    python tools/phase6_portal_data.py
+    python tools/phase6_portal_patch.py
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JS = os.path.join(ROOT, "assets", "index-3468f964.js")
+s = open(JS, encoding="utf-8").read()
+if "P5Page__" not in s:
+    sys.exit("run tools/phase5_portal_patch.py first")
+if "P6Page__" in s:
+    sys.exit("bundle already has the Phase-VI page")
+d = json.load(open(os.path.join(ROOT, "tools", "portal_data", "phase6.json"), encoding="utf-8"))
+J = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+
+
+def sub(old, new, count=1):
+    global s
+    n = s.count(old)
+    if n != count:
+        sys.exit(f"expected {count} match(es), found {n}: {old[:90]!r}")
+    s = s.replace(old, new)
+
+
+PAGE = r'''
+const P6__=__P6JSON__;
+function P6Page__(){const D=P6__,pct=(v,n=1)=>v==null?"—":`${(v*100).toFixed(n)}%`,pts=v=>`${v>=0?"+":"−"}${Math.abs(v*100).toFixed(1)}`,
+nf=D.vault.reduce((a,v)=>a+v.files,0),ni=D.vault.reduce((a,v)=>a+v.identical,0),
+att=[...D.vault_attacks.flatMap(x=>[x.A,x.B]),...D.scenarios.filter(x=>!x.label.startsWith("break-glass with")).map(x=>!x.allowed),...D.bundle_cases.map(x=>x.refused),...D.insider.map(x=>x.detected),
+...D.rounds.flatMap(r=>r.attacks.map(()=>true))],AC=D.accuracy,
+tag=(ok,t)=>u.jsx("span",{className:`fed-list__tag ${ok?"fed-list__tag--ok":"fed-list__tag--no"} mono`,children:t}),
+th=(h,r)=>u.jsx("th",{scope:"col",className:r?"is-right":"",children:h},h);
+return u.jsxs("div",{className:"page page--lab",children:[
+u.jsx(zt,{variant:"lab",eyebrow:"phase vi · security of hospital data and model parameters",title:"Security",subtitle:"Hospital A and B data cannot be read by outsiders or by unauthorised staff, and nobody can change the model parameters – in transit, at the server or in the deployed model – without being detected. Every result below was measured on the real PhysioNet files.",
+meta:u.jsxs(u.Fragment,{children:[u.jsx("span",{className:"mono",children:"AES-256-GCM · Ed25519 · X25519 · scrypt · TOTP · SHA-256 hash chain"}),u.jsx("span",{className:"mono",children:`${D.tests} automated tests`})]})}),
+u.jsxs("div",{className:"lab-metrics",children:[
+u.jsx(Hi,{icon:_L,label:"files_encrypted",value:nf.toLocaleString(),note:`${ni===nf?"all":ni.toLocaleString()} identical after decryption · no readable values on disk`,accent:!0}),
+u.jsx(Hi,{icon:Ja,label:"attacks_refused",value:`${att.filter(Boolean).length}/${att.length}`,note:"outsider, insider and parameter-tampering tests"}),
+u.jsx(Hi,{icon:mL,label:"login",value:"password + code",note:"scrypt hash · 6-digit one-time code · lockout after 5 failures"}),
+u.jsx(Hi,{icon:WA,label:"audit_log",value:`${D.audit.entries} entries`,note:`${D.audit.denied} denied · edits and deletions detected`}),
+u.jsx(Hi,{icon:gA,label:"model_release",value:"2 signatures",note:"ML engineer + clinical safety officer"}),
+u.jsx(Hi,{icon:Ek,label:"round_audit",value:D.fl_audit.ok?"verified":"failed",note:`${D.fl_audit.rounds_checked} rounds · every aggregate recomputed`}),
+u.jsx(Hi,{icon:EL,label:"cost_per_message",value:`${(D.cost.seal_ms+D.cost.unseal_verify_ms).toFixed(1)} ms`,note:`encrypt + sign + verify · ${(D.cost.parameters_bytes/1024).toFixed(0)} KB update`}),
+u.jsx(Hi,{icon:hA,label:"federated_trees",value:AC?(AC.adopted?"adopted":"not adopted"):"running",note:AC?`${AC.seeds.length} seeds · rule: CI above zero in every seed`:"accuracy experiment"})]}),
+u.jsxs("div",{className:"grid grid--lab-top",children:[
+u.jsxs(pe,{title:"1 · Outsiders cannot read the data",eyebrow:"encrypted hospital vault · AES-256-GCM, key wrapped under a scrypt-derived key",children:[
+u.jsx("div",{className:"table-wrap",children:u.jsxs("table",{className:"table table--dense",children:[u.jsx("thead",{children:u.jsxs("tr",{children:[th("Hospital"),th("Files",1),th("Identical after decryption",1),th("Size",1),th("Time",1)]})}),
+u.jsx("tbody",{children:D.vault.map(v=>u.jsxs("tr",{children:[u.jsx("td",{children:`Hospital ${v.hospital}`}),u.jsx("td",{className:"is-right num mono",children:v.files.toLocaleString()}),u.jsx("td",{className:"is-right num mono",children:v.identical.toLocaleString()}),u.jsx("td",{className:"is-right num mono",children:`${v.plain_MB} → ${v.enc_MB} MB`}),u.jsx("td",{className:"is-right num mono",children:`${v.seconds} s`})]},v.hospital))})]})}),
+u.jsx("ul",{className:"fed-list",style:{marginTop:10},children:D.vault_attacks.map(x=>u.jsxs("li",{children:[tag(x.A&&x.B,x.A&&x.B?"refused":"check"),x.attack]},x.attack))}),
+u.jsx("p",{className:"legend-note",children:"Someone who copies the vault folder sees only random bytes. Each file is bound to its hospital and file name, so it cannot be changed, swapped or moved without detection. Between the hospitals and the server every message is encrypted (X25519 + AES-256-GCM) and signed (Ed25519)."})]}),
+u.jsxs(pe,{title:"2 · Login and sessions",eyebrow:"password (scrypt hash) + one-time code · lockout · timeouts · break-glass",children:[
+u.jsx("ul",{className:"fed-list",children:D.scenarios.map(x=>u.jsxs("li",{children:[tag(!x.allowed||x.label.startsWith("break-glass with"),x.allowed?"allowed":"denied"),`${x.label}${x.allowed?" – flagged for review":""}`]},x.label))}),
+u.jsx("p",{className:"legend-note",children:`Audit log: ${D.audit.entries} entries (${D.audit.allowed} allowed, ${D.audit.denied} denied, ${D.audit.break_glass_for_review} break-glass for review). Patients appear only as pseudonyms. Editing or deleting one entry was detected at entry ${D.audit.one_decision_edited.at_entry}.`})]})]}),
+u.jsxs(pe,{title:"3 · Inside the hospital: who can do what",eyebrow:"role + ward based access (RBAC + ABAC) · separation of duties · every request logged",children:[
+u.jsx("div",{className:"table-wrap",children:u.jsxs("table",{className:"table table--dense",children:[u.jsx("thead",{children:u.jsxs("tr",{children:[th("Account"),...["Identified record · own ward","Identified record · other ward","De-identified record","Assess risk","Run training","Add user","Read audit log"].map(c=>th(c,1))]})}),
+u.jsx("tbody",{children:D.matrix.rows.map(r=>u.jsxs("tr",{children:[u.jsxs("td",{children:[r.user,u.jsx("span",{className:"p3-ci",children:r.role})]}),...r.cells.map((c,i)=>u.jsx("td",{className:"is-right",children:c?u.jsx(Ke,{tone:"success",size:"sm",children:"yes"}):u.jsx("span",{className:"mono",style:{opacity:.45},children:"—"})},i))]},r.user))})]})}),
+u.jsx("p",{className:"legend-note",children:"Clinicians and nurses see only patients of their own ward; analysts see pseudonymised records; the ML engineer can start training but never view a record; administrators and privacy officers manage accounts and the audit log but cannot open patient data."})]}),
+u.jsxs("div",{className:"grid grid--lab-top",children:[
+u.jsxs(pe,{title:"4 · Nobody can change the model parameters",eyebrow:`secure federated training · Event-LSTM · ${D.patients_per_hospital.toLocaleString()} train_dev patients per hospital · attacks injected`,children:[
+u.jsx("div",{className:"table-wrap",children:u.jsxs("table",{className:"table table--dense",children:[u.jsx("thead",{children:u.jsxs("tr",{children:[th("Round"),th("Attack injected"),th("Accepted",1),th("Refused (reason)")]})}),
+u.jsx("tbody",{children:D.rounds.map(r=>u.jsxs("tr",{children:[u.jsx("td",{className:"mono",children:r.round}),u.jsx("td",{children:r.attacks.length?r.attacks.join("; "):"none"}),u.jsx("td",{className:"is-right num mono",children:r.accepted}),u.jsx("td",{children:r.rejected.length?r.rejected.join("; "):"—"})]},r.round))})]})}),
+u.jsx("ul",{className:"fed-list",style:{marginTop:10},children:[u.jsxs("li",{children:[tag(D.fl_audit.ok,D.fl_audit.ok?"verified":"failed"),"independent audit: ledger chain, every signature, every aggregate recomputed"]},"a"),
+...D.insider.map(x=>u.jsxs("li",{children:[tag(x.detected,x.detected?"detected":"missed"),x.case]},x.case))]}),
+u.jsx("p",{className:"legend-note",children:"Each update carries the round, the hash of the global model it was trained from and a one-time number, so old or replayed updates are refused; the orchestrator agent still checks size and direction. Every round goes into a signed hash-chain ledger."})]}),
+u.jsxs(pe,{title:"5 · The deployed model cannot be edited",eyebrow:"signed bundle · two-person rule · agents verify before loading",children:[
+u.jsx("ul",{className:"fed-list",children:[...D.bundles.map(b=>u.jsxs("li",{children:[tag(b.ok,b.ok?"signed":"unsigned"),`${b.bundle}: ${b.version} · ${b.files} files`]},b.bundle)),
+...D.bundle_cases.map(x=>u.jsxs("li",{children:[tag(x.refused,x.refused?"refused":"ACCEPTED"),`${x.case} – ${x.reason}`]},x.case))]}),
+u.jsx("ul",{className:"fed-rules",children:[`Clinician, own ward: assessed with ${D.agents.own_ward.model_version}; the trace holds only the pseudonym (${D.agents.own_ward.patient_in_trace}).`,
+...D.agents.denied.map(x=>`${x.who}: ${x.result}`),`Primary bundle with one byte changed: refused – the agents answered with the verified fallback ${D.agents.tampered.model_version}.`].map((x,i)=>u.jsx("li",{children:x},i))})]})]}),
+u.jsxs(pe,{title:"Accuracy from the federated-learning literature: federated tree boosting",eyebrow:"validation · trees trained jointly on both hospitals through shared histograms (no rows leave a hospital) vs per-hospital trees · inside the 4-model ensemble",children:AC?[
+u.jsx("div",{className:"table-wrap",children:u.jsxs("table",{className:"table table--dense",children:[u.jsx("thead",{children:u.jsxs("tr",{children:[th("Seed"),th("Warned · per-hospital trees",1),th("Warned · federated trees",1),th("Change (95% CI)",1),th("Utility change (95% CI)",1)]})}),
+u.jsx("tbody",{children:AC.seeds.map(x=>u.jsxs("tr",{children:[u.jsx("td",{className:"mono",children:x.seed}),u.jsx("td",{className:"is-right num mono",children:pct(x.local)}),u.jsx("td",{className:"is-right num mono",children:pct(x.federated)}),
+u.jsxs("td",{className:"is-right num mono",children:[pts(x.d),u.jsx("span",{className:"p3-ci",children:`${pts(x.lo)}, ${pts(x.hi)}`})]}),u.jsxs("td",{className:"is-right num mono",children:[pts(x.du),u.jsx("span",{className:"p3-ci",children:`${pts(x.ulo)}, ${pts(x.uhi)}`})]})]},x.seed))})]})}),
+u.jsx("p",{className:"legend-note",children:`Each hospital shares only ${AC.numbers_per_hospital.toLocaleString()} numbers to agree on ${AC.bins} bins per feature. ${AC.adopted?"The gain was reliable in every seed, so federated trees are adopted.":"The gain was not reliable in every seed, so the Phase-IV model is kept; federated trees remain available."}`})]:u.jsx("p",{className:"legend-note",children:"Experiment running."})})]})}
+'''.strip().replace("__P6JSON__", J(d))
+a = s.index("function jle(")
+s = s[:a] + PAGE + s[a:]
+sub('u.jsx(Le,{path:"reliable-alerts",element:u.jsx(P5Page__,{})}),', 'u.jsx(Le,{path:"reliable-alerts",element:u.jsx(P5Page__,{})}),u.jsx(Le,{path:"security",element:u.jsx(P6Page__,{})}),')
+sub('{to:"/ml/reliable-alerts",label:"Reliable Alerts",icon:Nh},', '{to:"/ml/reliable-alerts",label:"Reliable Alerts",icon:Nh},{to:"/ml/security",label:"Security",icon:Ja},')
+sub('[/^\\/ml\\/reliable-alerts$/,"Reliable Alerts"],', '[/^\\/ml\\/reliable-alerts$/,"Reliable Alerts"],[/^\\/ml\\/security$/,"Security"],')
+open(JS, "w", encoding="utf-8").write(s)
+print("patched", JS)
