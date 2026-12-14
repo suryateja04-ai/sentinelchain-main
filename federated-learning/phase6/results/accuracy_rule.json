@@ -1,0 +1,14 @@
+{"registered": "2026-12-14, before the seed-ensemble and signature-feature arms were trained or scored",
+ "reference": "Phase-IV system (XGBoost x5 + patient-balanced LightGBM trained per hospital, Event-LSTM, Transformer)",
+ "candidates": {
+   "F3": "federated histogram trees (XGBoost x5 + patient-balanced LightGBM on both hospitals' binned rows), seed ensemble of seeds 0, 1, 2",
+   "W3": "as F3 plus signature features of the vital signs (time-value and pairwise Levy areas, increments and areas over the last 6 and 12 hours), seed ensemble of seeds 0, 1, 2"},
+ "stage_1_validation": {
+   "pass_if_all": ["paired patient-bootstrap 95% CI of the change in sepsis patients warned at FA-15 (candidate - reference) above 0",
+                   "mean change in PhysioNet utility at FA-15 >= 0"],
+   "choice": "if both pass, W3 is chosen only if its mean change in patients warned is larger than F3's; otherwise F3 (simpler). If none passes, Phase IV is kept and dev_confirm is not scored"},
+ "stage_2_dev_confirm_once": {
+   "thresholds": "per hospital, FA-15 on cross-fitted validation scores; calibrators and weights fitted on validation; nothing re-chosen on dev_confirm",
+   "adopt_if_all": ["mean change in sepsis patients warned > 0", "lower 95% bound of that change above -0.03 (non-inferiority, as in Phase IV)",
+                    "mean change in utility > 0", "mean increase of the false-alert rate at most 0.02"]},
+ "never_used": ["test", "lockbox"]}
