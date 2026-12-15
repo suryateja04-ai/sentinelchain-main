@@ -1,0 +1,344 @@
+{
+ "networks": {
+  "model": "event_lstm_w16",
+  "patients_per_hospital": 2500,
+  "rounds": 4,
+  "same_model": {
+   "val_auroc_plain": [
+    0.7724851482446478,
+    0.771777203583316,
+    0.76909768732651,
+    0.7618665305927268
+   ],
+   "val_auroc_secure": [
+    0.7724851482446478,
+    0.771777203583316,
+    0.7690976585035987,
+    0.7618665017698155
+   ],
+   "max_auroc_difference": 2.8822911279924313e-08,
+   "max_parameter_difference": 1.4901161193847656e-08,
+   "parameters": 30657,
+   "seconds_plain": 26.5,
+   "seconds_secure": 18.2
+  },
+  "privacy": {
+   "what_plain_protocol_server_sees": "Hospital A's exact update (correlation 1.0 after decryption)",
+   "correlation_true_vs_seen_secure": -0.0010756091049619442,
+   "share_of_seen_values_within_true_range": 0.0,
+   "typical_true_value": 340.035236120224,
+   "typical_seen_value": 1069046721.4726706
+  },
+  "attacks": [
+   {
+    "attempt": 1,
+    "attacks": {},
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "aggregated"
+   },
+   {
+    "attempt": 2,
+    "attacks": {
+     "mitm_modify": "A"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "signature invalid: message not from the registered sender or modified in transit"
+      ]
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 3,
+    "attacks": {
+     "forged": "B"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "signature invalid: message not from the registered sender or modified in transit"
+      ]
+     }
+    ],
+    "round_decision": "aggregated"
+   },
+   {
+    "attempt": 4,
+    "attacks": {
+     "replay": "B"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "rejected",
+      "stage": "security layer",
+      "reasons": [
+       "stale round 3 (current 4)"
+      ]
+     }
+    ],
+    "round_decision": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 5,
+    "attacks": {
+     "key_swap": "A"
+    },
+    "client_events": [
+     {
+      "client": "B",
+      "event": "refused to send",
+      "reason": "mask key of A not signed by that registered hospital"
+     }
+    ],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 6,
+    "attacks": {
+     "dropout": "B"
+    },
+    "client_events": [
+     {
+      "client": "B",
+      "event": "dropped out after sending its mask key"
+     }
+    ],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 7,
+    "attacks": {},
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "aggregated"
+   },
+   {
+    "attempt": 8,
+    "attacks": {
+     "scale": "B"
+    },
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "round discarded: aggregate change 11.2x larger than earlier rounds (sender cannot be identified under secure aggregation)"
+   },
+   {
+    "attempt": 9,
+    "attacks": {},
+    "client_events": [],
+    "decisions": [
+     {
+      "client": "A",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     },
+     {
+      "client": "B",
+      "status": "received (masked)",
+      "stage": "security layer",
+      "reasons": []
+     }
+    ],
+    "round_decision": "aggregated"
+   }
+  ],
+  "audit": {
+   "ok": true,
+   "chain_ok": true,
+   "rounds": [
+    {
+     "round": 1,
+     "aggregated": true,
+     "signed_masked_updates_found": 2,
+     "aggregate_matches_ledger": true
+    },
+    {
+     "round": 2,
+     "aggregated": false,
+     "unchanged": true
+    },
+    {
+     "round": 3,
+     "aggregated": true,
+     "signed_masked_updates_found": 2,
+     "aggregate_matches_ledger": true
+    },
+    {
+     "round": 4,
+     "aggregated": false,
+     "unchanged": true
+    },
+    {
+     "round": 5,
+     "aggregated": false,
+     "unchanged": true
+    },
+    {
+     "round": 6,
+     "aggregated": false,
+     "unchanged": true
+    },
+    {
+     "round": 7,
+     "aggregated": true,
+     "signed_masked_updates_found": 2,
+     "aggregate_matches_ledger": true
+    },
+    {
+     "round": 8,
+     "aggregated": false,
+     "unchanged": true
+    },
+    {
+     "round": 9,
+     "aggregated": true,
+     "signed_masked_updates_found": 2,
+     "aggregate_matches_ledger": true
+    }
+   ],
+   "insider_edits_stored_masked_update_detected": true
+  },
+  "cost": {
+   "parameters": 30657,
+   "plain_update_bytes": 122628,
+   "masked_update_bytes": 245256,
+   "mask_ms_per_update": 0.5,
+   "secure_round_seconds": [
+    3.86,
+    3.71,
+    3.36,
+    3.9
+   ],
+   "plain_round_seconds": [
+    12.76,
+    4.66,
+    4.72,
+    4.38
+   ]
+  }
+ },
+ "protocol": {
+  "name": "pairwise additive masking (Bonawitz et al., ACM CCS 2017)",
+  "fixed_point": "64-bit, 2^-32 resolution, modulo 2^64",
+  "mask": "X25519 + HKDF-SHA256 per hospital pair and round, ChaCha20 expansion",
+  "min_hospitals": 2
+ },
+ "trees": {
+  "bin_edges": {
+   "features": 343,
+   "secure_equals_plain": true,
+   "secure_equals_signed_bundle": true,
+   "histogram_sum_exact": true,
+   "correlation_true_vs_seen_A": -0.0010796086667278894,
+   "seconds": 6.3
+  },
+  "tree_growing": {
+   "trees": 10,
+   "depth": 3,
+   "rows": 719199,
+   "splits": 70,
+   "secure_splits_equal_plain": true,
+   "secure_splits_equal_pooled": true,
+   "max_score_difference_secure_vs_plain": 3.892064448507426e-11,
+   "max_score_difference_secure_vs_pooled": 3.999645059593604e-11,
+   "secure_aggregations": 40,
+   "seconds": {
+    "pooled": 170.1,
+    "plain": 129.6,
+    "secure": 130.2
+   }
+  }
+ }
+}

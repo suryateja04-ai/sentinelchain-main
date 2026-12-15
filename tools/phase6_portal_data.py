@@ -6,7 +6,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TESTS = int(os.environ.get("TESTS_PASSED", "56"))
+TESTS = int(os.environ.get("TESTS_PASSED", "59"))
 R = os.path.join(ROOT, "federated-learning", "phase6", "results")
 sec = json.load(open(os.path.join(R, "security_demo.json")))
 fed = json.load(open(os.path.join(R, "fed_trees.json"))) if os.path.exists(os.path.join(R, "fed_trees.json")) else None
@@ -60,6 +60,24 @@ if fed:
                                 "uhi": fed[s]["federated_vs_local"]["utility_fa15"]["ci95"][1]} for s in seeds],
                      "adopted": fed.get("decision", {}).get("adopted"), "rule": fed.get("decision", {}).get("rule"),
                      "numbers_per_hospital": fed["protocol"]["numbers_sent_per_hospital"], "bins": fed["protocol"]["max_bins"]}
+sa_f = os.path.join(R, "secure_aggregation.json")
+if os.path.exists(sa_f):
+    SA = json.load(open(sa_f)); N, T = SA["networks"], SA["trees"]
+    names = {"mitm_modify": "update changed in transit", "forged": "forged extra update", "replay": "old update replayed",
+             "key_swap": "server swaps a hospital's mask key", "dropout": "a hospital drops out", "scale": "update scaled ×10 (poisoning)"}
+    d["secagg"] = {
+        "protocol": SA["protocol"]["name"], "rounds": N["rounds"], "patients": N["patients_per_hospital"],
+        "auroc_plain": N["same_model"]["val_auroc_plain"], "auroc_secure": N["same_model"]["val_auroc_secure"],
+        "max_auroc_diff": N["same_model"]["max_auroc_difference"], "max_param_diff": N["same_model"]["max_parameter_difference"],
+        "corr": N["privacy"]["correlation_true_vs_seen_secure"], "within": N["privacy"]["share_of_seen_values_within_true_range"],
+        "attacks": [{"attempt": a["attempt"], "attack": "; ".join(f"{names.get(k, k)} ({v})" for k, v in a["attacks"].items()) or "none",
+                     "outcome": a["round_decision"]} for a in N["attacks"]],
+        "audit": N["audit"]["ok"], "insider": N["audit"]["insider_edits_stored_masked_update_detected"],
+        "kb": [round(N["cost"]["plain_update_bytes"] / 1024), round(N["cost"]["masked_update_bytes"] / 1024)], "mask_ms": N["cost"]["mask_ms_per_update"],
+        "trees": {"edges_equal": T["bin_edges"]["secure_equals_plain"] and T["bin_edges"]["secure_equals_signed_bundle"],
+                  "splits_equal": T["tree_growing"]["secure_splits_equal_plain"] and T["tree_growing"]["secure_splits_equal_pooled"],
+                  "trees": T["tree_growing"]["trees"], "rows": T["tree_growing"]["rows"], "features": T["bin_edges"]["features"],
+                  "max_diff": T["tree_growing"]["max_score_difference_secure_vs_pooled"]}}
 pf = os.path.join(R, "fed_trees_plus.json")
 if os.path.exists(pf) and "accuracy" in d:
     pl = json.load(open(pf)); st1 = pl["stage_1"]; vr = pl["validation_reference"]

@@ -12,7 +12,7 @@ The guide asked for three things. This phase adds a security layer for each one,
 ## Run
 
 ```bash
-# tests (56 in total, 10 of them for Phase VI)
+# tests (59 in total, 13 of them for Phase VI)
 python -m pytest -q tests/
 # security demonstration on the real PhysioNet files -> results/security_demo.json
 python -m phase6.demo_security --data <PhysioNet> --ids <phase5/verify> --work <private scratch> --out phase6/results
@@ -28,6 +28,12 @@ python -m phase6.build_bundle --cache <stage2 cache> --ids <phase5/verify> --mod
 # real-time replay: validation patients fed to the agents one hour at a time -> results/realtime_replay.json
 python -m phase6.realtime_replay --data <PhysioNet> --primary phase6/bundles/phase6_fedtrees_sig --fallback phase5/bundles/phase4_proposed \
     --out phase6/results --per-hospital 200
+# secure aggregation: networks (plain vs masked, attacks, audit) and trees (bin edges + histogram boosting) -> results/secure_aggregation.json
+python -m phase6.demo_secagg --data <PhysioNet> --cache <stage2 cache> --ids <phase5/verify> --sig <signature_rows.npz> --work <private scratch> --out <folder> --part all
+# unseen-hospital test: train on one hospital only, then score on the other and adapt with k local patients -> results/unseen_hospital.json
+for t in A:trees A:nets B:trees B:nets; do python -m phase6.unseen_hospital --data <PhysioNet> --cache <stage2 cache> --ids <phase5/verify> \
+    --sig <signature_rows.npz> --out <folder> --train $t; done
+python -m phase6.unseen_hospital ... --out <folder> --fedplus <fed_trees_plus folder>
 ```
 
 The vaults, private keys and audit logs stay in the `--work` folder. Only these are committed:
@@ -126,6 +132,54 @@ The adopted model is in `bundles/phase6_fedtrees_sig`. `build_bundle.py` writes 
 - The fallback was never used.
 
 So the accuracy measured on the sealed cohorts holds for the system running live. The sample is half sepsis by design, so its warning counts are not accuracy estimates. This is a replay of recorded PhysioNet data. The system has not been run on a live hospital feed; the portal's live clinician dashboard is a simulation.
+
+## Secure aggregation (`secure_agg.py`, `secagg_trees.py`, `results/secure_aggregation.json`)
+
+Signatures stop outsiders from changing an update, but the server still saw each hospital's update. With secure aggregation (pairwise masking, Bonawitz et al., ACM CCS 2017) the server sees only the **sum**:
+
+1. Each round, every hospital makes a one-time X25519 key, signs it with its Ed25519 identity key, and the server relays the signed keys. A hospital refuses to continue if a peer's key is not signed by that peer, so the server cannot swap keys.
+2. Each pair of hospitals derives the same seed (X25519 → HKDF, bound to protocol, round, global-model hash and the pair) and expands it with ChaCha20 into a mask the size of the update. The lower-numbered hospital adds the mask, the other subtracts it (fixed point 2^32, arithmetic modulo 2^64).
+3. Each hospital first checks its own update (finite, norm), then sends `n_i · Δ_i + masks`, still encrypted and signed.
+4. The server adds the masked updates. The masks cancel and the exact weighted sum appears; dividing by Σn_i gives FedAvg. A round with a missing or refused hospital is dropped and repeated with new keys (no partial sums). The server discards a round whose aggregate norm is more than 3× the median of earlier rounds.
+5. The ledger stores the hashes of the masked updates; the auditor re-adds them and checks the global model.
+6. For the trees, the bin-edge count histograms and every gradient/hessian histogram are summed the same way.
+
+Results on the real data:
+- **Networks** (Event-LSTM, 2,500 patients per hospital, 4 rounds): plain and secure training give the same model. Validation AUROC per round is identical (largest difference 2.9e-8; largest parameter difference 1.5e-8). What the server sees has correlation −0.001 with the true update, and none of its values lie inside the true value range. Attacks: a changed update, a replayed update and a swapped key each made the round drop; a forged extra update was refused; a dropped-out hospital made the round drop; a 10× scaled update made the aggregate 11.2× larger than usual and the round was discarded. The audit passed and an insider edit of a stored masked update was detected. Cost: the update is 245 KB instead of 122 KB, and masking takes 0.5 ms.
+- **Trees** (719,199 rows, 343 features): securely agreed bin edges are identical to the plain ones and to the signed bundle's edges. A histogram-boosting model (10 trees, depth 3) grown from secure sums is identical to the plain and pooled model (largest score difference 4e-11).
+
+Limits: with only two hospitals, each one can work out the other's update by subtracting its own from the sum, so the protection is against the server and outsiders. It grows with the number of hospitals. Per-feature minimum and maximum (used to place the histogram bins) are still sent unmasked. Secure aggregation hides individual updates but not what the final model has learned; for that, differential privacy would be needed. We describe it but do not use it, because with two hospitals the noise needed would cost too much accuracy.
+
+## Unseen-hospital test (`unseen_hospital.py`, `results/unseen_hospital.json`)
+
+Each hospital in turn plays a hospital the system has never seen. Trees (W3 recipe, seed 0, own bin edges), Event-LSTM and Transformer (5 rounds, one unit), preprocessing, calibration, weights and threshold are all fitted on the other hospital only, then scored on the new hospital's validation patients. The new hospital then adapts with k of its own labelled train_dev patients (k = 250, 500, 1,000, 2,000 with 5 random draws, or all): re-set the threshold; re-fit calibration, weights and threshold; or continue boosting the XGBoost members on half of the k patients and fit the ensemble on the other half. The reference is the adopted federated system at the same hospital. Changes are paired patient bootstraps (for k with 5 draws, on per-patient flags averaged over the draws). Nothing here changes the adopted model.
+
+**New hospital B** (models trained on A; 181 sepsis / 3,019 non-sepsis validation patients)
+
+| System | Warned | False alerts | Utility | AUROC | Change in warned vs reference, points [95% CI] |
+|---|---|---|---|---|---|
+| B inside the federation (reference) | 70.2% | 14.8% | 0.415 | 0.866 | – |
+| trained on A only | 42.5% | 5.7% | 0.257 | 0.795 | -27.6 [-34.8, -21.0] |
+| + 250 local patients: threshold re-set (5 draws) | 53.3% | 15.5% | 0.283 | 0.795 | -16.9 [-23.3, -10.6] |
+| + all 9,248 local patients: calibration + weights + threshold | 51.9% | 15.1% | 0.291 | 0.801 | -18.3 [-24.9, -12.2] |
+| + all local patients: XGBoost fine-tuned (50 rounds) | 60.2% | 13.0% | 0.343 | 0.849 | -9.9 [-15.5, -4.4] |
+
+**New hospital A** (models trained on B; 262 sepsis / 2,992 non-sepsis validation patients)
+
+| System | Warned | False alerts | Utility | AUROC | Change in warned vs reference, points [95% CI] |
+|---|---|---|---|---|---|
+| A inside the federation (reference) | 60.7% | 14.9% | 0.392 | 0.828 | – |
+| trained on B only | 69.1% | 36.6% | 0.316 | 0.761 | +8.4 [+2.7, +14.1] |
+| + 250 local patients: threshold re-set (5 draws) | 44.6% | 14.4% | 0.238 | 0.761 | -16.1 [-21.3, -10.7] |
+| + all 9,404 local patients: calibration + weights + threshold | 47.3% | 14.5% | 0.289 | 0.771 | -13.4 [-18.3, -8.4] |
+| + all local patients: XGBoost fine-tuned (50 rounds) | 48.9% | 15.1% | 0.266 | 0.784 | -11.8 [-16.8, -6.5] |
+
+Findings:
+1. The threshold does not transfer: trained on A, the system gave B only 5.7% false alerts (and warned 42.5%); trained on B, it gave A 36.6% false alerts. AUROC fell by about 0.07 at both hospitals, the same size of drop as published external validations.
+2. Re-setting the threshold on 250 local patients with known outcomes brings the false-alert rate back to the 15% budget. More local patients do not change it.
+3. Even all local patients with fine-tuned trees stay 10–12 points below the same hospital inside the federation. Training together is what gives the accuracy.
+
+Recipe for the partner hospital: (1) run silently on at least 250 of its own past stays and re-set the threshold; (2) join the federation through secure aggregation; (3) keep the false-alert monitoring on.
 
 ## Standards behind the choices
 

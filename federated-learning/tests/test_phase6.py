@@ -215,6 +215,73 @@ def test_federated_bins_need_only_aggregates_and_histograms_add():
         assert np.allclose(sa[0] + sb[0], pooled[0]) and np.allclose(sa[1] + sb[1], pooled[1])
 
 
+# ---------------------------------------------------------------- Phase-VI secure aggregation
+def test_secure_sum_exact_hidden_and_key_swap_refused():
+    from phase6.secure_agg import MaskingSession, decode, secure_sum
+    rng = np.random.default_rng(0)
+    ids = {h: Identity(h) for h in ("A", "B", "C")}
+    v = {h: rng.normal(size=20000) * 50 for h in ids}
+    total, seen = secure_sum(v, ids)
+    assert np.abs(total - sum(v.values())).max() < 1e-8                     # masks cancel exactly
+    for h in ids:                                                            # each masked vector says nothing
+        assert abs(np.corrcoef(v[h], decode(seen[h]))[0, 1]) < 0.05
+        assert np.mean(np.abs(decode(seen[h])) < 1e3) < 0.01
+    with pytest.raises(SecurityError):
+        secure_sum({"A": v["A"]}, {"A": ids["A"]})                           # one hospital alone is never "aggregated"
+    a, b = MaskingSession(ids["A"], 1, "g"), MaskingSession(ids["B"], 1, "g")
+    km = {"A": a.key_message(), "B": b.key_message()}
+    swapped = dict(km, A={**MaskingSession(Identity("A"), 1, "g").key_message(), "signature": km["A"]["signature"]})
+    with pytest.raises(SecurityError):
+        b.mask(np.ones(3), swapped, {h: ids[h].public for h in "AB"})        # the server cannot swap in its own key
+    old = dict(km, A={**km["A"], "round": 0})
+    with pytest.raises(SecurityError):
+        b.mask(np.ones(3), old, {h: ids[h].public for h in "AB"})
+
+
+def test_secagg_round_matches_fedavg_drops_incomplete_and_poisoned_rounds(tmp_path):
+    from phase6.secure_agg import SecAggHospital, SecAggServer, audit_secagg
+    srv_id, ids = Identity("server"), {h: Identity(h) for h in "AB"}
+    pubs = {h: ids[h].public for h in "AB"}
+    led = str(tmp_path / "secagg.jsonl")
+    server = SecAggServer(srv_id, pubs, {"A": 100, "B": 100}, led)
+    cl = {h: SecAggHospital(None, ids[h], srv_id.public) for h in "AB"}
+    globals_ = {}
+
+    def round_(g, upd, send=("A", "B")):
+        sent = server.broadcast(g, "r"); globals_[server.round] = g
+        hd = {h: cl[h].receive_global(sent[h]) for h in "AB"}
+        keys = server.collect_keys({h: cl[h].start_round(hd[h][0]) for h in "AB"})
+        envs = [(h, cl[h].make_masked_update(hd[h][0], hd[h][1], upd[h], n, keys, pubs)[0]) for h, n in (("A", 60), ("B", 40)) if h in send]
+        return server.receive(envs, g)
+
+    g = _state(0.0)
+    new, rep, dec = round_(g, {"A": _state(0.1), "B": _state(0.2)})
+    assert dec == "aggregated" and torch.allclose(new["w"], torch.full((4, 3), 0.14), atol=1e-7)   # = FedAvg
+    same, _, dec2 = round_(new, {"A": _state(0.15), "B": _state(0.15)}, send=("A",))
+    assert "dropped" in dec2 and torch.equal(same["w"], new["w"])            # a missing hospital: no unmasking
+    kept, _, dec3 = round_(new, {"A": _state(0.15), "B": _state(9.0)})
+    assert "discarded" in dec3 and torch.equal(kept["w"], new["w"])          # a poisoned sum is refused
+    audit = audit_secagg(server, led, srv_id.public, globals_)
+    assert audit["ok"] and audit["rounds"][0]["aggregate_matches_ledger"]
+
+
+def test_secure_tree_histograms_grow_the_same_trees():
+    from phase6.secagg_trees import HistGBDT, secure_federated_bin_edges, to_codes
+    from phase6.secure_agg import secure_sum
+    rng = np.random.default_rng(1)
+    X = {h: rng.normal(size=(n, 4)) for h, n in (("A", 900), ("B", 600))}; X["A"][::9, 2] = np.nan
+    y = {h: (X[h][:, 0] + np.nan_to_num(X[h][:, 2]) + rng.normal(size=len(X[h])) > 0.5).astype(int) for h in X}
+    ids = {h: Identity(h) for h in "AB"}
+    edges, info = secure_federated_bin_edges([X["A"], X["B"]], ids)
+    assert [np.array_equal(p, q) for p, q in zip(edges, federated_bin_edges([X["A"], X["B"]])[0])] == [True] * 4
+    codes = {h: to_codes(apply_bins(X[h], edges)) for h in X}
+    sec = HistGBDT(4).fit({h: (codes[h], y[h]) for h in X}, lambda n, d: secure_sum(d, ids, base=n)[0])
+    pooled = HistGBDT(4).fit({"P": (np.vstack([codes["A"], codes["B"]]), np.r_[y["A"], y["B"]])}, lambda n, d: d["P"])
+    assert sec.structure() == pooled.structure()
+    allc = np.vstack([codes["A"], codes["B"]])
+    assert np.abs(sec.predict_margin(allc) - pooled.predict_margin(allc)).max() < 1e-6
+
+
 # ---------------------------------------------------------------- Phase-VI accuracy: signature features and adopted bundle
 def test_signature_features_exact_and_causal():
     import itertools

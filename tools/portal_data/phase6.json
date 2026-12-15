@@ -370,7 +370,7 @@
    "used_fallback": true
   }
  },
- "tests": 56,
+ "tests": 59,
  "accuracy": {
   "seeds": [
    {
@@ -497,6 +497,89 @@
     234,
     3057
    ]
+  }
+ },
+ "secagg": {
+  "protocol": "pairwise additive masking (Bonawitz et al., ACM CCS 2017)",
+  "rounds": 4,
+  "patients": 2500,
+  "auroc_plain": [
+   0.7724851482446478,
+   0.771777203583316,
+   0.76909768732651,
+   0.7618665305927268
+  ],
+  "auroc_secure": [
+   0.7724851482446478,
+   0.771777203583316,
+   0.7690976585035987,
+   0.7618665017698155
+  ],
+  "max_auroc_diff": 2.8822911279924313e-08,
+  "max_param_diff": 1.4901161193847656e-08,
+  "corr": -0.0010756091049619442,
+  "within": 0.0,
+  "attacks": [
+   {
+    "attempt": 1,
+    "attack": "none",
+    "outcome": "aggregated"
+   },
+   {
+    "attempt": 2,
+    "attack": "update changed in transit (A)",
+    "outcome": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 3,
+    "attack": "forged extra update (B)",
+    "outcome": "aggregated"
+   },
+   {
+    "attempt": 4,
+    "attack": "old update replayed (B)",
+    "outcome": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 5,
+    "attack": "server swaps a hospital's mask key (A)",
+    "outcome": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 6,
+    "attack": "a hospital drops out (B)",
+    "outcome": "round dropped: fewer than 2 valid updates (a single update cannot be hidden)"
+   },
+   {
+    "attempt": 7,
+    "attack": "none",
+    "outcome": "aggregated"
+   },
+   {
+    "attempt": 8,
+    "attack": "update scaled ×10 (poisoning) (B)",
+    "outcome": "round discarded: aggregate change 11.2x larger than earlier rounds (sender cannot be identified under secure aggregation)"
+   },
+   {
+    "attempt": 9,
+    "attack": "none",
+    "outcome": "aggregated"
+   }
+  ],
+  "audit": true,
+  "insider": true,
+  "kb": [
+   120,
+   240
+  ],
+  "mask_ms": 0.5,
+  "trees": {
+   "edges_equal": true,
+   "splits_equal": true,
+   "trees": 10,
+   "rows": 719199,
+   "features": 343,
+   "max_diff": 3.999645059593604e-11
   }
  }
 }
