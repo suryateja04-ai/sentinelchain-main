@@ -6,7 +6,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TESTS = int(os.environ.get("TESTS_PASSED", "59"))
+TESTS = int(os.environ.get("TESTS_PASSED", "60"))
 R = os.path.join(ROOT, "federated-learning", "phase6", "results")
 sec = json.load(open(os.path.join(R, "security_demo.json")))
 fed = json.load(open(os.path.join(R, "fed_trees.json"))) if os.path.exists(os.path.join(R, "fed_trees.json")) else None

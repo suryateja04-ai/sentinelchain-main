@@ -12,7 +12,7 @@ The guide asked for three things. This phase adds a security layer for each one,
 ## Run
 
 ```bash
-# tests (59 in total, 13 of them for Phase VI)
+# tests (60 in total, 14 of them for Phase VI)
 python -m pytest -q tests/
 # security demonstration on the real PhysioNet files -> results/security_demo.json
 python -m phase6.demo_security --data <PhysioNet> --ids <phase5/verify> --work <private scratch> --out phase6/results
@@ -34,6 +34,8 @@ python -m phase6.demo_secagg --data <PhysioNet> --cache <stage2 cache> --ids <ph
 for t in A:trees A:nets B:trees B:nets; do python -m phase6.unseen_hospital --data <PhysioNet> --cache <stage2 cache> --ids <phase5/verify> \
     --sig <signature_rows.npz> --out <folder> --train $t; done
 python -m phase6.unseen_hospital ... --out <folder> --fedplus <fed_trees_plus folder>
+# ablation study on validation (saved scores only) -> results/ablation.json
+python -m phase6.ablation --ids <phase5/verify> --fedplus <fed_trees_plus folder> --out phase6/results
 ```
 
 The vaults, private keys and audit logs stay in the `--work` folder. Only these are committed:
@@ -180,6 +182,38 @@ Findings:
 3. Even all local patients with fine-tuned trees stay 10–12 points below the same hospital inside the federation. Training together is what gives the accuracy.
 
 Recipe for the partner hospital: (1) run silently on at least 250 of its own past stays and re-set the threshold; (2) join the federation through secure aggregation; (3) keep the false-alert monitoring on.
+
+## Ablation study (`ablation.py`, `results/ablation.json`)
+
+Each row removes or replaces one part of the adopted system. It is scored on the 443 sepsis and 6,011 non-sepsis validation patients with the same cross-fitted procedure as every phase. Each row is compared with the full system by a paired patient bootstrap. Only saved validation scores are used, and nothing here changes the adopted model. The last row is measured against the Phase-IV system.
+
+| System | Warned | False alerts | Utility | AUROC | Δ warned, points [95% CI] | Δ utility [95% CI] |
+|---|---|---|---|---|---|---|
+| Full system (adopted) | 63.9% | 14.9% | 0.402 | 0.849 | – | – |
+| − signature features | 63.2% | 14.9% | 0.401 | 0.848 | -0.7 [-2.0, +0.5] | -0.001 [-0.008, +0.005] |
+| − federated trees (per-hospital trees) | 60.3% | 14.9% | 0.380 | 0.841 | -3.6 [-6.8, -0.5] | -0.022 [-0.038, -0.007] |
+| − seed averaging (one training seed) | 63.4% | 14.9% | 0.400 | 0.849 | -0.4 [-1.7, +0.8] | -0.003 [-0.007, +0.001] |
+| − XGBoost ×5 | 63.4% | 14.8% | 0.406 | 0.848 | -0.4 [-2.0, +1.1] | +0.003 [-0.006, +0.014] |
+| − LightGBM | 63.7% | 14.9% | 0.380 | 0.848 | -0.2 [-1.8, +1.1] | -0.023 [-0.034, -0.013] |
+| − Event-LSTM | 63.9% | 14.9% | 0.401 | 0.849 | +0.0 [-1.1, +1.1] | -0.001 [-0.005, +0.003] |
+| − Transformer | 63.4% | 14.9% | 0.404 | 0.849 | -0.4 [-1.1, +0.0] | +0.002 [-0.000, +0.004] |
+| trees only (XGBoost + LightGBM) | 63.2% | 14.7% | 0.397 | 0.849 | -0.7 [-2.0, +0.5] | -0.005 [-0.011, +0.000] |
+| networks only (Event-LSTM + Transformer) | 53.3% | 14.9% | 0.268 | 0.802 | -10.6 [-14.7, -6.5] | -0.135 [-0.170, -0.101] |
+| XGBoost ×5 alone | 63.4% | 14.7% | 0.373 | 0.847 | -0.4 [-2.3, +1.6] | -0.030 [-0.042, -0.018] |
+| LightGBM alone | 63.2% | 14.8% | 0.402 | 0.846 | -0.7 [-2.5, +0.9] | -0.001 [-0.011, +0.011] |
+| Event-LSTM alone | 53.3% | 14.7% | 0.244 | 0.792 | -10.6 [-14.5, -6.3] | -0.159 [-0.194, -0.125] |
+| Transformer alone | 48.1% | 14.8% | 0.216 | 0.786 | -15.8 [-20.3, -11.3] | -0.188 [-0.221, -0.151] |
+| − learned weights (equal weights) | 63.2% | 14.9% | 0.392 | 0.844 | -0.7 [-3.4, +1.8] | -0.010 [-0.024, +0.003] |
+| − calibration and weights (raw average) | 58.0% | 14.9% | 0.343 | 0.821 | -5.9 [-9.5, -2.5] | -0.060 [-0.085, -0.034] |
+| − per-hospital threshold (one shared threshold) | 64.8% | 14.9% | 0.402 | 0.849 | +0.9 [+0.0, +2.0] | -0.001 [-0.004, +0.002] |
+| Phase-IV system: − patient-balanced LightGBM | 60.5% | 14.8% | 0.352 | 0.838 | +0.2 [-1.8, +2.5] | -0.028 [-0.042, -0.015] |
+
+- Federated trees are the largest single gain: per-hospital trees warn 3.6 points fewer (CI −6.8 to −0.5).
+- The trees carry the accuracy. Calibration is what makes averaging work: a raw average loses 5.9 points.
+- Removing any one model costs under one point. Without LightGBM, utility falls by 0.023.
+- Signature features and seed averaging give small gains on validation that are not significant on their own.
+- One shared threshold would push Hospital A above the 15% false-alert budget.
+- A trees-only system is within 0.7 points of the full system (CI −2.0 to +0.5). Whether to simplify should be decided later, on new sealed patients.
 
 ## Standards behind the choices
 

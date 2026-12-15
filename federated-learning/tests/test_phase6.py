@@ -322,3 +322,21 @@ def test_phase6_bundle_signed_causal_and_explained():
     tr = OrchestratorV5(B6).assess(x, "B", "demo")
     ex = next(s for s in tr["stages"] if s["agent"].startswith("Explain"))["output"]
     assert ex["factors"] and tr["audit"]["model_version"].startswith("phase6")
+
+
+def test_ablation_combiners_and_draw_average():
+    from phase6.ablation import EqualWeights, RawMean, draw_average
+    rng = np.random.default_rng(0)
+    y = (rng.random(400) < 0.2).astype(int)
+    d = {"y": y, "raw_a": y + rng.normal(0, 0.5, 400), "raw_b": 10 * y + rng.normal(0, 5, 400)}
+    idx = np.arange(400)
+    eq = EqualWeights(["a", "b"]).fit(d, idx)
+    assert np.allclose(eq.w, [0.5, 0.5])
+    p = eq.predict(d)
+    assert p.min() >= 0 and p.max() <= 1                       # calibrated, on one probability scale
+    assert np.allclose(RawMean(["a", "b"]).fit(d, idx).predict(d), (d["raw_a"] + d["raw_b"]) / 2)
+    sep = np.array([True, True, False, False])
+    r1 = {"_flags": {"flag": np.array([1, 0, 0, 0]), "fa": np.array([0, 0, 1, 0]), "sep": sep}}
+    r2 = {"_flags": {"flag": np.array([1, 1, 0, 0]), "fa": np.array([0, 0, 0, 0]), "sep": sep}}
+    avg = draw_average([r1, r2])["_flags"]
+    assert np.allclose(avg["flag"], [1, 0.5, 0, 0]) and np.allclose(avg["fa"], [0, 0, 0.5, 0]) and (avg["sep"] == sep).all()
